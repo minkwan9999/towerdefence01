@@ -206,6 +206,11 @@ canvas#game.rot { aspect-ratio: 10 / 16; }
   /* 앱인토스 안에서는 오른쪽 위에 ••• ✕ 버튼이 떠 있으니 그 자리를 비우고, 게임 중에는 업적 포인트 칸을 숨겨 정보 줄을 4칸으로 둡니다. */
   html.ait header { padding-right: 92px; }
   html.ait .app:not(.in-lobby) .stat.ap { display: none; }
+  @media (max-width: 620px) {   /* 앱인토스: 오른쪽 위 ••• ✕ 버튼(안전 영역 아래 약 40px) 밑으로 소리 버튼과 재화 줄·옆 버튼을 내림 */
+    html.ait .app.in-adv .adv-snd.adv-ico { top: calc(max(4px, env(safe-area-inset-top, 0px)) + 44px); }
+    html.ait .app.in-adv .adv-hud { top: calc(max(10px, env(safe-area-inset-top, 0px)) + 110px); }
+    html.ait .app.in-adv .adv-side { top: calc(max(10px, env(safe-area-inset-top, 0px)) + 166px); }
+  }
   html.ait .guide { padding-top: 110px; padding-top: max(110px, calc(env(safe-area-inset-top, 0px) + 56px)); }
   html.ait .guide-box { max-height: 100%; }
   html.ait .chat { height: min(560px, calc(100vh - 140px)); }
@@ -7208,6 +7213,7 @@ function advRender() {
     } }
   advDrawFuseHud(g, vw, vh);
   const H0 = A.hero, bw = Math.min(250, vw - 24);
+  g.save(); g.translate(0, advTopInset());   // 상태바·노치 아래로 내림(앱인토스 등 전체 화면 앱에서 시계와 겹치지 않게)
   g.fillStyle = 'rgba(8,14,12,.7)'; rr(g, 10, 10, bw + 8, 34, 6); g.fill();
   g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = 'left'; g.fillStyle = '#ebe6d3'; { const tx = advTypeText() + ' Mk.' + advMk() + '  ' + Math.ceil(H0.hp) + '/' + advHpMax(); g.fillText(tx, 16, 26); let ix = 16 + g.measureText(tx).width + 16; for (const t of advWeaponTypes()) { g.save(); g.translate(ix, 21); g.scale(.4, .4); drawWeapon(g, t, -Math.PI / 4, null, true); g.restore(); ix += 20; } }
   g.fillStyle = '#26332d'; g.fillRect(14, 31, bw, 8); g.fillStyle = '#6fd27a'; g.fillRect(14, 31, bw * Math.min(1, Math.max(0, H0.hp / advHpMax())), 8);
@@ -7221,9 +7227,16 @@ function advRender() {
     { const RG = hunt ? advRegionAt(H0) : null; if (RG) { const v = advVig(RG); pill('🍃 ' + tr(RG.name) + ' ' + Math.round(v * 100) + '%', advVigCol(v), v); } }
     g.textBaseline = 'alphabetic';
   }
+  g.restore();
   if (A.edit) { const msg = A.edit.drag && A.edit.drag.bad ? '⚠ ' + A.edit.drag.bad : '🏠 ' + tr('건물을 끌어서 옮겨요 · 다 하면 「완료」'); g.font = '700 13px "IBM Plex Sans KR", sans-serif'; g.textAlign = 'center'; const w = g.measureText(msg).width + 24; g.fillStyle = 'rgba(8,14,12,.78)'; rr(g, vw / 2 - w / 2, vh - 132, w, 28, 8); g.fill(); g.fillStyle = A.edit.drag && A.edit.drag.bad ? '#ff9a8f' : '#ffe08a'; g.fillText(msg, vw / 2, vh - 113); }
   if (H0.dead > 0) { g.fillStyle = 'rgba(8,14,12,.6)'; g.fillRect(0, vh / 2 - 34, vw, 68); g.font = '700 20px "IBM Plex Sans KR", sans-serif'; g.textAlign = 'center'; g.fillStyle = '#e65a4f'; g.fillText(tr('쓰러졌습니다 · {n}초 뒤 마을에서 부활', { n: Math.ceil(H0.dead) }), vw / 2, vh / 2 + 7); }
 }
+let ADV_TOP = null;
+function advTopInset() {   // CSS 의 env(safe-area-inset-top) 값을 한 번 재어 둠(크기가 바뀌면 다시 잼)
+  if (ADV_TOP === null) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;left:0;width:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(d); ADV_TOP = d.offsetHeight || 0; d.remove(); }
+  return ADV_TOP;
+}
+addEventListener('resize', () => { ADV_TOP = null; }); addEventListener('orientationchange', () => { ADV_TOP = null; });
 function advHud() {
   const L = ADV_CFG.loot, pul = k => (A.t - (A.pulse[k] ?? -9)) < L.hudPulse;
   const key = prog.ap + (pul('ap') ? 'p' : '') + '|' + Object.keys(ADV_CFG.mats).map(k => ADV.mats[k] + (pul(k) ? 'p' : '') + '.' + (ADV.frag[k] || 0)).join(',');
