@@ -143,7 +143,9 @@ jobs:
           mkdir -p out
           kst=$(TZ=Asia/Seoul date +%Y.%m.%d-%H%M)
           grep -q "ver: '[^']*'," index.html || { echo "::error::index.html 에서 FEEDBACK.ver 를 찾지 못했습니다"; exit 1; }
-          sed "s/ver: '[^']*',/ver: 'itch-${kst}',/" index.html > out/index.html
+          grep -q '<html lang="ko">' index.html || { echo "::error::index.html 에서 <html lang=\"ko\"> 를 찾지 못했습니다"; exit 1; }
+          sed -e "s/ver: '[^']*',/ver: 'itch-${kst}',/" -e 's/<html lang="ko">/<html lang="ko" class="itch">/' index.html > out/index.html
+          grep -c 'class="itch"' out/index.html
           grep -o "ver: 'itch-[^']*'" out/index.html | head -1
       - uses: actions/upload-artifact@v4
         with:

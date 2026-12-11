@@ -52,6 +52,11 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 5vw
 .stat.lives.low .v { color: var(--danger); }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+/* itch.io 전용(html.itch): 큰 모니터 전체화면에서 지도를 화면 높이에 맞춰 키움. 앱인토스/구글 플레이/임시 서버에는 적용되지 않음 */
+@media (min-width: 1500px) and (min-height: 820px) and (hover: hover) and (pointer: fine) {
+  html.itch .app:not(.in-lobby) { max-width: min(1860px, calc(64px + 360px + (100vh - 128px) * 1.6)); }
+  html.itch .main { grid-template-columns: minmax(0, 1fr) 360px; }
+}
 @media (max-width: 920px) { .main { grid-template-columns: minmax(0, 1fr); } }
 
 .board { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
@@ -1474,7 +1479,7 @@ const viewCenter = () => { const z = zoomOf(); return { x: cam.x + VX() / z / 2,
 
 // ---------- canvas ----------
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
-const dpr = Math.min(2, window.devicePixelRatio || 1);
+const dpr = Math.min(2, Math.max(window.devicePixelRatio || 1, (document.documentElement.classList.contains('itch') && window.innerWidth >= 1500) ? 1.6 : 1));   // itch 전체화면(큰 모니터)에서는 키운 지도가 흐려 보이지 않게 해상도를 높임
 // 휴대폰 세로 화면에서는 맵을 90도 돌려 세로로 그립니다(적이 위에서 들어와 아래 성문으로). 칸이 훨씬 커집니다.
 let ROT = null, LAND = false;
 // 가로로 눕힌 화면 중 세로가 짧은 곳(휴대폰 가로·작은 창)은 맵을 돌리지 않고, 한 화면에 들어가도록 맵을 왼쪽에 크게 두고 나머지는 오른쪽 열에 모읍니다. 맵만 확대됩니다.
