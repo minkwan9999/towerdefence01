@@ -151,7 +151,7 @@ jobs:
           retention-days: 30
       - name: itch.io 에 올리기
         env:
-          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY || secrets.BUILDER_API_KEY }}   # BUILDER_API_KEY 는 이름이 잘못 등록된 경우의 임시 대체(BUTLER_API_KEY 로 다시 등록하면 지워도 됨)
           ITCH_TARGET: ${{ vars.ITCH_TARGET }}   # 예: 사용자명/게임이름
         run: |
           if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_TARGET" ]; then echo "::warning::BUTLER_API_KEY 시크릿 또는 ITCH_TARGET 변수가 없어 itch 업로드를 건너뜁니다"; exit 0; fi
