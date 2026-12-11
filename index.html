@@ -3643,7 +3643,8 @@ function pinchState() {
   const [a, b] = [...ptrs.values()], r = cv.getBoundingClientRect(), k = (ROT ? H : W) / r.width;
   return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, lx: ((a.x + b.x) / 2 - r.left) * k, ly: ((a.y + b.y) / 2 - r.top) * k };
 }
-const dbgIn = s => { if (/debuglog/.test(location.hash)) { const L = (window.__inLog = window.__inLog || []); L.unshift(Math.round(performance.now() / 100) / 10 + 's ' + s); L.length = Math.min(L.length, 12); } };
+const DEV_OK = !/(^|\s)(ait|android|itch)(\s|$)/.test(document.documentElement.className);   // 배포판(앱인토스·구글 플레이·itch)에서는 #debug 개발자 창을 열 수 없음
+const dbgIn = s => { if (DEV_OK && /debuglog/.test(location.hash)) { const L = (window.__inLog = window.__inLog || []); L.unshift(Math.round(performance.now() / 100) / 10 + 's ' + s); L.length = Math.min(L.length, 12); } };
 ['pointercancel', 'touchstart', 'mousedown', 'click', 'dblclick'].forEach(n => window.addEventListener(n, e => { const p = e.touches ? e.touches[0] : e; const t = e.target; dbgIn('[' + n + '] x=' + Math.round(p ? p.clientX : -1) + ',y=' + Math.round(p ? p.clientY : -1) + ' ' + (t.tagName || '?').toLowerCase() + (t.id ? '#' + t.id : '')); }, true));
 document.addEventListener('pointerdown', e => { if (e.target !== cv) { const t = e.target; dbgIn('다른 요소가 눌림: ' + (t.tagName || '?').toLowerCase() + (t.id ? '#' + t.id : '') + (typeof t.className === 'string' && t.className ? '.' + t.className.split(' ')[0] : '')); } }, true);
 cv.addEventListener('pointerdown', e => {
@@ -7525,7 +7526,7 @@ window.addEventListener('keydown', e => { if (A.on && advDlg.hidden && [' ', 'Pa
 document.addEventListener('wheel', e => { if (!A.on && Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.cancelable) e.preventDefault(); }, { passive: false });
 addEventListener('scroll', () => { if (!A.on && window.scrollX !== 0) window.scrollTo(0, window.scrollY); }, { passive: true });
 // ---------- 개발자용: 주소 끝에 #debug 를 붙이면 「🛠 +10 AP」 버튼이 보입니다(누를 때마다 업적 포인트 +10, 저장됨). 입력 로그 상자는 #debuglog ----------
-if (/debug/.test(location.hash)) {
+if (DEV_OK && /debug/.test(location.hash)) {
   // 개발자 도구: 화면 왼쪽의 「🛠 개발자」 버튼 하나만 보이고, 누르면 모달 창이 열려 모든 개발용 기능이 모여 있습니다.
   const open = document.createElement('button'); open.id = 'devOpen'; open.type = 'button'; open.className = 'btn'; open.textContent = '🛠 개발자';
   open.style.cssText = 'position:fixed;left:6px;top:38%;z-index:65;padding:8px 10px;font:700 13px var(--f-mono),monospace;opacity:.88;background:#3b2f6b;color:#fff;border:1px solid #8f7be0;border-radius:8px;touch-action:manipulation';
@@ -7598,14 +7599,14 @@ if (/debug/.test(location.hash)) {
     note('초기화했어요. 새로 시작합니다…'); setTimeout(() => location.reload(), 250);
   });
 }
-if (/debuglog/.test(location.hash)) {
+if (DEV_OK && /debuglog/.test(location.hash)) {
   const d = document.createElement('div'); d.id = 'dbgBox';
   d.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9999;background:rgba(0,0,0,.85);color:#9ff29f;font:11px/1.45 monospace;padding:6px 8px;border-radius:4px;pointer-events:none;white-space:pre;max-width:96vw';
   document.body.appendChild(d);
   const upd = () => { const de = document.documentElement, vv = window.visualViewport || {}; d.textContent = 'inner ' + innerWidth + '×' + innerHeight + ' · layout ' + de.clientWidth + '×' + de.clientHeight + ' · scrollW ' + de.scrollWidth + '\nvisual ' + Math.round(vv.width || 0) + '×' + Math.round(vv.height || 0) + ' scale ' + (vv.scale || 1) + ' · DPR ' + devicePixelRatio + '\n상태 선택=' + (sel ? sel.type + '@' + sel.c + ',' + sel.r : '-') + ' 카드=' + (build || '-') + ' 아이템=' + (itemPlace || '-') + ' 잠김=' + (lockView || '-') + ' 장애물=' + (obsView || '-') + '\n입력 ' + ((window.__inLog || []).join('\n     ') || '(없음)') + '\nouter ' + outerWidth + '×' + outerHeight + ' · screen ' + screen.width + '×' + screen.height; };
   upd(); setInterval(upd, 400); addEventListener('resize', upd);
 }
-addEventListener('hashchange', () => { if (/debuglog/.test(location.hash) !== !!document.getElementById('dbgBox') || /debug/.test(location.hash) !== !!document.getElementById('devOpen')) location.reload(); });   // 주소 끝에 #debug(AP 버튼) / #debuglog(입력 로그)를 붙이거나 떼면 바로 반영
+addEventListener('hashchange', () => { if (!DEV_OK) return; if (/debuglog/.test(location.hash) !== !!document.getElementById('dbgBox') || /debug/.test(location.hash) !== !!document.getElementById('devOpen')) location.reload(); });   // 주소 끝에 #debug(AP 버튼) / #debuglog(입력 로그)를 붙이거나 떼면 바로 반영
 function advStart() {
   lmClose(false); if (ADV.refundNote) setTimeout(() => advOpenCodex(), 400);
   advNewRun(); A.on = true; paused = false;
