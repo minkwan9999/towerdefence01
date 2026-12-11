@@ -664,12 +664,13 @@ img.mi { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .menu-btn { position: relative; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px; }
 .menu-btn i { font-style: normal; font-size: 18px; line-height: 1; }
 /* 로비 버튼 키우기 (넓은 화면 기본값, 아래 미디어쿼리가 좁은/낮은 화면에서 다시 조정) */
-.menu-btn { min-height: 62px; font-size: 16px; }
-.menu-btn i { font-size: 24px; }
+.menu-btn { min-height: clamp(66px, 9.5vh, 92px); font-size: clamp(17px, 2.4vh, 21px); }
+.menu-btn i { font-size: clamp(26px, 3.4vh, 32px); }
 .lang-row { flex-wrap: wrap; }
-.lang-row .btn.sm { min-height: 44px; padding: 8px 16px; font-size: 15px; }
-.app.in-lobby .stat.ap .k { font-size: 12px; }
-.app.in-lobby .stat.ap .v { font-size: 26px; }
+.lang-row .btn.sm { min-height: clamp(50px, 6.5vh, 64px); padding: 8px 22px; font-size: clamp(16px, 2.2vh, 19px); }
+.app.in-lobby .stat.ap { padding: 10px 18px; }
+.app.in-lobby .stat.ap .k { font-size: 13px; }
+.app.in-lobby .stat.ap .v { font-size: 30px; }
 .menu-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .menu-btn:hover { background: var(--panel-2); border-color: var(--muted); }
 .menu-btn .fab-badge { position: absolute; top: -5px; right: -3px; }
