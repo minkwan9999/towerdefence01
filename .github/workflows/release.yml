@@ -101,10 +101,11 @@ jobs:
         working-directory: android-app/android
         env:
           CH_KEYSTORE_PASSWORD: ${{ secrets.CH_KEYSTORE_PASSWORD }}
-          # versionCode 는 실행 번호에 100을 더해 올립니다(이전에 손으로 올린 번호보다 항상 크고, 실행할 때마다 커짐).
-          VERSION_CODE: ${{ github.run_number + 100 }}
+          # versionCode 는 아래 실행 단계에서 실행 번호에 100을 더해 올립니다(이전에 손으로 올린 번호보다 항상 크고, 실행할 때마다 커짐).
           VERSION_NAME: ${{ env.VERSION_NAME }}
         run: |
+          export VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))
+          echo "versionCode=$VERSION_CODE versionName=$VERSION_NAME"
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease assembleRelease
           rm -f "$CH_KEYSTORE_FILE"
