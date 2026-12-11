@@ -1,0 +1,160 @@
+# 한 번에 세 곳(앱인토스 · 구글 플레이 · itch.io)을 같은 커밋으로 빌드하고 올립니다.
+# - 태그(v1.2.0 같은 이름)를 push 하면 자동으로 실행됩니다.
+# - Actions 탭 → "릴리스 (3곳 배포)" → Run workflow 로 손으로 실행할 수도 있고, 곳마다 켜고 끌 수 있습니다.
+# 필요한 시크릿/변수는 RELEASE.md 에 정리해 두었습니다. 시크릿이 없는 곳은 빌드만 하고 업로드는 건너뜁니다.
+name: 릴리스 (3곳 배포)
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: '이용자에게 보이는 버전 (비우면 태그 이름 또는 1.0.<실행번호>)'
+        required: false
+        default: ''
+      ait:
+        description: '앱인토스 빌드 + 업로드'
+        type: boolean
+        default: true
+      play:
+        description: '구글 플레이 AAB 빌드 + 업로드'
+        type: boolean
+        default: true
+      play_track:
+        description: '플레이 트랙 (internal=내부 테스트, alpha=비공개 테스트, production=프로덕션)'
+        type: choice
+        options: [internal, alpha, production]
+        default: internal
+      itch:
+        description: 'itch.io 업로드'
+        type: boolean
+        default: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # 태그로 실행하면 태그 이름(예: v1.2.0), 손으로 실행하면 입력값, 둘 다 없으면 v1.0.<실행번호>
+  VERSION_NAME: ${{ inputs.version_name || (startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number)) }}
+
+jobs:
+  ait:
+    if: ${{ github.event_name == 'push' || inputs.ait }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps-in-toss
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 빌드 (버전 도장 → vite → ait build)
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canyon-hold-ait
+          path: apps-in-toss/canyon-hold.ait
+          retention-days: 30
+      - name: 앱인토스에 업로드
+        env:
+          AIT_API_KEY: ${{ secrets.AIT_API_KEY }}
+          MEMO: ${{ env.VERSION_NAME }} (${{ github.sha }})
+        run: |
+          if [ -z "$AIT_API_KEY" ]; then echo "::warning::AIT_API_KEY 시크릿이 없어 업로드를 건너뜁니다(빌드 결과는 Artifacts 에 있음)"; exit 0; fi
+          npx ait deploy --api-key "$AIT_API_KEY" -m "$MEMO"
+
+  play:
+    if: ${{ github.event_name == 'push' || inputs.play }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: 웹 게임을 앱으로 복사 (버전 도장 포함)
+        run: |
+          npm ci
+          npm run sync
+      - name: 업로드 키 준비
+        env:
+          CH_KEYSTORE_B64: ${{ secrets.CH_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$CH_KEYSTORE_B64" ]; then echo "::error::CH_KEYSTORE_B64 시크릿이 없어 서명할 수 없습니다"; exit 1; fi
+          echo "$CH_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "CH_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: AAB 빌드
+        working-directory: android-app/android
+        env:
+          CH_KEYSTORE_PASSWORD: ${{ secrets.CH_KEYSTORE_PASSWORD }}
+          # versionCode 는 실행 번호에 100을 더해 올립니다(이전에 손으로 올린 번호보다 항상 크고, 실행할 때마다 커짐).
+          VERSION_CODE: ${{ github.run_number + 100 }}
+          VERSION_NAME: ${{ env.VERSION_NAME }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease assembleRelease
+          rm -f "$CH_KEYSTORE_FILE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canyon-hold-play
+          path: |
+            android-app/android/app/build/outputs/bundle/release/*.aab
+            android-app/android/app/build/outputs/apk/release/*.apk
+          retention-days: 30
+      - name: 서비스 계정 확인
+        id: sa
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$SA" ]; then echo "::warning::PLAY_SERVICE_ACCOUNT_JSON 시크릿이 없어 플레이 업로드를 건너뜁니다(AAB 는 Artifacts 에 있음)"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: 구글 플레이에 올리기 (초안으로 올리고 출시는 콘솔에서 직접 누름)
+        if: steps.sa.outputs.ok == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: io.github.minkwan9999.canyonhold
+          releaseFiles: android-app/android/app/build/outputs/bundle/release/*.aab
+          track: ${{ inputs.play_track || 'internal' }}
+          status: draft
+          releaseName: ${{ env.VERSION_NAME }}
+
+  itch:
+    if: ${{ github.event_name == 'push' || inputs.itch }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 웹 빌드 만들기 (버전 도장 포함)
+        run: |
+          mkdir -p out
+          kst=$(TZ=Asia/Seoul date +%Y.%m.%d-%H%M)
+          grep -q "ver: '[^']*'," index.html || { echo "::error::index.html 에서 FEEDBACK.ver 를 찾지 못했습니다"; exit 1; }
+          sed "s/ver: '[^']*',/ver: 'itch-${kst}',/" index.html > out/index.html
+          grep -o "ver: 'itch-[^']*'" out/index.html | head -1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canyon-hold-itch
+          path: out/index.html
+          retention-days: 30
+      - name: itch.io 에 올리기
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_TARGET }}   # 예: 사용자명/게임이름
+        run: |
+          if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_TARGET" ]; then echo "::warning::BUTLER_API_KEY 시크릿 또는 ITCH_TARGET 변수가 없어 itch 업로드를 건너뜁니다"; exit 0; fi
+          curl -sL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler-bin && chmod +x butler-bin/butler
+          ./butler-bin/butler push out "$ITCH_TARGET:html5" --userversion "$VERSION_NAME"
