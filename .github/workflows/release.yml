@@ -6,7 +6,7 @@ name: 릴리스 (3곳 배포)
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'ait-v*']   # ait-v* 태그는 앱인토스만(플레이·itch 는 건너뜀), v* 태그는 세 곳 모두
   workflow_dispatch:
     inputs:
       version_name:
@@ -40,7 +40,7 @@ permissions:
 
 env:
   # 태그로 실행하면 태그 이름(예: v1.2.0), 손으로 실행하면 입력값, 둘 다 없으면 v1.0.<실행번호>
-  VERSION_NAME: ${{ inputs.version_name || (startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number)) }}
+  VERSION_NAME: ${{ inputs.version_name || (startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number)) }}
 
 jobs:
   ait:
@@ -72,7 +72,7 @@ jobs:
           npx ait deploy --api-key "$AIT_API_KEY" -m "$MEMO"
 
   play:
-    if: ${{ github.event_name == 'push' || inputs.play }}
+    if: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'ait-')) || inputs.play }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -134,7 +134,7 @@ jobs:
           releaseName: ${{ env.VERSION_NAME }}
 
   itch:
-    if: ${{ github.event_name == 'push' || inputs.itch }}
+    if: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'ait-')) || inputs.itch }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

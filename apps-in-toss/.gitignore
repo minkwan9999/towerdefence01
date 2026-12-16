@@ -3,3 +3,5 @@ dist
 index.html
 
 *.ait
+
+public/audio
