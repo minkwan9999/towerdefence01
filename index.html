@@ -1512,8 +1512,8 @@ const TOWERS = {
   fire:   { name: '느림보 총',  ap: 0, cost: 70,  range: 2.3, dmg: 6,  rate: .7, slow: .45, slowDur: 1.6, color: '#9bd65a', desc: '끈적한 젤리를 맞은 적은 느려집니다. 화력 좋은 무기 앞에 두세요.' },
   dump:   { name: '소형 대포',  ap: 10, cost: 60,  range: 2.4, dmg: 30, rate: 1.5, splash: .95, color: '#e8955a', desc: '포탄이 떨어진 자리 주변을 모두 때립니다.' },
   bumper: { name: '빽 총',      ap: 30, cost: 60,  range: 1.4, dmg: 14, rate: .9, knock: .6, color: '#ff5fa2', desc: '용수철 힘으로 가까이 온 적을 뒤로 날려 보냅니다. 총체력이 작은 적은 멀리, 큰 적은 조금만 밀립니다.' },
-  crane:  { name: '대형 대포',  ap: 90, cost: 80,  range: 2.0, dmg: 90, rate: 2.4, splash: .6, color: '#c98a4a', desc: '무거운 포탄을 쏩니다. 느리지만 한 방이 아주 셉니다.' },
-  flume:  { name: '빙결총',     ap: 120, cost: 90,  range: 1.9, dmg: 18, nodmg: true, defRange: -.4, rate: 1.3, pulse: true, freeze: .5, color: '#86d0ee', desc: '냉기를 뿜어 범위 안의 적 모두를 잠깐 얼려 멈춰 세웁니다.' },
+  crane:  { name: '대형 대포',  ap: 40, cost: 80,  range: 2.0, dmg: 90, rate: 2.4, splash: .6, color: '#c98a4a', desc: '무거운 포탄을 쏩니다. 느리지만 한 방이 아주 셉니다.' },
+  flume:  { name: '빙결총',     ap: 50, cost: 90,  range: 1.9, dmg: 18, nodmg: true, defRange: -.4, rate: 1.3, pulse: true, freeze: .5, color: '#86d0ee', desc: '냉기를 뿜어 범위 안의 적 모두를 잠깐 얼려 멈춰 세웁니다.' },
   tank:   { name: '강력 새총',  ap: 60, cost: 160, range: 3.6, dmg: 70, rate: 1.6, color: '#e2b54a', desc: '사거리가 가장 깁니다. 멀리서 큰 돌을 세게 날립니다.' },
 };
 const DIFF_BASE = 1.15, DIFF_STEP = 1.155;   // 기본 모드: 이지 ×1.15 … 크레이지 ×2.05 (예전 ×1.0 … ×2.07)
@@ -1559,6 +1559,7 @@ const SKILLS = [
   { id: 'spgold', sp: 1, icon: '🪙', name: '특수 시작 금화', per: 30,  max: 5, base: 16, fmt: v => `특수 모드 전용 · 시작 금화 추가 +${v}` },
   // 모험 로봇 전공 강화(radmg·raspd·rahp)는 뺐습니다. 로봇 강화는 모험 안에서 재료로만 합니다.
 ];
+const skillCost = (k, lv) => Math.max(1, Math.round(k.base * (lv + 1) * (k.sp ? 1 : .7)));   // 상점 강화 가격: 일반 강화는 30% 할인(특수 전용은 그대로)
 const skillLv = id => Math.min(SKILLS.find(k => k.id === id).max, prog.skills[id] | 0);
 const skillVal = id => { const k = SKILLS.find(x => x.id === id); return (k.sp && !isSpecial()) || k.adv ? 0 : skillLv(id) * k.per; };   // 모험 로봇 항목(adv)은 방어전에선 0, 모험에서만 advApBonus 로 적용
 const advApBonus = id => { const m = { sword: 'radmg', speed: 'raspd', armor: 'rahp' }[id], k = m && SKILLS.find(x => x.id === m); return k ? skillLv(m) * k.per : 0; };   // 특수 전용 항목은 특수 모드에서만 효과
@@ -5759,7 +5760,7 @@ function renderSkills() {
   const vv = (k, v) => (k.fmt(v).match(/[+-]\d+%?p?/) || ['+' + v])[0];   // 효과 숫자만 뽑아 글 대신 보여줌
   let spHead = false, advHead = false;
   $('skills').innerHTML = SKILLS.map(k => {
-    const lv = skillLv(k.id), maxed = lv >= k.max, cost = k.base * (lv + 1), lockd = k.sp && !crazyCleared(), can = !maxed && !lockd && prog.ap >= cost;
+    const lv = skillLv(k.id), maxed = lv >= k.max, cost = skillCost(k, lv), lockd = k.sp && !crazyCleared(), can = !maxed && !lockd && prog.ap >= cost;
     const head = k.adv && !advHead ? (advHead = true, `<div class="sgrp" aria-label="${tr('모험')}">🤖</div>`) : k.sp && !spHead ? (spHead = true, `<div class="sgrp" aria-label="${tr('특수 모드 전용')}">⚡</div>`) : '';
     const chip = k.id === 'tdef' ? `<span class="spchip" aria-label="${tr('특수 모드 전용')}">⚡</span>` : '';
     return head + `<div class="scard" data-lv="${lv}"${maxed ? ' data-max="1"' : ''}><div class="ic" aria-hidden="true">${k.icon}</div><div>
@@ -5929,7 +5930,7 @@ function onSkillClick(e) {
   if (pick) { const t = pick.dataset.paintpick; if (prog.paintTokens < 1 || t in prog.paint || !isUnlocked(t)) return; prog.paintTokens--; prog.paint[t] = null; saveProg(); renderLobby(); return; }
   if (e.target.closest('[data-lock]')) { lockToast(tr('기본 모드 크레이지를 클리어하면 열려요')); return; }
   const b = e.target.closest('[data-skill]'); if (!b) return;
-  const k = SKILLS.find(x => x.id === b.dataset.skill), lv = skillLv(k.id), cost = k.base * (lv + 1);
+  const k = SKILLS.find(x => x.id === b.dataset.skill), lv = skillLv(k.id), cost = skillCost(k, lv);
   if (lv >= k.max || prog.ap < cost || (k.sp && !crazyCleared())) return;
   prog.ap -= cost; prog.skills[k.id] = lv + 1; saveProg(); renderLobby();
 }
