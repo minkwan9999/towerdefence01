@@ -140,7 +140,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: 웹 빌드 만들기 (버전 도장 포함)
         run: |
-          mkdir -p out
+          mkdir -p out/audio
+          cp audio/*.ogg out/audio/   # 배경음 곡 파일(없으면 합성음으로 바뀜)
           kst=$(TZ=Asia/Seoul date +%Y.%m.%d-%H%M)
           grep -q "ver: '[^']*'," index.html || { echo "::error::index.html 에서 FEEDBACK.ver 를 찾지 못했습니다"; exit 1; }
           grep -q '<html lang="ko">' index.html || { echo "::error::index.html 에서 <html lang=\"ko\"> 를 찾지 못했습니다"; exit 1; }
