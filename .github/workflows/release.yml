@@ -145,9 +145,11 @@ jobs:
           kst=$(TZ=Asia/Seoul date +%Y.%m.%d-%H%M)
           grep -q "ver: '[^']*'," index.html || { echo "::error::index.html 에서 FEEDBACK.ver 를 찾지 못했습니다"; exit 1; }
           grep -q '<html lang="ko">' index.html || { echo "::error::index.html 에서 <html lang=\"ko\"> 를 찾지 못했습니다"; exit 1; }
-          sed -e "s/ver: '[^']*',/ver: 'itch-${kst}',/" -e 's/<html lang="ko">/<html lang="ko" class="itch">/' index.html > out/index.html
+          vn=$(echo "$VERSION_NAME" | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)   # 예: v1.1.9 → 1.1.9
+          sed -e "s/ver: '[^']*',/ver: 'itch-${kst}',/" -e "s/vname: '[^']*',/vname: '${vn}',/" -e 's/<html lang="ko">/<html lang="ko" class="itch">/' index.html > out/index.html
           grep -c 'class="itch"' out/index.html
           grep -o "ver: 'itch-[^']*'" out/index.html | head -1
+          grep -o "vname: '[^']*'" out/index.html | head -1
       - uses: actions/upload-artifact@v4
         with:
           name: canyon-hold-itch

@@ -14,6 +14,7 @@ html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|g
 const kst = new Date(Date.now() + 9 * 3600e3).toISOString(), stamp = 'play-' + kst.slice(0, 10).replace(/-/g, '.') + '-' + kst.slice(11, 16).replace(':', '');
 if (!/ver: '[^']*',/.test(html)) throw new Error('index.html에서 FEEDBACK.ver 를 찾지 못했습니다');
 html = html.replace(/ver: '[^']*',/, "ver: '" + stamp + "',");
+html = html.replace(/vname: '[^']*',/, "vname: '" + ((process.env.VERSION_NAME || '').match(/\d+(?:\.\d+)+/) || [''])[0] + "',");   // 로비에 1.1.9 같은 번호도 보이게(워크플로의 VERSION_NAME)
 console.log('version', stamp);
 if (html.includes('fonts.googleapis.com') || !html.includes('fonts/fonts.css') || !html.includes('class="android"')) throw new Error('index.html 구조가 바뀌어 글꼴 링크를 바꾸지 못했습니다');
 writeFileSync(resolve(here, '../www/index.html'), html);

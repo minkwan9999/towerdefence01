@@ -5753,7 +5753,7 @@ document.addEventListener('click', e => {
 });
 // ---------- 의견함: 글을 개발자의 구글 시트로 보냅니다(docs/feedback). 보내기만 하고, 게임에서는 아무것도 읽지 않습니다. ----------
 // url: Apps Script 웹 앱 주소(…/exec). 비어 있으면 보내기가 꺼집니다. ver: 출시할 때마다 바꿉니다.
-const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'dev', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.feedback.v1' };
+const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'dev', vname: '', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.feedback.v1' };
 const fbPlatform = () => { const c = document.documentElement.classList; return c.contains('ait') ? 'toss' : c.contains('android') ? 'googleplay' : /(^|\.)(itch\.zone|itch\.io)$/.test(location.hostname) ? 'itch' : 'web'; };   // ait·android 표시는 각 앱 빌드 스크립트가 붙임
 let fbType = 'etc', fbId = null, fbBusy = false;
 const fbNewId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -5980,7 +5980,7 @@ function lockToast(msg) {
   t.textContent = '🔒 ' + msg; t.classList.add('on'); clearTimeout(lockToast.h); lockToast.h = setTimeout(() => t.classList.remove('on'), 2600);
 }
 function renderLobby() {
-  $('verTag').textContent = 'v ' + FEEDBACK.ver;
+  $('verTag').textContent = 'v ' + (FEEDBACK.vname ? FEEDBACK.vname + ' · ' : '') + FEEDBACK.ver;   // 빌드가 vname(예: 1.1.9)을 찍어 주면 번호도 함께 보입니다
   lobbyBg();
   advRenderStash();
   { const ok = crazyCleared(), ms = $('modeSpecial'), ab = $('advBtn'); ms.classList.toggle('locked', !ok); ab.classList.remove('locked'); ms.querySelector('small').textContent = ok ? tr('위험을 감수하고 전공을 더') : '🔒 ' + tr('기본 모드 크레이지 클리어 후 열려요'); ab.querySelector('small').textContent = tr('로봇을 타고 사냥'); }

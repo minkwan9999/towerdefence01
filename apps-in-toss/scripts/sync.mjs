@@ -11,6 +11,7 @@ const kst = new Date(Date.now() + 9 * 3600e3).toISOString(), stamp = kst.slice(0
 let html = readFileSync(resolve(here, '../../index.html'), 'utf8').replace('<html lang="ko">', '<html lang="ko" class="ait">');
 if (!/ver: '[^']*',/.test(html)) throw new Error('index.html에서 FEEDBACK.ver 를 찾지 못했습니다');
 html = html.replace(/ver: '[^']*',/, "ver: '" + stamp + "',");
+html = html.replace(/vname: '[^']*',/, "vname: '" + ((process.env.VERSION_NAME || '').match(/\d+(?:\.\d+)+/) || [''])[0] + "',");   // 로비에 1.1.9 같은 번호도 보이게(워크플로의 VERSION_NAME)
 console.log('version', stamp);
 if (!html.includes('class="ait"')) throw new Error('index.html에서 <html lang="ko">를 찾지 못했습니다');
 writeFileSync(resolve(here, '../index.html'), html);
