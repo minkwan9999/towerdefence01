@@ -1035,6 +1035,44 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
 </style>
 </head>
 <body>
+<!-- 시작 화면(스플래시): 파일을 내려받는 동안 전투 화면 뼈대가 비쳐 보이지 않게 가립니다. 로비가 준비되면 start()가 걷어냅니다. -->
+<div id="splash" aria-hidden="true">
+<style>
+#splash { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(120% 90% at 50% 38%, #1b2a24 0%, #0e1714 70%); color: #ebe6d3; transition: opacity .35s ease; }
+#splash.out { opacity: 0; pointer-events: none; }
+#splash .sp-eye { font: 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .3em; color: #e2b54a; }
+#splash .sp-title { font: 400 clamp(34px, 11vw, 54px)/1.05 "Black Han Sans", "IBM Plex Sans KR", system-ui, sans-serif; color: #e2b54a; text-shadow: 0 3px 0 #6b5314, 0 8px 24px rgba(0,0,0,.5); letter-spacing: .02em; }
+#splash .sp-bar { width: 160px; height: 6px; border-radius: 6px; background: #2a3b33; overflow: hidden; margin-top: 18px; }
+#splash .sp-bar i { display: block; width: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #c9982f, #f1cb6a); transition: width .12s linear; }
+#splash .sp-msg { font: 13px/1 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; color: #94a397; margin-top: 8px; font-variant-numeric: tabular-nums; }
+</style>
+<div class="sp-eye">CANYON HOLD</div>
+<div class="sp-title" id="spTitle">협곡 방어전</div>
+<div class="sp-bar"><i id="spFill"></i></div>
+<div class="sp-msg"><span id="spMsg">불러오는 중…</span> <span id="spPct">0%</span></div>
+<script>
+(function () {
+  var en = false;
+  try { var l = localStorage.getItem('canyonhold.lang'); en = l === 'en' || (l !== 'ko' && !document.documentElement.classList.contains('ait') && !/^ko/i.test(navigator.language || '')); } catch (e) { /* 기본 한국어 */ }
+  if (en) { document.getElementById('spTitle').textContent = 'Canyon Hold'; document.getElementById('spMsg').textContent = 'Loading…'; }
+  /* 진행율은 실제 내려받은 양이 아니라 단계와 시간에 맞춘 추정치입니다(HTML 한 파일이라 받은 양을 알 수 없음). 로비가 준비되고 최소 2초가 지나야 100%가 됩니다. */
+  var t0 = Date.now(), MIN_MS = 2000, done = false, ready = false, p = 0, cap = 80;
+  var el = document.getElementById('splash'), fill = document.getElementById('spFill'), pct = document.getElementById('spPct');
+  function paint() { fill.style.width = p + '%'; pct.textContent = Math.floor(p) + '%'; }
+  function finish() { if (done) return; done = true; p = 100; paint(); setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 500); }, 250); }
+  var iv = setInterval(function () {
+    if (done || !document.getElementById('splash')) { clearInterval(iv); return; }
+    if (ready) { cap = 99; if (Date.now() - t0 >= MIN_MS) { clearInterval(iv); finish(); return; } }
+    p += (cap - p) * (ready ? 0.3 : 0.04); if (p > 99) p = 99; paint();
+  }, 100);
+  document.addEventListener('DOMContentLoaded', function () { cap = Math.max(cap, 90); });
+  window.addEventListener('load', function () { cap = Math.max(cap, 95); });
+  window.__hideSplash = function () { ready = true; };
+  setTimeout(window.__hideSplash, 15000);   /* 로비가 안 떠도 화면을 영영 가리지 않도록 */
+  window.addEventListener('error', function () { setTimeout(window.__hideSplash, 800); });
+})();
+</script>
+</div>
 
 <div class="app">
   <header>
@@ -12285,7 +12323,7 @@ function start(data) {
     for (const t of data.towers) { if (!TOWERS[t.type]) continue; S.gold += TOWERS[t.type].cost; place(t.type, t.c, t.r); const p = occ.get(t.c + ',' + t.r); if (p) { p.lv = t.lv; p.invested = t.invested; p.kills = t.kills; p.buff = t.buff || 1; if (t.heal && isSpecial()) p.heal = true; if (t.jelly && isSpecial()) p.jelly = true; if (['ball', 'wall', 'hook', 'whirl'].includes(t.bm) && isSpecial()) p.bm = t.bm; if (t.how && isSpecial()) { p.how = true; p.gauge = 0; } } }
     S.fx = [];
   } else showLobby();
-  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); window.__hideSplash && window.__hideSplash(); });
 }
 window.claude?.hot?.snapshot?.(() => ({
   inLobby: inLobby || !!S.chal, mode: S.mode, diff: S.diff,   /* 도전 모드는 중간부터 이어 붙일 수 없어 로비에서 새로 시작 */ map: S.map, time: S.time,
