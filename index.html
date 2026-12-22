@@ -1067,7 +1067,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
   }, 100);
   document.addEventListener('DOMContentLoaded', function () { cap = Math.max(cap, 90); });
   window.addEventListener('load', function () { cap = Math.max(cap, 95); });
-  window.__hideSplash = function () { ready = true; };
+  window.__hideSplash = function (skipMin) { ready = true; if (skipMin === true) MIN_MS = 0; };   /* 이 버전을 이미 본 적 있으면 최소 시간 없이 곧바로 걷음 */
   setTimeout(window.__hideSplash, 15000);   /* 로비가 안 떠도 화면을 영영 가리지 않도록 */
   window.addEventListener('error', function () { setTimeout(window.__hideSplash, 800); });
 })();
@@ -12323,7 +12323,7 @@ function start(data) {
     for (const t of data.towers) { if (!TOWERS[t.type]) continue; S.gold += TOWERS[t.type].cost; place(t.type, t.c, t.r); const p = occ.get(t.c + ',' + t.r); if (p) { p.lv = t.lv; p.invested = t.invested; p.kills = t.kills; p.buff = t.buff || 1; if (t.heal && isSpecial()) p.heal = true; if (t.jelly && isSpecial()) p.jelly = true; if (['ball', 'wall', 'hook', 'whirl'].includes(t.bm) && isSpecial()) p.bm = t.bm; if (t.how && isSpecial()) { p.how = true; p.gauge = 0; } } }
     S.fx = [];
   } else showLobby();
-  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); window.__hideSplash && window.__hideSplash(); });
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); let seen = false; try { seen = localStorage.getItem('canyonhold.splash.ver') === FEEDBACK.ver; localStorage.setItem('canyonhold.splash.ver', FEEDBACK.ver); } catch (e) { /* 저장 불가면 항상 최소 2초 */ } window.__hideSplash && window.__hideSplash(seen); });
 }
 window.claude?.hot?.snapshot?.(() => ({
   inLobby: inLobby || !!S.chal, mode: S.mode, diff: S.diff,   /* 도전 모드는 중간부터 이어 붙일 수 없어 로비에서 새로 시작 */ map: S.map, time: S.time,
