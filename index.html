@@ -121,6 +121,9 @@ aside { display: grid; gap: 12px; min-width: 0; }
 #tmenu button.danger small { color: #ff9a8f; }
 .tcol { position: relative; }
 .tcol button.danger { margin-left: 0; }
+button.tgtbtn.on { border-color: #ffd24a; background: #3a3017; color: #ffd24a; }
+button.tgtbtn.glow { animation: tgtGlow .9s ease-in-out infinite; }
+@keyframes tgtGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 74, .0); } 50% { box-shadow: 0 0 0 6px rgba(255, 210, 74, .55); } }
 #tmenu button.x { font-size: 25px; border-color: #5a635d; color: #c9d1cb; }
 #tmenu button.on { border-color: #c2a6ff; }
 #tmenu button:disabled { opacity: 1; background: #1c2320; border-color: #3d4642; color: #7c857f; box-shadow: 0 2px 8px rgba(0,0,0,.55); }   /* 투명도로 흐리게 하지 않고 불투명한 회색 단추로(뒤 배경이 비쳐 보이지 않게) */
@@ -637,7 +640,12 @@ img.mi { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .fine { color: var(--muted); font-size: 12px; margin: 0; }
 .tcard.locked { cursor: not-allowed; }
 .tcard.locked canvas { opacity: .3; filter: grayscale(1); }
-.tcard.locked .cost { color: var(--muted); }
+.tcard.locked .cost { color: var(--muted); white-space: pre-line; text-align: center; line-height: 1.15; font-size: 12px; }
+.tcard.locked.canbuy { cursor: pointer; border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass), 0 0 10px rgba(226, 181, 74, .45); }
+.tcard.locked.canbuy canvas { opacity: .75; filter: none; }
+.tcard.locked.canbuy .cost { color: var(--brass); }
+.menu-btn { position: relative; }
+.menu-btn.alert::after { content: '!'; position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #e65a4f; color: #fff; font: 800 12px/18px var(--f-mono), monospace; text-align: center; box-shadow: 0 0 0 2px var(--panel, #10181b); }
 .overlay .row { justify-content: center; }
 .reward { display: grid; gap: 8px; width: 100%; margin-top: 6px; }
 .reward[hidden] { display: none; }
@@ -1231,7 +1239,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
     <div class="lm-head"><h2 id="lmHelpTitle">게임 방법</h2><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
     <div class="lm-tabs" role="tablist"><button class="lm-tab" type="button" role="tab" data-tab="paneHow" aria-selected="true">방법</button><button class="lm-tab" type="button" role="tab" data-tab="paneMaps" aria-selected="false">맵</button></div>
     <div class="lm-body">
-      <div class="lm-pane" data-pane="paneHow"><div id="introPanel" class="lobby-help"><p class="lobby-intro" data-t="intro">난이도를 고르고 마지막 웨이브까지 막으세요(이지 10 · 노멀 12 · 하드 14 · 헬 16 · 크레이지 18웨이브). <b>클리어하면 전공</b>를 받습니다. 금화는 판이 끝나면 사라지고 전공만 남습니다. 같은 난이도를 몇 번이든 다시 할 수 있고, 모은 포인트로 패시브 스킬을 올리거나, 무기고에서 새 무기를 해제합니다. 맵의 장애물은 판 안에서 금화로 치울 수 있습니다. 맵은 5종이고 판마다 무작위로 나옵니다. 난이도가 한 단계 오를 때마다 적의 체력과 속도가 1.2배가 됩니다.</p></div><p class="fine">기록과 전공은 이 브라우저에 저장됩니다. 시간은 게임 속도와 상관없이 게임 안의 시간으로 잽니다.</p></div>
+      <div class="lm-pane" data-pane="paneHow"><div id="introPanel" class="lobby-help"><p class="lobby-intro" data-t="intro">난이도를 고르고 마지막 웨이브까지 막으세요(이지 10 · 노멀 12 · 하드 14 · 헬 16 · 크레이지 18웨이브). <b>클리어하면 전공</b>를 받습니다. 금화는 판이 끝나면 사라지고 전공만 남습니다. 같은 난이도를 몇 번이든 다시 할 수 있고, 모은 포인트로 패시브 스킬을 올리거나, 무기고에서 새 무기를 해제합니다. 맵의 장애물은 판 안에서 금화로 치울 수 있습니다. 맵은 5종이고 판마다 무작위로 나옵니다. 난이도가 오를수록 적의 체력과 속도가 커집니다. 이지는 Lv.3 타워 2개, 노멀은 Lv.3 타워 1개를 놓고 시작합니다.</p></div><p class="fine">기록과 전공은 이 브라우저에 저장됩니다. 시간은 게임 속도와 상관없이 게임 안의 시간으로 잽니다.</p></div>
       <div class="lm-pane" data-pane="paneMaps" hidden><p class="fine">맵은 판마다 무작위로 나와요.</p><div class="maps" id="maps"></div></div>
     </div>
   </div>
@@ -1279,6 +1287,25 @@ const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: r
 const HAPTIC_KEY = 'canyonhold.haptic';
 const hapticOn = () => { try { return localStorage.getItem(HAPTIC_KEY) !== '0'; } catch (e) { return true; } };
 const hapticSet = on => { try { localStorage.setItem(HAPTIC_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ } };
+// ---------- 성능 자동 조절 ----------
+// 모드: auto(기본) · save(절전, 30fps) · high(고화질, 프레임 제한 없음). 자동은 판 중에 계속 느리면 단계를 한 단계씩만 내립니다(한 판 안에서는 다시 올리지 않음).
+// 단계 0: 60fps · 해상도 그대로 / 1: 해상도 ≤1.5 / 2: ≤1.25 · 30fps / 3: ≤1 · 30fps. 마지막 단계는 기기에 저장해 다음 판도 거기서 시작하고, 7일이 지나면 한 단계 되돌려 다시 시험합니다.
+const PERF_KEY = 'canyonhold.perf', PERF_LV_KEY = 'canyonhold.perf.lv';
+const PERF_LV = [{ dpr: 9, fps: 60 }, { dpr: 1.5, fps: 60 }, { dpr: 1.25, fps: 30 }, { dpr: 1, fps: 30 }];   // dpr: 해상도 배율 상한
+let perfMode = 'auto', perfLv = 0, perfSlow = 0, perfPlay = 0, perfLast = 0, perfGlowOff = false, perfRef = 16.7, perfRafT = 0, perfRafN = 0; const perfRafBuf = [];
+try {
+  const m = localStorage.getItem(PERF_KEY); if (m === 'save' || m === 'high') perfMode = m;
+  const [a, b] = String(localStorage.getItem(PERF_LV_KEY) || '').split('@'); perfLv = Math.max(0, Math.min(3, parseInt(a, 10) || 0));
+  if (perfLv > 0 && Date.now() - (+b || 0) > 7 * 864e5) { perfLv--; localStorage.setItem(PERF_LV_KEY, perfLv + '@' + Date.now()); }
+} catch (e) { /* 저장소를 못 쓰면 자동 0단계로 시작 */ }
+const perfLevel = () => perfMode === 'high' ? -1 : perfMode === 'save' ? 2 : perfLv;
+const perfFps = () => { const l = perfLevel(); return l < 0 ? 0 : PERF_LV[l].fps; };   // 0 = 제한 없음
+const perfDprCap = () => { const l = perfLevel(); return l < 0 ? 9 : PERF_LV[l].dpr; };
+// 번지는 빛(shadowBlur)은 모바일 GPU에 가장 무거운 그리기라서, 1단계 이상(자동 하향·절전)에서는 모두 끕니다. 0단계와 고화질은 그대로입니다.
+const perfGlowRefresh = () => { perfGlowOff = perfLevel() >= 1; };
+try { const sb = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur'); if (sb && sb.set) Object.defineProperty(CanvasRenderingContext2D.prototype, 'shadowBlur', { configurable: true, enumerable: sb.enumerable, get() { return sb.get.call(this); }, set(v) { sb.set.call(this, perfGlowOff ? 0 : v); } }); } catch (e) { /* 지원하지 않으면 그대로 그립니다 */ }
+perfGlowRefresh();
+const perfSetMode = m => { perfMode = m; perfGlowRefresh(); perfSlow = 0; perfPlay = 0; try { localStorage.setItem(PERF_KEY, m); } catch (e) { /* ignore */ } perfApply(); };
 const haptic = pat => { if (!hapticOn() || !navigator.vibrate) return; try { navigator.vibrate(pat); } catch (e) { /* ignore */ } };   // pat: 밀리초 숫자 또는 [울림, 쉼, 울림…]
 
 // ---------- language ----------
@@ -1549,9 +1576,9 @@ const TOWERS = {
   police: { name: '새총',       ap: 0, cost: 50,  range: 2.6, dmg: 11, rate: .45, color: '#d9a066', desc: '작은 돌을 빠르게 연달아 쏩니다. 어디에 두어도 제 몫을 합니다.' },
   fire:   { name: '느림보 총',  ap: 0, cost: 70,  range: 2.3, dmg: 6,  rate: .7, slow: .45, slowDur: 1.6, color: '#9bd65a', desc: '끈적한 젤리를 맞은 적은 느려집니다. 화력 좋은 무기 앞에 두세요.' },
   dump:   { name: '소형 대포',  ap: 10, cost: 60,  range: 2.4, dmg: 30, rate: 1.5, splash: .95, color: '#e8955a', desc: '포탄이 떨어진 자리 주변을 모두 때립니다.' },
-  bumper: { name: '빽 총',      ap: 30, cost: 60,  range: 1.4, dmg: 14, rate: .9, knock: .6, color: '#ff5fa2', desc: '용수철 힘으로 가까이 온 적을 뒤로 날려 보냅니다. 총체력이 작은 적은 멀리, 큰 적은 조금만 밀립니다.' },
-  crane:  { name: '대형 대포',  ap: 40, cost: 80,  range: 2.0, dmg: 90, rate: 2.4, splash: .6, color: '#c98a4a', desc: '무거운 포탄을 쏩니다. 느리지만 한 방이 아주 셉니다.' },
-  flume:  { name: '빙결총',     ap: 50, cost: 90,  range: 1.9, dmg: 18, nodmg: true, defRange: -.4, rate: 1.3, pulse: true, freeze: .5, color: '#86d0ee', desc: '냉기를 뿜어 범위 안의 적 모두를 잠깐 얼려 멈춰 세웁니다.' },
+  bumper: { name: '빽 총',      ap: 20, cost: 60,  range: 1.4, dmg: 14, rate: .9, knock: .6, color: '#ff5fa2', desc: '용수철 힘으로 가까이 온 적을 뒤로 날려 보냅니다. 총체력이 작은 적은 멀리, 큰 적은 조금만 밀립니다.' },
+  crane:  { name: '대형 대포',  ap: 20, cost: 80,  range: 2.0, dmg: 90, rate: 2.4, splash: .6, color: '#c98a4a', desc: '무거운 포탄을 쏩니다. 느리지만 한 방이 아주 셉니다.' },
+  flume:  { name: '빙결총',     ap: 25, cost: 90,  range: 1.9, dmg: 18, nodmg: true, defRange: -.4, rate: 1.3, pulse: true, freeze: .5, color: '#86d0ee', desc: '냉기를 뿜어 범위 안의 적 모두를 잠깐 얼려 멈춰 세웁니다.' },
   tank:   { name: '강력 새총',  ap: 60, cost: 160, range: 3.6, dmg: 70, rate: 1.6, color: '#e2b54a', desc: '사거리가 가장 깁니다. 멀리서 큰 돌을 세게 날립니다.' },
 };
 const DIFF_BASE = 1.15, DIFF_STEP = 1.155;   // 기본 모드: 이지 ×1.15 … 크레이지 ×2.05 (예전 ×1.0 … ×2.07)
@@ -1563,14 +1590,15 @@ const DIFFS = [
   { id: 'crazy',  name: '크레이지', ap: 80, color: '#e65a4f' },
 ];
 // 특수 모드는 별도 곡선: 이지가 기본 크레이지의 SPECIAL.base 배에서 시작하고 단계마다 SPECIAL.step 배
-const dmult = (i, sp = isSpecial()) => sp ? DIFF_BASE * Math.pow(DIFF_STEP, 4) * SPECIAL.base * Math.pow(SPECIAL.step, i) : DIFF_BASE * Math.pow(DIFF_STEP, i);
+const BASIC_MUL = [1.15, 1.3, 1.5, 1.6, 1.7];   // 기본 모드 난이도 배율(적 체력·속도): 이지·노멀·하드·헬·크레이지. 특수 모드는 아래 곡선을 그대로 씁니다.
+const dmult = (i, sp = isSpecial()) => sp ? DIFF_BASE * Math.pow(DIFF_STEP, 4) * SPECIAL.base * Math.pow(SPECIAL.step, i) : BASIC_MUL[Math.max(0, Math.min(4, i | 0))];
 const mmss = sec => { sec = Math.max(0, Math.floor(sec)); return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); };
 const SAVE_KEY = 'canyonhold.progress.v1';
 function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -1633,6 +1661,7 @@ const ER = 16;
 // 특수 모드: 기본 모드에는 없는 '검은 차량의 타워 공격'이 있고, 클리어 전공이 apMul 배입니다.
 Object.assign(EN, { '임시 코드 만들기': 'Make temp code', '임시 코드로 받기': 'Get by temp code', '임시 코드 (예: K7M2-9QXP)': 'Temp code (e.g. K7M2-9QXP)', '임시 코드는 서버에 2시간 동안만 보관되고 자동으로 지워져요. 2시간 안에는 몇 번이든 받을 수 있어요.': 'A temp code is kept on a server for 2 hours only, then deleted automatically. You can use it as many times as you like within 2 hours.', '틀린 입력이 너무 많아 잠시 막혔어요. 10분 뒤에 다시 해 주세요.': 'Too many wrong tries. Please try again in 10 minutes.', '코드를 찾을 수 없어요. 2시간이 지났거나 잘못 입력했을 수 있어요.': 'Code not found. It may have expired (2 hours) or been typed wrong.', '지금은 사용자가 많아요. 잠시 뒤에 다시 해 주세요.': 'Busy right now. Please try again in a moment.', '서버와 연결하지 못했어요. 인터넷을 확인하거나 긴 코드 방식을 써 주세요.': 'Couldn\'t reach the server. Check your connection or use the long code instead.', '올리는 중…': 'Uploading…', '받는 중…': 'Fetching…', '코드는 {c} 예요. 2시간 안에 새 기기의 설정에서 「임시 코드로 받기」를 눌러 입력하세요.': 'Your code is {c}. Within 2 hours, open Settings on the new device, tap "Get by temp code" and enter it.', '임시 코드 8자리를 입력해 주세요.': 'Please enter the 8-character temp code.', '기록을 받았어요. 이 기기의 지금 기록이 바뀌어요. 계속하려면 「코드로 불러오기」를 눌러 주세요.': 'Progress received. Your current progress on this device will be replaced. Tap "Load from code" to continue.', '기록 옮기기': 'Move your progress', '기록은 이 기기의 브라우저에만 저장돼요. 다른 기기로 옮기려면 여기서 코드를 만들어 복사한 뒤, 옮길 기기의 설정에서 붙여넣어 주세요.': 'Your progress is saved only in this device\'s browser. To move it, make a code here, copy it, and paste it into Settings on the other device.', '저장 코드가 여기에 나와요 · 불러올 코드는 여기에 붙여넣기': 'Your code appears here · paste a code here to load it', '코드 만들기·복사': 'Make & copy code', '코드로 불러오기': 'Load from code', '코드를 복사했어요. 옮길 기기의 설정에서 붙여넣고 「코드로 불러오기」를 눌러 주세요.': 'Code copied. On the other device, paste it in Settings and tap "Load from code".', '코드를 만들었어요. 위 칸을 길게 눌러 직접 복사해 주세요.': 'Code ready. Long-press the box above to copy it yourself.', '코드를 읽을 수 없어요. 처음부터 끝까지 그대로 붙여넣었는지 확인해 주세요.': 'Couldn\'t read that code. Make sure you pasted all of it, unchanged.', '이 기기의 지금 기록이 코드의 기록으로 바뀌어요. 계속하려면 한 번 더 눌러 주세요.': 'Your current progress on this device will be replaced by the code\'s. Tap once more to continue.', '불러왔어요! 게임을 다시 시작합니다…': 'Loaded! Restarting the game…', '저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.': 'Couldn\'t save. Please check your browser storage.', '특수 크레이지 클리어 후': 'Clear Special Crazy first', '저주! 타워가 흩어져요': 'Curse! Towers scatter', '날아갔어요!': 'Flung away!', '버텼어요': 'Held on', '젤리 탱크로 변신!': 'Jelly Tank!', '젤리 탱크': 'Jelly Tank', '🟢 젤리 탱크로 변신': '🟢 Become Jelly Tank', '🟢 변신': '🟢 Morph', '맞은 자리에 젤리 웅덩이를 남겨 차량과 적 타워를 느리게 해요. 대신 공격이 느려 피해는 4분의 1이에요.': 'Leaves a jelly puddle where it hits, slowing vehicles and enemy towers. It fires slower, so it deals a quarter of the damage.', '반대편 길로!': 'To the other road!', '💀 해골차 등장!': '💀 Skull Car!', '죽으면 반대편 길에 오토바이가 나와요': 'When it dies, motorbikes appear on the other road', '쌍둥이 협곡': 'Twin Canyon', '도전 {n}': 'Challenge {n}', '준비 중이에요': 'Coming soon', '가시덤불 미로': 'Bramble Maze', '검은 요새': 'Black Fortress', '타워와 덤불로 길을 만들어요. 웨이브마다 덤불이 바뀌어요.': 'Build the road with towers and brambles. Brambles shift every wave.', '가시덤불': 'Brambles', '모험의 로봇이 출동해요. 관문 3개를 부수고 본성을 함락하세요.': 'Your Adventure robot deploys. Break three gates, then take the keep.', '💥 관문 파괴! 남은 관문 {n}개': '💥 Gate destroyed! {n} left', '🏰 본성이 나타났어요!': '🏰 The keep has appeared!', '🏰 검은 요새 함락!': '🏰 The Black Fortress has fallen!', '🔒 {n}웨이브부터': '🔒 From wave {n}', '충격파 준비 중': 'Shockwave charging', '눌러서 충격파': 'Tap: shockwave', '마비!': 'Jammed!', '마비 해제': 'Unjammed', '로봇 복귀!': 'Robot is back!', '로봇 복귀까지': 'Robot returns in', '회피!': 'Dodged!', '이번엔 공격이에요! 타워를 차량으로 이끌고 로봇과 함께 요새를 함락하세요.': 'Your turn to attack! Lead your towers as vehicles and storm the fortress.', '무기 카드를 눌러 부대를 만들고 출발하세요': 'Tap weapon cards to build a convoy, then set off', '부대가 가득 찼어요': 'Convoy is full', "⚔ 부대 출격 (도전 3)": "Squad sortie (Challenge 3)", "타워 메뉴의 🚚 합류를 누르면 진지에서 기다립니다. 화면 아래 ⚔ 출전 버튼을 누르면 한 줄로 함께 출발합니다. 한 번에 최대 8대까지 합류할 수 있고, 출전한 뒤에는 다시 8대까지 보낼 수 있습니다. 부대나 로봇이 적 기관포·화염탑·전격탑에 닿으면 멈춰서 부술 때까지 싸웁니다. 곡사포는 출전할 수 없습니다.": "Tap \ud83d\ude9a in the tower menu to wait at camp. Press \u2694 Sortie to march out in single file. Up to 8 can wait per sortie, and you can send 8 more after they leave. The squad and robot stop to fight when they reach an enemy gun, flame or shock tower. Howitzers cannot sortie.", "💥 타워 파괴 (도전 3)": "Tower destruction (Challenge 3)", "설치한 타워의 체력이 0이 되면 바로 부서집니다. 적 타워는 부대가 멈춰서 부수거나, 사거리가 닿는 설치 타워(기관포·박격포·화염탑·전격탑·석상)가 쏴서 부술 수 있습니다.": "A placed tower at 0 HP is destroyed at once. Enemy turrets can be destroyed by the squad, or by placed towers in range (guns, mortars, flame, shock, statues).", "✨ 3단계 변신 (특수·도전)": "Level 3 forms (Special / Challenge)", "전공으로 한 번 해금한 뒤 금화를 내고 변신합니다. 새총→힐러 탱크, 느림보 총→젤리 탱크, 대형 대포→곡사포.": "Unlock once with Valor, then pay gold. Slingshot\u2192Healer Tank, Slow gun\u2192Jelly Tank, Big Cannon\u2192Howitzer.", "🎯 곡사포": "Howitzer", "웨이브 중 40초 동안 게이지가 찹니다. 가득 차면 눌러서 게임을 멈추고, 6칸 안의 떨어뜨릴 곳을 고르면 포탄 3발이 떨어집니다. 다시 누르면 취소. 대신 일반 공격은 하지 않습니다.": "Charges for 40s during waves. When full, tap it to pause, then pick a spot within 6 tiles for 3 shells. Tap it again to cancel. It no longer fires normal shots.", "🌋 화산과 용암 (도전 3)": "Volcanoes and lava (Challenge 3)", "타워를 지을 수 없는 장애물입니다. 두 번 누르면 금화 50으로 식혀 없앱니다. 성문이 부서진 뒤 새로 솟는 용암은 5초 안에 식히지 않으면 그 자리의 타워를 삼킵니다.": "They block building. Tap twice to cool for 50 gold. After the gate falls, new lava swallows a tower unless cooled within 5s.", "👁 저주의 눈 첨탑 (도전 3)": "Cursed eye spire (Challenge 3)", "돌아가는 빛에 닿은 타워와 부대는 3초 동안 돌이 됩니다. 부수면 금화 70을 받습니다.": "Its turning beam petrifies towers and units for 3s. Destroy it for 70 gold.", "🔥⚡ 새 적 타워와 차량 (도전 3)": "New enemy turrets and cars (Challenge 3)", "2단계부터 화염탑(짧은 거리에서 부채꼴 불길)과 불꽃차(맞은 타워에 화상)가 나옵니다. 3단계에는 번개가 옆 타워로 튀는 전격탑과, 주기적으로 사라져서 공격받지 않는 그림자차가 나옵니다. 그림자차는 느리게 하거나 묶으면 사라지지 못합니다. 2단계부터는 곡사포 타워가 가끔 대형 미사일을 쏩니다. 경보가 울리고 시간이 느려지면 날아오는 미사일을 눌러 요격하세요. 못 누르면 부대 차량이 파괴되고 로봇은 크게 다칩니다.": "From stage 2: flame towers (short-range cone of fire) and flame cars (burn the towers they hit). Stage 3 adds shock towers (lightning jumps to nearby towers) and shade cars that fade out periodically and cannot be hit. Slow or freeze a shade car to stop it fading. From stage 2, mortar towers sometimes fire a big missile: when the alarm sounds and time slows, tap the missile to shoot it down. If you miss, convoy cars are destroyed and the robot takes heavy damage.", "🏰 검은 요새 (도전 3)": "Black Fortress (Challenge 3)", "10웨이브에 성문 보호막이 풀립니다. 성문을 부수면 내성이 어두워지고 감옥의 동료를 구할 수 있습니다. 요새의 주인을 잡아야 본성이 열리고, 주인이 진지에 닿으면 집니다.": "The gate shield drops at wave 10. Past the gate it is dark, and you can free a prisoner. Kill the Lord to open the keep; you lose if the Lord reaches your camp.", "☠ 도전 모드의 적": "Challenge enemies", "해골차: 표적이 된 타워 2대를 옮깁니다(그 전에 잡으면 취소). 검은 거미: 주변 타워를 잠시 마비시킵니다. 검은 지네: 마디가 끊어질수록 빨라집니다.": "Skull car: moves 2 targeted towers (kill it first to cancel). Black spider: stuns nearby towers. Black centipede: speeds up as segments break.", "전장 요소": "Battlefield", "👆 다 모았으면 눌러요": "\ud83d\udc46 Press when ready", '부서지기 직전이라 못 나가요': 'Too damaged to march', '타워 파괴!': 'Tower destroyed!', '타워 위험! 더 맞으면 파괴': 'Tower failing! More hits destroy it', '부대 합류!': 'Joined the squad!', '⚔ 부대 {n}대 출전!': '⚔ {n} units march out!', '⚔ 출전 ({n})': '⚔ Sortie ({n})', '🚚 누르면 부대에 합류해요!': 'Tap 🚚 to join the squad!', '합류': 'Join', '부대에 합류': 'Join the squad', '한 번 더 누르면 식혀요 (금화 {n})': 'Tap again to cool ({n} gold)', '금화가 부족해요': 'Not enough gold', '용암은 두 번 눌러 식힐 수 있어요 (금화 {n})': 'Tap lava twice to cool it ({n} gold)', '힐러 탱크': 'Healer Tank', '곡사포': 'Howitzer', '전공이 {n} 부족해요': 'Need {n} more Valor', '한 번 더 누르면 {n} 전공으로 해금': 'Tap again to unlock for {n} Valor', '{name} 해금: {n} 전공 · 한 번 더 누르세요': 'Unlock {name}: {n} Valor · tap again', '해금!': 'Unlocked!', '곡사포로 변신!': 'Howitzer!', '🎯 곡사포로 변신': '🎯 Become a howitzer', '사거리 밖이에요': 'Out of range', '포격 준비!': 'Barrage ready!', '눌러서 포격': 'Tap to fire', '떨어뜨릴 곳을 누르세요': 'Tap where to strike', '돌이 됐어요!': 'Turned to stone!', '출전': 'Deploy', '🚚 누르면 길로 출전해요!': '🚚 sends it down the road!', '이 타워를 눌러 보세요': 'Tap this tower', '🌑 요새가 무너집니다! 용암을 피해 포로를 구하세요': '🌑 The fortress is collapsing! Dodge lava, free the prisoner', '⛓ 포로 구출! 영웅 대포가 합류합니다': '⛓ Freed! A hero cannon joins you', '👑 요새의 주인이 옵니다! 본진에 닿으면 패배': '👑 The Lord is coming! Stop it before your base', '용암에 삼켜졌어요!': 'Swallowed by lava!', '요새 주인을 잡으세요': 'Kill the Lord', '요새의 주인 격파!': 'Lord defeated!', '성문 돌파! 강화를 하나 고르세요': 'Gate broken! Pick one upgrade', '이제 적이 본성에서 더 강해져 나옵니다': 'Stronger enemies now come from the keep', '기동대': 'Strike force', '출전 8대 → 12대, 이동이 30% 빨라짐': 'Deploy 12 instead of 8, 30% faster', '철벽': 'Iron wall', '설치한 타워가 받는 피해 절반': 'Built towers take half damage', '로봇 각성': 'Robot awakening', '충격파 2배 자주, 로봇 체력 1.5배': 'Shockwave twice as often, 1.5x robot HP', '💀 해골차 등장! 표적이 뜨면 서둘러 잡으세요': '💀 Skull car! Kill it when targets appear', '💀 5웨이브마다 해골차가 타워를 옮겨요': '💀 Every 5th wave a car moves your towers', '💀 다음 웨이브에 해골차가 옵니다': '💀 Skull car next wave', '타워를 옮깁니다': 'Moves towers', '지금 잡으면 취소!': 'Kill to cancel!', '표적 고정!': 'Locked!', '해골차 1대 포함: 타워 {n}대를 표적으로 잡아 옮깁니다. 그 전에 잡으면 취소!': 'Includes 1 skull car: it locks {n} towers, then moves them. Kill it first to cancel!', '🕷 거미 요새 등장! 타워가 마비됩니다': '🕷 Spider Fortress! It stuns towers', '🐛 철갑 지네 등장! 마디를 떼어낼수록 빨라집니다': '🐛 Armored Centipede! It speeds up as it loses segments', '🔓 본성 보호막 해제! 총공격': '🔓 Keep shield down! All-out attack', '🔓 성문 보호막 해제! 뚫고 들어가세요': '🔓 Gate shield down! Break through', '{n}웨이브': 'Wave {n}', '타워를 짓고, 눌러서 🚚 출전! 본성을 부수세요': 'Build, tap it, 🚚 deploy. Take the keep!', '출전!': 'Deployed!', '타워 마비!': 'Tower stunned!', '길로 출전': 'Deploy to road', '💥 성문 돌파! 이제 성벽 너머에도 지을 수 있어요 · 금화 +100': '💥 Gate breached! You can now build beyond the wall · +100 gold', '부대가 전멸했습니다': 'Your convoy was wiped out', '플레이 시간 {t}.': 'Play time {t}.', '버틴 보상: 전공 +{n}': 'Consolation reward: +{n} Valor', '성문을 뚫고 안쪽 본성을 함락하세요 — 미니맵을 누르면 둘러볼 수 있어요': 'Break the gate and storm the keep. Tap the minimap to look around', '💥 성문 돌파! 부대 수리 · 금화 +100': '💥 Gate breached! Convoy repaired, +100 gold', '1구역 외성 — 성문을 부수세요': 'Sector 1: break the gate', '2구역 내성 — 정비 완료! 금화 +100, 보충하고 출발하세요': 'Sector 2: repaired! +100 gold. Reinforce and set off', '💥 성문 돌파!': '💥 Gate breached!', '차량을 사고 로봇을 눌러 출전시키세요': 'Buy vehicles and tap the robot to deploy it', '먼저 차량을 사거나 로봇을 출전시키세요': 'Buy a vehicle or deploy the robot first', '로봇 출전!': 'Robot deployed!', '눌러서 출전': 'Tap to deploy', '먼저 차량을 사세요': 'Buy a vehicle first', '차량 파괴!': 'Vehicle lost!', '⏸ 부대 정지': '⏸ Halt', '▶ 다시 진격': '▶ Advance', '▶ 출발': '▶ Set off', '적 포탑': 'Enemy turret', '남은 적 타워': 'Enemy towers', '요새 공략': 'Assault', '부대': 'Convoy', '무기 카드를 눌러 차량을 사고, 차량을 눌러 강화·변신해요. 로봇은 눌러서 출전시키면 부대를 따라가며 싸우고, 다시 누르면 충격파. 붉은 원은 미사일이 떨어질 자리예요.': 'Tap weapon cards to buy vehicles, tap a vehicle to upgrade it. Tap the robot to deploy it, tap again for a shockwave. Red circles mark incoming missiles.', '로봇 대파! 잠시 후 복귀': 'Robot down! Returning soon', '검은 요새 함락!': 'Black Fortress has fallen!', '새 길 {n}칸': 'New road {n}', '길 그대로': 'Road unchanged', '여기는 놓을 수 없어요': 'Cannot build here', '길이 두 갈래예요. 길마다 짧게 또는 길게 골라요.': 'Two roads. Pick short or long for each.', '도전하기': 'Challenge', '단계 목록': 'Stages', '① 둘 다 짧게': '① Both short', '② 위만 길게': '② Top long', '③ 아래만 길게': '③ Bottom long', '④ 둘 다 길게': '④ Both long', '지난번 조건': 'Last setup', '같은 조건으로 도전': 'Retry same setup', '조건 바꾸기': 'Change setup', '이 조건으로 도전': 'Start with this setup', '클리어 전공': 'Clear Valor', '위쪽 길': 'Top road', '아래쪽 길': 'Bottom road', '놓을 수 있는 칸': 'Open tiles', '길이 두 갈래예요. 시작 전에 각 길을 짧게 또는 길게 고르면, 판이 끝날 때까지 바꿀 수 없어요. 길게 하면 오래 맞히지만 우회로(주황 점선)에서 차량이 빨라져요. 짧은 길을 고를수록 보상이 커지고, 같은 조합을 반복해서 깨면 보상이 줄어요.': 'Two roads. Before starting, pick short or long for each road; it stays until the run ends. A long road keeps enemies in range longer, but vehicles speed up on the detour (orange dashes). Shorter roads pay more, and repeating the same setup pays less.', '도전 모드': 'Challenge Mode', '도전 모드: 미궁': 'Challenge: The Maze', '🏔 도전 모드: 미궁': '🏔 Challenge: The Maze', '도전 모드 보너스 ×{m}': 'Challenge bonus ×{m}', '도전 시작': 'Start challenge', '길과 규칙이 다른 특별 맵': 'Special maps with new roads and rules', '특수 모드 크레이지를 클리어한 분만 도전할 수 있어요. 코스마다 길과 규칙이 달라요.': 'Only players who cleared Special Crazy can enter. Each course has its own road and rules.', '없음': 'None', '특수 모드 크레이지를 클리어하면 열려요': 'Opens after you clear Special Crazy', '특수 모드 크레이지 클리어 후 열려요': 'Clear Special Crazy to unlock', '아주 긴 길을 따라 검은 차량이 몰려와요. 특수 모드 크레이지 규칙 그대로, 클리어 전공은 ×{m}배예요.': 'Black vehicles swarm along a very long road. Same rules as Special Crazy, with ×{m} clear Valor.' });
 if (IS_EN) Object.assign(EN, { '새로 열렸어요!': 'Newly unlocked!', '기본 모드 크레이지 클리어!': 'Classic Crazy cleared!', '특수 모드': 'Special mode', '위험을 감수하고 전공을 더 받아요': 'Take on more risk for more Valor', '모험 모드': 'Adventure mode', '로봇으로 괴물을 사냥해요': 'Hunt monsters with a robot', '상점 특수 강화': 'Special shop upgrades', '특수 모드 전용 강화를 살 수 있어요': 'Buy upgrades that only work in Special', '확인': 'OK' });
+if (IS_EN) Object.assign(EN, { '센 적 먼저': 'Strongest first', '센 적': 'Strongest', '센 적부터 쏴요': 'Shoots the strongest first', '앞에 있는 적부터 쏴요': 'Shoots the front-most first', '앞에 있는 적': 'Front-most', '노리는 적': 'Targets', '켬': 'On', '끔': 'Off', '보스는 「센 적 먼저」를 켜면 빨리 잡아요': 'Turn on "Strongest first" to take down bosses faster', '해금': 'Unlock', '전공으로 새 무기를 해금할 수 있어요! 로비의 상점 → 무기고, 또는 게임 중 잠긴 무기 카드를 눌러 보세요.': 'You can unlock a new weapon with Valor! Open Shop → Armory in the lobby, or tap a locked weapon card during a game.', '전공을 모으면 잠긴 무기를 해금할 수 있어요 (다음: {n} {a} {p}).': 'Earn Valor to unlock locked weapons (next: {n}, {a} {p}).', '성능': 'Performance', '화질·프레임': 'Quality & FPS', '자동': 'Auto', '절전': 'Saver', '고화질': 'High', '자동: 느려질 때만 화질을 조금씩 낮춰요. 절전: 30프레임으로 열을 줄여요. 고화질: 프레임 제한 없이 가장 선명하게 그려요. 눌러서 바꿔요.': 'Auto lowers quality a little only when the game slows down. Saver runs at 30 fps to reduce heat. High has no frame limit and is the sharpest. Tap to switch.', '📉 화질을 조금 낮췄어요': '📉 Quality lowered a bit' });
 if (IS_EN) Object.assign(EN, { '호감도 +{n} · {name}': 'Affection +{n} · {name}', '로비에서 대화 상대를 고르면 클리어마다 호감도 +{n}': 'Pick a chat partner in the lobby to earn affection +{n} per clear' });
 const SPECIAL = { apMul: 2, base: 1.07, step: 1.08, fireMul: 1.6 };
 // 기본 모드 크레이지를 한 번 클리어해야 특수 모드·모험이 열립니다.
@@ -1997,6 +2026,7 @@ function updateSoundUI() {
   }
   const pop = document.getElementById('sndPop'); if (!pop) return;
   { const b = pop.querySelector('[data-haptic]'); if (b) { const on = hapticOn(); b.setAttribute('aria-checked', String(on)); b.textContent = on ? tr('켜짐') : tr('꺼짐'); } }
+  { const b = pop.querySelector('[data-perf]'); if (b) b.textContent = tr(perfMode === 'save' ? '절전' : perfMode === 'high' ? '고화질' : '자동') + (perfMode === 'auto' && perfLv > 0 ? ' · ' + perfLv : ''); }
   { const b = pop.querySelector('[data-stats]'); if (b) { const on = statsOn(); b.setAttribute('aria-checked', String(on)); b.textContent = on ? tr('켜짐') : tr('꺼짐'); } }
   for (const [kind, on] of [['music', SND.music], ['sfx', SND.sfx]]) {
     const b = pop.querySelector(`[data-snd="${kind}"]`); b.setAttribute('aria-checked', String(on)); b.textContent = on ? tr('켜짐') : tr('꺼짐');
@@ -2014,6 +2044,9 @@ function updateSoundUI() {
     <h4 class="snd-sec">📳 ${tr('진동')}</h4>
     <div class="snd-row"><span>${tr('보스 격파 진동')}</span><button class="btn snd-sw" type="button" role="switch" data-haptic></button></div>
     <p class="snd-note">${tr('보스를 쓰러뜨릴 때 휴대폰이 울려요. 아이폰 사파리는 웹 게임 진동을 지원하지 않아서 울리지 않아요.')}</p>
+    <h4 class="snd-sec">⚡ ${tr('성능')}</h4>
+    <div class="snd-row"><span>${tr('화질·프레임')}</span><button class="btn snd-sw" type="button" data-perf></button></div>
+    <p class="snd-note">${tr('자동: 느려질 때만 화질을 조금씩 낮춰요. 절전: 30프레임으로 열을 줄여요. 고화질: 프레임 제한 없이 가장 선명하게 그려요. 눌러서 바꿔요.')}</p>
     <h4 class="snd-sec">📊 ${tr('개인정보·통계')}</h4>
     <div class="snd-row"><span>${tr('익명 통계')}</span><button class="btn snd-sw" type="button" role="switch" data-stats></button></div>
     <p class="snd-note">${tr('난이도를 처음 클리어하면 난이도·모드·접속한 곳·버전·언어만 익명으로 보내요. 보낸 기록은 게임 밸런스를 조정하는 데에만 써요. 이름이나 기기 정보는 보내지 않고, 끄면 보내지 않아요.')}</p>
@@ -2098,6 +2131,7 @@ function updateSoundUI() {
     const sw = ev.target.closest('[data-snd]');
     if (sw) { const k = sw.dataset.snd; SND.set(k, !(k === 'music' ? SND.music : SND.sfx)); updateSoundUI(); if (k === 'sfx' && SND.sfx) SND.ding(); return; }
     if (ev.target.closest('[data-haptic]')) { hapticSet(!hapticOn()); updateSoundUI(); if (hapticOn()) haptic(40); return; }
+    if (ev.target.closest('[data-perf]')) { perfSetMode(perfMode === 'auto' ? 'save' : perfMode === 'save' ? 'high' : 'auto'); updateSoundUI(); return; }
     if (ev.target.closest('[data-stats]')) { const st = statsLoad(); st.off = !st.off; if (st.off) { st.aid = ''; st.pend = []; } statsSave(st); updateSoundUI(); if (!st.off) statsFlush(); return; }
     if (ev.target.closest('[data-snd-test]')) { SND.unlock(); SND.set('sfx', true); updateSoundUI(); setTimeout(() => SND.ding(), 120); }
   });
@@ -2152,7 +2186,12 @@ const viewCenter = () => { const z = zoomOf(); return { x: cam.x + VX() / z / 2,
 
 // ---------- canvas ----------
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
-const dpr = Math.min(2, Math.max(window.devicePixelRatio || 1, (document.documentElement.classList.contains('itch') && window.innerWidth >= 1500) ? 1.6 : 1));   // itch 전체화면(큰 모니터)에서는 키운 지도가 흐려 보이지 않게 해상도를 높임
+const dprBase = Math.min(2, Math.max(window.devicePixelRatio || 1, (document.documentElement.classList.contains('itch') && window.innerWidth >= 1500) ? 1.6 : 1));   // itch 전체화면(큰 모니터)에서는 키운 지도가 흐려 보이지 않게 해상도를 높임
+let dpr = Math.min(dprBase, perfDprCap());   // 성능 단계에 따라 낮아질 수 있음(perfApply)
+function perfApply() {   // 성능 모드·단계가 바뀌면 해상도 배율을 다시 적용
+  const nd = Math.min(dprBase, perfDprCap()); if (nd === dpr) return;
+  dpr = nd; bg.width = Math.round(mapW() * dpr); bg.height = Math.round(H * dpr); drawBackground(); syncCanvasSize();
+}
 // 휴대폰 세로 화면에서는 맵을 90도 돌려 세로로 그립니다(적이 위에서 들어와 아래 성문으로). 칸이 훨씬 커집니다.
 let ROT = null, LAND = false;
 // 가로로 눕힌 화면 중 세로가 짧은 곳(휴대폰 가로·작은 창)은 맵을 돌리지 않고, 한 화면에 들어가도록 맵을 왼쪽에 크게 두고 나머지는 오른쪽 열에 모읍니다. 맵만 확대됩니다.
@@ -2176,7 +2215,7 @@ function syncCanvasSize() {   // 캔버스 비트맵 크기를 화면에 보이�
       if (want >= 280 && want < r.height - 3) { cv.style.height = want + 'px'; ch = Math.max(450, Math.min(W, Math.round(H * want / r.width))); }
     }
   }
-  const w = (ROT ? H : W) * dpr, h = (ROT ? ch : H) * dpr;
+  const w = Math.round((ROT ? H : W) * dpr), h = Math.round((ROT ? ch : H) * dpr);
   if (ROT) { CH = ch; MINI.y = MINI.h > H * .17 ? 22 : CH - 8 - MINI.h; }
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   clampCam();
@@ -2345,7 +2384,7 @@ function fortAmbient(g) {   // 배경 위에서 움직이는 것: 용암의 일�
   drawLava(g);
 }
 function drawBackground() {
-  if (bg.width !== mapW() * dpr) bg.width = mapW() * dpr;
+  if (bg.width !== Math.round(mapW() * dpr)) bg.width = Math.round(mapW() * dpr);
   const g = bg.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   const rnd = mulberry32(11 + MAPS.indexOf(MAP) * 131);
   if (MAP.fort) return fortBackground(g, rnd);
@@ -3180,7 +3219,7 @@ if (IS_EN) {
     'Canyon Hold · 무기 부대 vs 검은 차량 군단': 'Canyon Hold · Weapon Squad vs the Black Car Legion',
     '협곡 방어전': 'Canyon Hold',
     '웨이브': 'Wave', '금화': 'Gold', '성문 내구도': 'Gate HP', '전공': 'Valor', '적 감속 20%': 'Enemies slowed 20%', '30초': '30s',
-    'intro': 'Pick a difficulty and hold off every wave (Easy 10 · Normal 12 · Hard 14 · Hell 16 · Crazy 18). <b>Clear it to earn Valor.</b> Gold disappears when the game ends; only Valor stays. You can replay any difficulty as often as you like, and spend Valor on passive skills and unlock new weapons in the armory. Map obstacles can be cleared during a game for gold. There are 5 maps, picked at random every game. Each difficulty step makes enemies 1.2× tougher and faster.',
+    'intro': 'Pick a difficulty and hold off every wave (Easy 10 · Normal 12 · Hard 14 · Hell 16 · Crazy 18). <b>Clear it to earn Valor.</b> Gold disappears when the game ends; only Valor stays. You can replay any difficulty as often as you like, and spend Valor on passive skills and unlock new weapons in the armory. Map obstacles can be cleared during a game for gold. There are 5 maps, picked at random every game. Enemies get tougher and faster as the difficulty rises. Easy starts with two Lv.3 towers and Normal with one.',
     '난이도 선택': 'Choose a difficulty',
     '패시브 상점 · 전공으로 영구 강화': 'Passive shop · permanent upgrades with Valor',
     '맵 · 판마다 무작위로 나옵니다': 'Maps · a random one every game',
@@ -3624,7 +3663,30 @@ function reset(diff, mode, chal, opt) {
   S.obst = buildObstacles(mi);
   occ = new Map(); build = null; sel = null; paused = false; obsView = null; if (MAP.maze) { S.obst = new Map(); mazeGrow(MAZE.thorns); mazeSync(true); } S.bot = null; S.gates = []; S.core = null; if (MAP.fort) fortSetup(); if (MAP.wall) wallSetup(); else { S.wgates = []; if (MAP.sw) swSetup(); } if (typeof itemPlace !== 'undefined') itemPlace = null;
   document.getElementById('overlay').hidden = true;
+  giveStartTowers();
   if (typeof onNewGame === 'function') onNewGame();
+}
+// 시작 선물(기본 모드 일반 판만): 이지는 새총+느림보 총, 노멀은 새총을 Lv.3 으로 놓고 시작합니다. 길이 사거리 안에 가장 많이 들어오는 빈 칸을 고르고, 금화는 쓰지 않습니다.
+const START_TOWERS = [['police', 'fire'], ['police']];
+function giveStartTowers() {
+  const list = S && !S.chal && S.mode === 'basic' && START_TOWERS[S.diff | 0];
+  if (!list || !LANES || !LANES[0]) return;
+  const L = LANES[0], pts = []; for (let d = 0; d < L.len; d += T / 3) pts.push(posAt(d, 0));
+  let first = null;
+  for (const type of list) {
+    const rng = (TOWERS[type].range + .7) * T; let best = null, bs = -1;
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+      if (!canPlace(c, r)) continue;
+      const x = (c + .5) * T, y = (r + .5) * T;
+      if (first && Math.hypot(x - first.x, y - first.y) > 2.5 * T) continue;   // 느림보 총은 새총 가까이(사거리가 겹치게)
+      let n = 0; for (const p of pts) if (Math.hypot(p.x - x, p.y - y) <= rng) n++;
+      if (n > bs) { bs = n; best = [c, r]; }
+    }
+    if (!best) continue;
+    const g = S.gold; S.gold += TOWERS[type].cost;
+    if (place(type, best[0], best[1])) { const t = occ.get(best[0] + ',' + best[1]); t.lv = 3; t.hp = towerMax(t); t.invested = 0; t.pop = .3; if (!first) first = t; }
+    S.gold = g;
+  }
 }
 
 // ---------- 도전 2 · 가시덤불 미로 ----------
@@ -4483,6 +4545,12 @@ function place(type, c, r) {
   if (MAP.fort && !S.coach && !S.coachInit && !coachDone()) S.coach = t;   // 첫 타워: 출전 방법 안내
   return true;
 }
+// 센 적 먼저: 타워마다 켜고 끄는 스위치. 켜면 사거리 안에서 체력이 가장 많은 적(보스·장갑차 등)부터 쏩니다. 쏘는 방식이 표적과 상관없는 타워는 제외.
+const tgtOk = t => !!t && !TOWERS[t.type].income && t.type !== 'flume' && !t.heal && !t.how && !t.bm;
+function toggleStrong(t) {
+  if (!tgtOk(t)) return; t.strong = !t.strong; t.strongT = 2.5; t.pop = .3;
+  floatText(t.x, t.y - 40, t.strong ? '💪 ' + tr('센 적부터 쏴요') : '🏁 ' + tr('앞에 있는 적부터 쏴요'), t.strong ? '#ffd24a' : '#d6e4f0'); ring(t.x, t.y, 8, 46, t.strong ? '#ffd24a' : '#d6e4f0', .4); SND.place();
+}
 function upgrade(t) {
   if (!t || t.lv >= 3) return; const c = upCost(t); if (S.gold < c) return;
   S.gold -= c; t.invested += c; t.lv++; t.hp = towerMax(t); t.pop = .55;
@@ -4827,9 +4895,10 @@ function hurt(e, dmg, src) {
 // 배속이 높으면 효과가 눈에 띄기 전에 지나가므로 2배속은 절반, 3배속은 파편·연기 없이 섬광만 냅니다.
 let fxQ = 2, fxSlow = 0, fxFast = 0, fxDeaths = 0, fxBlasts = 0;
 const fxMul = () => Math.min(fxQ === 2 ? 1 : fxQ === 1 ? .5 : 0, speed >= 3 ? 0 : speed >= 2 ? .5 : 1);
-function fxTune(realDt) {
+function fxTune(realDt, ci) {   // ci: 프레임 제한의 한 프레임 길이(초), 0 이면 제한 없음
   if (realDt > .25 || realDt <= 0) return;   // 탭이 가려졌다 돌아온 프레임은 무시
-  if (realDt > .026) { fxSlow += realDt; fxFast = 0; } else if (realDt < .02) { fxFast += realDt; fxSlow = Math.max(0, fxSlow - realDt); }
+  const slowT = ci ? ci * 1.8 : .026, fastT = ci ? ci * 1.5 : .02;
+  if (realDt > slowT) { fxSlow += realDt; fxFast = 0; } else if (realDt < fastT) { fxFast += realDt; fxSlow = Math.max(0, fxSlow - realDt); }
   if (fxSlow > 1.2 && fxQ > 0) { fxQ--; fxSlow = 0; }
   if (fxFast > 8 && fxQ < 2) { fxQ++; fxFast = 0; }
 }
@@ -5067,9 +5136,10 @@ function update(dt) {
       }
     }
     if (TOWERS[t.type].income) continue;
-    t.cd -= dt; const st = stats(t), r2 = st.range * st.range;
+    t.cd -= dt; if (t.strongT > 0) t.strongT -= dt; if (t.tgtGlow > 0) t.tgtGlow -= dt; const st = stats(t), r2 = st.range * st.range;
     let best = null;
-    for (const e of S.enemies) { if (!e.alive || e.phase || (e.fixed && (fortShield(e) || (!t.road && e.kind !== 'gun' && e.kind !== 'mortar' && e.kind !== 'flame' && e.kind !== 'shock' && e.kind !== 'statue')))) continue; if ((e.x - t.x) ** 2 + (e.y - t.y) ** 2 <= r2 && (!best || (!t.road && best.fixed && !e.fixed) || ((t.road || !e.fixed || best.fixed) && progOf(e) > progOf(best)))) best = e; }
+    for (const e of S.enemies) { if (!e.alive || e.phase || (e.fixed && (fortShield(e) || (!t.road && e.kind !== 'gun' && e.kind !== 'mortar' && e.kind !== 'flame' && e.kind !== 'shock' && e.kind !== 'statue')))) continue; if ((e.x - t.x) ** 2 + (e.y - t.y) ** 2 <= r2 && (!best || (!t.road && best.fixed && !e.fixed) || ((t.road || !e.fixed || best.fixed) && (t.strong ? (e.hp > best.hp || (e.hp === best.hp && progOf(e) > progOf(best))) : progOf(e) > progOf(best))))) best = e; }   // 센 적 먼저(t.strong): 체력이 가장 많은 적, 같으면 더 앞선 적
+    t.aim = best;
     if (best) {
       if (t.type !== 'flume') t.ang = Math.atan2(best.y - t.y, best.x - t.x);
       if (t.cd <= 0 && !t.heal && !t.how) { if (t.bm === 'ball') { ballLaunch(t, best, st); t.cd = BALL.cd; } else if (t.bm === 'wall') { t.cd = wallPlace(t, best, st) ? WALL.cd : 1; } else if (t.bm === 'hook') { t.cd = hookGo(t, st) ? HOOK.cd : 1; } else if (t.bm === 'whirl') { t.cd = whirlGo(t, st) ? WHIRL.cd : 1; } else { fire(t, best, st); t.cd = st.rate; } }   // 힐러 탱크는 적을 바라보기만 하고 쏘지 않습니다
@@ -5160,9 +5230,15 @@ function endGame(won) {
   $('ovText').textContent = won
     ? tr('클리어 시간 {t}', { t: mmss(S.time) })
     : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (earned ? ' ' + tr('버틴 보상: 전공 +{n}', { n: earned }) : '') + (S.affGain ? ' 💗 ' + tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name }) : '');
-  $('ovNote').textContent = tr('금화는 사라지고 전공만 남습니다. 보유 전공 {n}.', { n: prog.ap });
+  $('ovNote').textContent = tr('금화는 사라지고 전공만 남습니다. 보유 전공 {n}.', { n: prog.ap }) + unlockHint();
   showReward(won, earned, goldAp, spAp);
   $('overlay').hidden = false;
+}
+// 전공으로 무기를 해금한다는 안내(잠긴 무기가 있을 때만): 살 수 있으면 바로 알려 주고, 아니면 다음 무기까지 얼마나 모자란지 알려 줍니다.
+function unlockHint() {
+  const locked = ORDER.filter(k => !isUnlocked(k)).sort((a, b) => TOWERS[a].ap - TOWERS[b].ap); if (!locked.length) return '';
+  const k = locked[0], d = TOWERS[k];
+  return ' ' + (prog.ap >= d.ap ? '🔓 ' + tr('전공으로 새 무기를 해금할 수 있어요! 로비의 상점 → 무기고, 또는 게임 중 잠긴 무기 카드를 눌러 보세요.') : tr('전공을 모으면 잠긴 무기를 해금할 수 있어요 (다음: {n} {a} {p}).', { n: tr(d.name), a: AP_N, p: d.ap }));
 }
 // 클리어 보상 연출: 남은 금화 → 전공(숫자가 올라가고, 한 줄씩 차례로 나타남)
 function showReward(won, clearAp, goldAp, spAp) {
@@ -5181,7 +5257,7 @@ function showReward(won, clearAp, goldAp, spAp) {
 // ---------- render ----------
 // 난이도 분위기: 맵 가장자리에 옅은 색 비네트(이지·노멀은 없음). 하드 노란 먼지빛, 헬 달아오른 붉은빛, 크레이지 맥박치는 분홍 붉은빛.
 function drawDiffAtmos() {
-  const d = (S && S.diff) | 0; if (d < 2 || S.over) return;
+  const d = (S && S.diff) | 0; if (d < 2 || S.over || perfLevel() >= 1) return;
   const t = performance.now() / 1000, col = [null, null, [255, 190, 70, .09], [255, 90, 30, .15 + .03 * Math.sin(t * 1.6)], [255, 30, 90, .17 + .07 * Math.sin(t * 3.2)]][d];
   const gr = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, Math.hypot(W, H) * .56);
   gr.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)'); gr.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + col[3] + ')');
@@ -5253,6 +5329,12 @@ function render() {
   const sorted = S.enemies.slice().sort((a, b) => a.y - b.y);
   drawSkullAura(ctx);
   for (const e of sorted) drawEnemy(ctx, e);
+  for (const t of S.towers) if (t.strong && t.aim && t.aim.alive && (t === sel || t.strongT > 0)) {   // 센 적 먼저를 켠 타워(선택했거나 방금 바꿈): 노리는 적에 🎯
+    const e = t.aim, q = 1 + .08 * Math.sin(time * 9), r = ER * (e.type === 'boss' ? 2.1 : 1.45) * q;
+    ctx.save(); ctx.strokeStyle = '#ffd24a'; ctx.fillStyle = '#ffd24a'; ctx.lineWidth = 2.2; ctx.globalAlpha = .95; ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, 6.2832); ctx.stroke();
+    for (let i = 0; i < 4; i++) { const a = i * 1.5708 + time * 1.5; ctx.beginPath(); ctx.moveTo(e.x + Math.cos(a) * (r + 3), e.y + Math.sin(a) * (r + 3)); ctx.lineTo(e.x + Math.cos(a) * (r + 9), e.y + Math.sin(a) * (r + 9)); ctx.stroke(); }
+    ctx.restore();
+  }
   drawSkullWarn(ctx);
   for (const e of sorted) if (e.alive && e.bubT > 0) {   // 물방울: 적 위에 덮이는 공, 바깥 호는 남은 시간, 끝나기 2초 전부터 깜빡임
     const r = ER * (e.type === 'lord' ? 4.3 : e.type === 'boss' ? 2 : 1.55), frac = Math.max(0, e.bubT / (e.bubMax || BUBBLE_T));
@@ -5611,9 +5693,10 @@ function refreshUI() {
     b.classList.toggle('poor', !lock && S.gold < TOWERS[t].cost);
     if (b.classList.contains('locked') !== lock) {
       b.classList.toggle('locked', lock);
-      b.querySelector('.cost').textContent = lock ? '🔒 ' + TOWERS[t].ap + ' ' + AP_N : TOWERS[t].cost;
       b.title = lock ? tr('눌러서 전공으로 해제') : '';
     }
+    const can = lock && prog.ap >= TOWERS[t].ap, want = String(lock ? (can ? '🔓\n' + tr('해금') : '🔒 ' + TOWERS[t].ap + '\n' + AP_N) : TOWERS[t].cost), ce = b.querySelector('.cost');   // 잠긴 카드: 가격과 '전공'을 두 줄로(잘리지 않게), 살 수 있으면 '해금'
+    b.classList.toggle('canbuy', can); if (ce.textContent !== want) ce.textContent = want;
   }
   { const on = !!S.chal; if (planeBtn.hidden === on) { planeBtn.hidden = !on; itemsKey = ''; } if (on) { if (!planeBtn.dataset.icon) { planeBtn.dataset.icon = 1; drawItemIcon(planeBtn.querySelector('canvas'), 'secret1'); } planeBtn.classList.toggle('poor', !S.waveActive || prog.ap < PLANE_AP); } }
   const sb = $('startBtn');
@@ -5655,12 +5738,15 @@ function refreshUI() {
     const st = stats(sel), d = TOWERS[sel.type], max = sel.lv >= 3, c = max ? 0 : upCost(sel);
     const nx = max ? null : stats({ type: sel.type, lv: sel.lv + 1, buff: sel.buff });
     key = 's' + S.towers.indexOf(sel) + (sel.road ? 'R' : '') + (sel.heal ? 'H' : '') + (healOk(sel) && S.gold >= HEAL.cost ? 'h' : '') + (sel.jelly ? 'J' : '') + (jellyOk(sel) && S.gold >= JELLY.cost ? 'j' : '') + (sel.how ? 'W' : '') + (howOk(sel) ? (S.gold >= HOW.cost ? 'w' : 'x') : '') + (bmOk(sel) ? (S.gold >= BALL.cost ? 'b' : 'c') : '') + (wallOk(sel) ? (S.gold >= WALL.cost ? 'v' : 'u') : '') + (sel.bm || '') + (bmOpen ? 'o' : '') + (prog.morph || []).join('') + (sel.buff || 1) + '|' + sel.lv + sel.kills + (sel.earned || 0) + (S.gold >= c) + '|' + (sel.unread || 0) + '|' + Math.floor(sel.hp / towerMax(sel) * 10) + (sel.down > 0);
+    if (tgtOk(sel) && !prog.tgtHint && S.waveActive && S.enemies.some(e => e.alive && e.type === 'boss')) { prog.tgtHint = true; saveProg(); S.banner = { txt: '💪 ' + tr('보스는 「센 적 먼저」를 켜면 빨리 잡아요'), col: '#ffd24a', t: 4 }; sel.tgtGlow = 6; }   // 보스가 나왔을 때 처음 한 번만 안내하고 버튼을 반짝임
+    key += (tgtOk(sel) ? (sel.strong ? 'T' : 't') : '') + ((sel.tgtGlow | 0) > 0 ? 'g' : '');
     const up = (a, b) => nx ? ` <span class="up">→ ${b}</span>` : '';
     html = `<h3>${sel.heal ? tr('힐러 탱크') : sel.jelly ? tr('젤리 탱크') : sel.bm ? tr(MORPH_NAME[sel.bm]) : d.name} <span class="lv">Lv.${sel.lv}${max ? tr(' · 최대') : ''}</span></h3>
       <details class="fi" ${kvOpen ? 'open' : ''}><summary>ⓘ ${tr('정보')}</summary><dl class="kv">${st.income ? `<dt>${tr('웨이브당 채굴')}</dt><dd>${st.income}${up(0, nx && nx.income)}</dd><dt>${tr('캐낸 금화')}</dt><dd>${sel.earned || 0}</dd>` : `<dt>${tr('피해')}</dt><dd>${fmt(st.dmg)}${up(0, nx && fmt(nx.dmg) + ' (+' + Math.round((nx.dmg / st.dmg - 1) * 100) + '%)')}</dd><dt>${tr('사거리')}</dt><dd>${tr('{n}칸', { n: fmt(st.range / T) })}${up(0, nx && fmt(nx.range / T))}</dd><dt>${tr('공격 간격')}</dt><dd>${st.rate.toFixed(2)}${tr('초')}${up(0, nx && nx.rate.toFixed(2))}</dd>
       ${st.slow ? `<dt>${tr('둔화')}</dt><dd>${Math.round(st.slow * 100)}%${up(0, nx && Math.round(nx.slow * 100) + '%')}</dd>` : ''}${st.freeze ? `<dt>${tr('정지')}</dt><dd>${st.freeze.toFixed(1)}${tr('초')}${up(0, nx && nx.freeze.toFixed(1) + tr('초'))}</dd>` : ''}${st.knock ? `<dt>${tr('밀쳐내기')}</dt><dd>${tr('{n}칸', { n: fmt(st.knock / T) })}${up(0, nx && fmt(nx.knock / T))}</dd>` : ''}
-      <dt>${tr('처치')}</dt><dd>${sel.kills}</dd>`}${sel.heal ? `<dt>${tr('치유')}</dt><dd>${tr('내구도 +{p}% / {s}초', { s: HEAL.every, p: Math.round(HEAL.pct * 100) })}</dd>` : ''}<dt>${tr('들인 금화')}</dt><dd>${sel.invested}</dd>${isSpecial() ? `<dt>${tr('내구도')}</dt><dd>${Math.ceil(sel.hp)}/${towerMax(sel)}${sel.down > 0 ? ' ⚠' : ''}</dd>` : ''}${sel.buff > 1 ? `<dt>${tr('퀴즈 보너스')}</dt><dd>+${Math.round((sel.buff - 1) * 100)}%</dd>` : ''}</dl></details>
+      <dt>${tr('처치')}</dt><dd>${sel.kills}</dd>${tgtOk(sel) ? `<dt>${tr('노리는 적')}</dt><dd>${sel.strong ? '💪 ' + tr('센 적') : tr('앞에 있는 적')}</dd>` : ''}`}${sel.heal ? `<dt>${tr('치유')}</dt><dd>${tr('내구도 +{p}% / {s}초', { s: HEAL.every, p: Math.round(HEAL.pct * 100) })}</dd>` : ''}<dt>${tr('들인 금화')}</dt><dd>${sel.invested}</dd>${isSpecial() ? `<dt>${tr('내구도')}</dt><dd>${Math.ceil(sel.hp)}/${towerMax(sel)}${sel.down > 0 ? ' ⚠' : ''}</dd>` : ''}${sel.buff > 1 ? `<dt>${tr('퀴즈 보너스')}</dt><dd>+${Math.round((sel.buff - 1) * 100)}%</dd>` : ''}</dl></details>
       <div class="row"><button class="btn primary grow" type="button" data-act="up" ${max || S.gold < c ? 'disabled' : ''}>${max ? tr('최대 강화') : tr('강화') + ' <span class="mono">' + c + '</span>'}</button><button class="btn danger" type="button" data-act="sell" title="${tr('설치비와 강화비 합계의 {p}%를 돌려받습니다', { p: Math.round(sellRate() * 100) })}">${tr('판매')} <span class="mono">+${refund(sel)}</span></button>${jellyOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="jelly" ${S.gold < JELLY.cost ? 'disabled' : ''} title="${tr('맞은 자리에 젤리 웅덩이를 남겨 차량과 적 타워를 느리게 해요. 대신 공격이 느려 피해는 4분의 1이에요.')}"><span class="hl-long">${tr('🟢 젤리 탱크로 변신')}</span><span class="hl-short">${tr('🟢 변신')}</span> <span class="mono">${JELLY.cost}</span></button>` : ''}${healOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="heal" ${S.gold < HEAL.cost ? 'disabled' : ''} title="${tr('사거리 안 무기의 내구도를 채워 줘요. 대신 공격은 하지 않아요.')}"><span class="hl-long">${tr('🩺 힐러 탱크로 변신')}</span><span class="hl-short">${tr('🩺 변신')}</span> <span class="mono">${HEAL.cost}</span></button>` : ''}${wallOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="wall" ${morphSpGate('wall') || (morphOpen('wall') && S.gold < WALL.cost) ? 'disabled' : ''} title="${tr('12초마다 가장 앞선 적 앞 길에 얼음벽을 세워 막아요. 대신 얼리지는 못해요.')}"><span class="hl-long">${tr('🧊 얼음벽으로 변신')}</span><span class="hl-short">${tr('🧊 변신')}</span> <span class="mono">${morphTag('wall', WALL.cost)}</span></button>` : ''}${bmOk(sel) ? `<button class="btn primary heal-btn${bmOpen ? ' on' : ''}" type="button" data-act="bm"><span class="hl-long">${tr('🥊 변신 고르기')} ▸</span><span class="hl-short">${tr('🥊 변신')} ▸</span></button>` : ''}${howOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="how" ${morphSpGate('how') || (morphOpen('how') && S.gold < HOW.cost) ? 'disabled' : ''}><span class="hl-long">${tr('🎯 곡사포로 변신')}</span><span class="hl-short">${tr('🎯 변신')}</span> <span class="mono">${morphTag('how', HOW.cost)}</span></button>` : ''}<button class="btn sheet-x m-only" type="button" data-act="close">${tr('닫기')}</button></div>
+      ${tgtOk(sel) ? `<div class="row"><button class="btn grow tgtbtn${sel.strong ? ' on' : ''}${(sel.tgtGlow | 0) > 0 ? ' glow' : ''}" type="button" data-act="tgt" aria-pressed="${!!sel.strong}">💪 ${tr('센 적 먼저')} · ${sel.strong ? tr('켬') : tr('끔')}</button></div>` : ''}
       ${bmOk(sel) && bmOpen ? `<div class="row bmpick">${BM_KINDS.map(o => { const open = morphOpen(o.k); return `<button class="btn${o.soon ? '' : ' primary'}" type="button" data-act="bmk" data-k="${o.k}" ${o.soon || morphSpGate(o.k) || (open && S.gold < BALL.cost) ? 'disabled' : ''}><span>${o.ic} ${tr(o.name)}</span><small>${o.soon ? tr('준비 중') : morphTag(o.k, BALL.cost)}</small></button>`; }).join('')}</div>` : ''}
       <button class="btn" type="button" data-act="guide">${tr('📖 특성 보기')}</button>`;
   } else {
@@ -5692,6 +5778,7 @@ $('panel').addEventListener('click', e => {
   if (a === 'cancel') { build = null; lockView = null; obsView = null; itemPlace = null; }
   if (a === 'clear' && obsView && clearObstacle(obsView)) obsView = null;
   if (a === 'unlock' && lockView && unlockVehicle(lockView)) { const t = lockView; lockView = null; build = t; }
+  if (a === 'tgt') { toggleStrong(sel); sel.tgtGlow = 0; panelKey = ''; return; }
   if (a === 'up') upgrade(sel);
   if (a === 'go' && MAP.fort) { fortDeploy(sel); panelKey = ''; }
   if (a === 'heal') { if (morphOpen('heal')) transformHeal(sel); else morphUnlock('heal', sel); }
@@ -5999,6 +6086,7 @@ function renderLobby() {
   renderChalBox();
   diffPick();
   $('lmShopAp').textContent = prog.ap;
+  { const m = $('menuShop'); if (m) m.classList.toggle('alert', ORDER.some(k => !isUnlocked(k) && prog.ap >= TOWERS[k].ap)); }   // 살 수 있는 무기가 있으면 상점 버튼에 느낌표
   const g = $('garage'); g.innerHTML = '';
   for (const type of ORDER) {
     const d = TOWERS[type], own = isUnlocked(type);
@@ -9931,7 +10019,7 @@ function advUpdate(dt) {
 }
 let dprA = 1;
 function advSize() {
-  dprA = Math.min(2, window.devicePixelRatio || 1);
+  dprA = Math.min(2, window.devicePixelRatio || 1, perfDprCap());
   const w = Math.round(advCv.clientWidth * dprA), h = Math.round(advCv.clientHeight * dprA);
   if (advCv.width !== w || advCv.height !== h) { advCv.width = w; advCv.height = h; }
 }
@@ -12298,8 +12386,26 @@ function advBgmKey() {
 
 // ---------- loop ----------
 let last = performance.now();
+// 자동 성능: 판 중에 프레임이 계속 느리면(시작 4초는 제외) 단계를 한 단계 내립니다. 한 판 안에서는 다시 올리지 않습니다.
+function perfTune(realDt, ci) {
+  if (perfMode !== 'auto' || realDt > .25 || realDt <= 0) return;
+  if (inLobby || paused || !S || S.over) { perfPlay = 0; perfSlow = 0; return; }
+  perfPlay += realDt; if (perfPlay < 4) return;
+  const exp = (ci ? Math.max(1, Math.ceil((ci * 1000 - 3) / perfRef - .01)) * perfRef : 16.7) / 1000;   // 이 기기 주사율에서 제한 프레임으로 기대되는 간격
+  if (realDt > exp * 1.35) perfSlow += realDt; else perfSlow = Math.max(0, perfSlow - realDt * .5);
+  if (perfSlow > 3 && perfLv < PERF_LV.length - 1) {
+    perfLv++; perfGlowRefresh(); perfSlow = 0; perfPlay = 0;
+    try { localStorage.setItem(PERF_LV_KEY, perfLv + '@' + Date.now()); } catch (e) { /* ignore */ }
+    perfApply();
+    S.banner = { txt: tr('📉 화질을 조금 낮췄어요'), col: '#9ad0ff', t: 3.2 };
+  }
+}
 function frame(now) {
-  fxTune((now - last) / 1000); fxDeaths = 0; fxBlasts = 0;
+  if (perfRafT) { const d = now - perfRafT; if (d > 4 && d < 60) { perfRafBuf.push(d); if (perfRafBuf.length > 120) perfRafBuf.shift(); if (++perfRafN % 60 === 0 && perfRafBuf.length >= 60) perfRef = [...perfRafBuf].sort((x, y) => x - y)[Math.floor(perfRafBuf.length * .1)]; } } perfRafT = now;   // 건너뛰는 프레임까지 포함한 rAF 간격으로 화면 주사율을 추정
+  const fps = perfFps(), ci = fps ? 1 / fps : 0;
+  if (ci && now - perfLast < ci * 1000 - 3) { requestAnimationFrame(frame); return; }   // 프레임 제한: 건너뛴 프레임은 시간(last)을 갱신하지 않아 dt 가 이어서 쌓입니다
+  perfLast = now;
+  fxTune((now - last) / 1000, ci); perfTune((now - last) / 1000, ci); fxDeaths = 0; fxBlasts = 0;
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (!paused && !inLobby && !guideOpen) { const al = (MAP.fort || MAP.wall || MAP.sw) && S && S.alarm; for (let i = 0, n = al ? 1 : speed; i < n; i++) update(al ? dt * BIG.slow : dt); time += dt; }
   SND.mood = A.on ? 1 : inLobby || S.over ? 0 : S.waveActive ? 2 : 1;
@@ -12318,7 +12424,7 @@ function frame(now) {
 function start(data) {
   reset(0);
   if (data && Array.isArray(data.towers) && !data.over && !data.inLobby) {
-    startGame(data.diff | 0, data.mode === 'special' ? 'special' : 'basic'); if (data.map != null && MAPS[data.map]) { S.map = data.map; setMap(S.map); S.obst = buildObstacles(S.map); } S.time = data.time || 0;
+    startGame(data.diff | 0, data.mode === 'special' ? 'special' : 'basic'); if (data.map != null && MAPS[data.map]) { S.map = data.map; setMap(S.map); S.obst = buildObstacles(S.map); } S.time = data.time || 0; S.towers = []; occ.clear();   // 개발용 복원: 시작 선물 타워는 저장된 타워로 대체
     S.gold = data.gold; S.goldEarned = data.goldEarned || 0; S.lives = data.lives; S.wave = data.wave;
     for (const t of data.towers) { if (!TOWERS[t.type]) continue; S.gold += TOWERS[t.type].cost; place(t.type, t.c, t.r); const p = occ.get(t.c + ',' + t.r); if (p) { p.lv = t.lv; p.invested = t.invested; p.kills = t.kills; p.buff = t.buff || 1; if (t.heal && isSpecial()) p.heal = true; if (t.jelly && isSpecial()) p.jelly = true; if (['ball', 'wall', 'hook', 'whirl'].includes(t.bm) && isSpecial()) p.bm = t.bm; if (t.how && isSpecial()) { p.how = true; p.gauge = 0; } } }
     S.fx = [];
