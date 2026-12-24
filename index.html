@@ -4123,12 +4123,12 @@ function floatAnchor(el, ref) {
   else { el.style.top = 'auto'; el.style.bottom = Math.max(8, innerHeight - r.top + 8) + 'px'; el.style.maxHeight = Math.max(80, r.top - 16) + 'px'; }
 }
 let scrapTipT = 0;
-function scrapTip(txt) {   // 아이템 칸을 길게 누르거나(PC는 마우스를 올리면) 뜨는 설명. 눌러서 닫거나 7초 뒤 사라짐
+function scrapTip(txt, ref, ms) {   // 아이템 칸을 길게 누르거나(PC는 마우스를 올리면) 뜨는 설명. 눌러서 닫거나 7초 뒤 사라짐
   let el = $('scrapTip');
   if (!el) { el = document.createElement('div'); el.id = 'scrapTip'; el.className = 'scraptip'; el.hidden = true; el.addEventListener('click', () => { el.hidden = true; }); document.body.appendChild(el); }
   if (!el.hidden && !txt) { el.hidden = true; return; }
   el.innerHTML = txt || ('🔩 <b>' + tr('폐부품') + '</b><br>' + tr('웨이브를 막을 때마다 얻어요 (보스 웨이브는 5개).') + '<br>' + tr('· 로비 상점 → 🎲 주사위: 5개로 전공·호감도') + '<br>' + tr('· 하드부터: 🤖 모험 로봇 출전 (기본 {a}개 · 특수 {b}개)', { a: 5, b: 10 }));
-  floatAnchor(el); el.hidden = false; clearTimeout(scrapTipT); scrapTipT = setTimeout(() => { el.hidden = true; }, 7000);
+  floatAnchor(el, ref); el.hidden = false; clearTimeout(scrapTipT); scrapTipT = setTimeout(() => { el.hidden = true; }, ms || 7000);
 }
 const tipHide = () => { const el = $('scrapTip'); if (el) el.hidden = true; };
 // 실행 취소 알림(스낵바): 타워를 팔면 4초 동안 되돌릴 수 있음
@@ -6151,8 +6151,8 @@ $('tgtAllBtn').addEventListener('click', toggleAllStrong);
   const place = () => { if (mq.matches) $('shop').appendChild(btn); else { const c = document.querySelector('.controls'), ref = $('lobbyBtnM'); c.insertBefore(btn, ref && ref.parentNode === c ? ref : null); } };
   place(); (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place)); }
 $('tgtAllBtn').innerHTML = ico('dumbbell');
-bindTips($('panel'), '.btn[aria-label][data-act]', el => el.getAttribute('aria-label'));
-bindTips($('tgtAllBtn'), '#tgtAllBtn', () => ico('dumbbell') + ' <b>' + tr('모든 타워: 센 적부터') + '</b><br>' + tr('누르면 모든 타워가 체력이 많은 적부터 쏘고, 다시 누르면 앞에 있는 적부터 쏴요.'));
+bindTips($('panel'), '.btn[aria-label][data-act]', el => el.getAttribute('aria-label'), $('panel'), 2200, true);   // 정보창 버튼 이름: PC는 마우스를 올리면 정보창 위에 짧게, 폰은 길게 눌러도 말풍선을 띄우지 않음(아이콘만으로 충분)
+bindTips($('tgtAllBtn'), '#tgtAllBtn', () => ico('dumbbell') + ' <b>' + tr('모든 타워: 센 적부터') + '</b><br>' + tr('누르면 모든 타워가 체력이 많은 적부터 쏘고, 다시 누르면 앞에 있는 적부터 쏴요.'), null, 0, true);
 $('restartBtn').addEventListener('click', () => startGame(S.diff, S.mode, S.chal, S.chalOpt));
 $('ovLobbyBtn').addEventListener('click', showLobby);
 let leaveArmed = 0;
@@ -7731,13 +7731,13 @@ function itemTipText(el) {
   const it = el.closest('[data-item]'); if (it && ITEMS[it.dataset.item]) return '💧 <b>' + ITEMS[it.dataset.item].name + '</b><br>' + ITEMS[it.dataset.item].desc;
   return '';
 }
-function bindTips(bar, sel_, textFn) {   // 길게 누르면(폰) / 마우스를 올리면(PC) 설명. 길게 눌렀을 때는 원래 클릭 동작을 하지 않음
+function bindTips(bar, sel_, textFn, ref, ms, noTouch) {   // 길게 누르면(폰) / 마우스를 올리면(PC) 설명. 길게 눌렀을 때는 원래 클릭 동작을 하지 않음
   let lp = 0, lpFired = false, hov = 0;
-  bar.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const t = e.target.closest(sel_); if (!t) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { const x = textFn(t); if (x) { lpFired = true; scrapTip(x); } }, 520); });
+  bar.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || noTouch) return; const t = e.target.closest(sel_); if (!t) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { const x = textFn(t); if (x) { lpFired = true; scrapTip(x, ref, ms); } }, 520); });
   for (const ev of ['pointerup', 'pointercancel', 'pointerleave', 'pointermove']) bar.addEventListener(ev, e => { if (ev === 'pointermove' && e.pointerType !== 'mouse') { if (Math.abs(e.movementX) + Math.abs(e.movementY) < 3) return; } clearTimeout(lp); });
   bar.addEventListener('click', e => { if (lpFired) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   bar.addEventListener('contextmenu', e => { if (e.target.closest(sel_)) e.preventDefault(); });
-  bar.addEventListener('mouseover', e => { const t = e.target.closest(sel_); clearTimeout(hov); if (!t) return; hov = setTimeout(() => { const x = textFn(t); if (x) scrapTip(x); }, 350); });
+  bar.addEventListener('mouseover', e => { const t = e.target.closest(sel_); clearTimeout(hov); if (!t) return; hov = setTimeout(() => { const x = textFn(t); if (x) scrapTip(x, ref, ms); }, 350); });
   bar.addEventListener('mouseleave', () => { clearTimeout(hov); tipHide(); });
 }
 bindTips($('itemsBar'), '[data-item],[data-affbox],[data-robot],[data-rmode]', itemTipText);
