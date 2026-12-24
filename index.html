@@ -142,7 +142,7 @@ details.fi > summary::-webkit-details-marker { display: none; }
 .ico { width: 1.2em; height: 1.2em; vertical-align: -.26em; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
 .panel .row .btn .ico, #tgtAllBtn .ico, #pauseBtn .ico, #guideBtn .ico, .tool .ico { width: 1.55em; height: 1.55em; vertical-align: middle; }
 .rctl button .ico { width: 1.7em; height: 1.7em; vertical-align: middle; }
-.scrapbox .sh .ico, .affbox .ah .ico { width: 1.25em; height: 1.25em; }
+.scrapbox .sh .ico, .affbox .ah .ico { width: 1em; height: 1em; vertical-align: top; }   /* 💗와 폐부품 칸: 아이콘 크기·숫자 크기를 같게 */
 .fi-btn .ico { width: 1.6em; height: 1.6em; vertical-align: middle; }
 .cost .ico { width: 1.2em; height: 1.2em; vertical-align: -.3em; }
 .panel .row .btn[data-act="up"], .panel .row .btn[data-act="sell"], .panel .row .btn[data-act="move"], .panel .row .btn[data-act="guide"], .panel .row .btn[data-act="close"] { font-size: var(--fs-xl); }   /* 타워 정보창 버튼은 아이콘 + 숫자만(이름은 길게 누르기/마우스 올리기) */
@@ -226,15 +226,15 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   .tcard .meta span:last-child { display: none; }
   .main.game-only .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 8px; }   /* 윗줄: 물방울 · 로봇 · 로봇 지시 / 아랫줄: 💗 · 폐부품 · 전공(자원 칸 셋) */
   .main.game-only .items > * { min-width: 0; }
-  .main.game-only .items > [data-item] { order: 1; } .main.game-only .items > #planeBtn { order: 2; } .main.game-only .items > [data-robot] { order: 2; grid-column: span 2; } .main.game-only .items > .rctl { order: 3; grid-column: 1 / -1; }
-  .main.game-only .items > .affbox { order: 4; } .main.game-only .items > .scrapbox { order: 5; } .main.game-only .items > .apbox { order: 6; }
+  .main.game-only .items > [data-item] { order: 1; } .main.game-only .items > #planeBtn { order: 7; } .main.game-only .items > [data-robot] { order: 5; grid-column: span 2; } .main.game-only .items > .rctl { order: 4; grid-column: 1 / -1; }
+  .main.game-only .items > .affbox { order: 2; } .main.game-only .items > .scrapbox { order: 6; } .main.game-only .items > .apbox { order: 3; }   /* 윗줄: 물방울 · 💗 · 전공 / 가운데: 로봇 지시 / 아랫줄: 로봇 출전(2칸) · 폐부품 */
   .items .icard { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 6px 2px; }
   .main.game-only .items .icard canvas { width: min(60cqh, 70cqw); height: min(60cqh, 70cqw); align-self: center; }
   .main.game-only .icard .st { font-size: clamp(12px, 14cqh, 22px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .icard > span { min-width: 0; overflow: hidden; }
   .icard .cnt { display: none; }
   .affbox { min-width: 0; padding: 4px; }
-  .affbox .ah { display: inline-block; font-size: clamp(18px, 34cqh, 40px); line-height: 1; }
+  .affbox .ah { display: inline-block; font-size: clamp(18px, 36cqh, 40px); line-height: 1; }
   .affbox { display: grid; align-content: center; justify-items: center; gap: 2px; }
   .affbox .av { font-size: clamp(18px, 28cqh, 40px); }
   .scrapbox .sh { font-size: clamp(18px, 36cqh, 40px); line-height: 1; } .scrapbox .sv { font-size: clamp(18px, 28cqh, 40px); }
@@ -295,7 +295,7 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   html.ait .shop { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   html.ait .shop.has-plane { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .tcard { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1px; padding: 4px 1px 3px; border-radius: 5px; }
-  .tcard canvas { width: 30px; height: 30px; }
+  .tcard canvas { width: 100%; max-width: 46px; height: auto; aspect-ratio: 1; }   /* 카드 폭이 허락하는 만큼 크게(5칸이면 약 46px) */
   .tcard .nm { display: none; }
   .tcard .meta { justify-content: center; font-size: var(--fs-xs); white-space: nowrap; }
   .tcard .meta span:last-child { display: none; }
@@ -305,9 +305,7 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   .icard .nm { font-size: var(--fs-sm); }
   .items .icard { grid-template-columns: 1fr; justify-items: center; padding: 3px 1px; }
   .affbox { min-width: 0; padding: 3px 4px; }
-  .affbox .ah { display: none; }
-  .affbox .av::before { content: '💗'; font-size: var(--fs-xs); margin-right: 2px; }
-  .affbox .av { font-size: var(--fs-lg); }
+  .affbox .av { font-size: var(--fs-xl); }
   .icard .st { font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .icard > span { min-width: 0; overflow: hidden; }
   .icard .cnt { display: none; }
@@ -723,9 +721,9 @@ img.mi { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .lm-tab.dot::after { content: ''; position: absolute; top: 4px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #e65a4f; }
 button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .scrapbox { display: grid; justify-items: center; align-content: center; gap: 1px; padding: 4px 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; border-top: 3px solid #9aa7b3; }
-.scrapbox .sh { font-size: var(--fs-md); line-height: 1; } .scrapbox .sv { font-size: var(--fs-xl); font-weight: 700; line-height: 1.1; color: #c9d3dc; }
+.scrapbox .sh { font-size: var(--fs-2xl); line-height: 1; } .scrapbox .sv { font-size: var(--fs-xl); font-weight: 700; line-height: 1.1; color: #c9d3dc; }
 .affbox { position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-width: 64px; padding: 4px 8px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid #e86a92; border-radius: 6px; cursor: pointer; }
-.affbox .ah { font-size: var(--fs-md); line-height: 1; }
+.affbox .ah { font-size: var(--fs-2xl); line-height: 1; }
 .affbox .av { font-size: var(--fs-xl); font-weight: 700; line-height: 1.1; color: #f2a0bd; }
 .affbox .an { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
 .affbox.drop .av { animation: affDrop .7s ease-out; }
@@ -7713,8 +7711,8 @@ function renderItemsBar() {
     b.disabled = S.over || (!lockedR && (full || short)); b.title = lockedR ? tr('모험 로봇은 하드부터 열려요') : tr('폐부품으로 모험 로봇을 불러 잠깐 함께 싸워요');
     b.innerHTML = `<canvas width="72" height="72" aria-hidden="true"></canvas><span><span class="st">${st}</span></span>` + (act ? '<i class="tbar" aria-hidden="true"><b></b></i>' : '');
     drawIco(b.querySelector('canvas'), 'robot');
-    bar.appendChild(b);
     { const c = document.createElement('div'); c.className = 'rctl' + (act && !lockedR ? '' : ' idle'); const m = S.rmode || 'fwd'; c.innerHTML = [['back', ico('rewind'), tr('후퇴')], ['hold', ico('stop'), tr('멈춤')], ['fwd', ico('forward'), tr('전진')]].map(x => `<button type="button" class="${m === x[0] ? 'on' : ''}" data-rmode="${x[0]}" title="${x[2]}" aria-label="${x[2]}"${act && !lockedR ? '' : ' disabled'}>${x[1]}</button>`).join(''); bar.appendChild(c); }
+    bar.appendChild(b);   // 로봇 출전 버튼은 폐부품 수량 칸 바로 왼쪽
   }
   if (!S.chal && !MAP.fort) {   // 🔩 폐부품 개수(이지·노멀에서도 보임)
     { const sc = document.createElement('button'); sc.type = 'button'; sc.className = 'scrapbox'; sc.dataset.scrap = '1'; sc.title = tr('폐부품'); sc.innerHTML = `<span class="sh">${ico('scrap')}</span><span class="sv mono">${prog.scrap}</span>`; bar.appendChild(sc); }
