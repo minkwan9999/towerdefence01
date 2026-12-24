@@ -1050,7 +1050,7 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 @keyframes dieRoll { 0% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-14px) rotate(120deg); } 40% { transform: translateY(0) rotate(240deg); } 60% { transform: translateY(-8px) rotate(360deg); } 80% { transform: translateY(0) rotate(450deg); } 100% { transform: translateY(0) rotate(540deg); } }
 .bx-res:empty { display: none; }
 .bx-stage { position: relative; display: grid; place-items: center; min-height: 220px; margin-top: 0; padding-top: 40px; box-sizing: border-box; perspective: 700px; }
-.bx-tilt { transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(-28deg); }
+.bx-tilt { transform-style: preserve-3d; transform: rotateX(-38deg) rotateY(-22deg); }
 .bx-hop { transform-style: preserve-3d; }
 .bx-hop.go { animation: bxHop 1.15s cubic-bezier(.3, .1, .6, 1); }
 @keyframes bxHop { 0% { transform: translateY(0); } 22% { transform: translateY(-70px); } 45% { transform: translateY(0); } 62% { transform: translateY(-26px); } 80% { transform: translateY(0); } 90% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
@@ -5620,14 +5620,14 @@ function renderBoxShop(res, rolling) {
   const free = !!prog.dfree, can = (free || prog.scrap >= DICE.cost) && !boxBusy;
   const shown = rolling ? Math.floor(Math.random() * 6) : res ? res.face : 5;
   const msg = rolling ? '' : res ? '' : (!free && prog.scrap < DICE.cost ? tr('웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.', { n: DICE.cost }) : '');
-  el.innerHTML = `<div class="bx-card"><div class="die${rolling ? ' roll' : ''}" aria-hidden="true">${DIE_CH[shown]}</div><div class="bx-body"><b>${tr('주사위')}</b><small>${res && !rolling && res.again ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
+  el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && !rolling && res.again ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
     <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
     <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && !rolling && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>
-    <div class="bx-stage" aria-hidden="true"><div class="bx-hop"><div class="bx-tilt"><div class="bx-cube" style="transform: ${cubeRot(res && !rolling ? res.face : 5, 0)}">${[0, 1, 2, 3, 4, 5].map(i => `<div class="cf cf${i}">${Array.from({ length: 9 }, (_, k) => `<b${PIPS[i].includes(k) ? ' class="on"' : ''}></b>`).join('')}</div>`).join('')}</div></div></div><div class="bx-shadow"></div></div>`;
+    <div class="bx-stage" aria-hidden="true"><div class="bx-hop"><div class="bx-tilt"><div class="bx-cube" style="transform: ${cubeRot(res && !rolling ? res.face : 0, 0)}">${[0, 1, 2, 3, 4, 5].map(i => `<div class="cf cf${i}">${Array.from({ length: 9 }, (_, k) => `<b${PIPS[i].includes(k) ? ' class="on"' : ''}></b>`).join('')}</div>`).join('')}</div></div></div><div class="bx-shadow"></div></div>`;
 }
 const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
-const CUBE_ROT = [[0, 0], [-90, 0], [0, -90], [0, 90], [90, 0], [0, 180]];   // 눈 i+1이 앞에 오도록 돌리는 각도(x, y)
-function cubeRot(face, spins) { const r = CUBE_ROT[face]; return 'rotateX(' + (r[0] + 360 * spins) + 'deg) rotateY(' + (r[1] + 360 * (spins + 1)) + 'deg)'; }
+const CUBE_ROT = [[90, 0], [0, 0], [0, -90], [0, 90], [180, 0], [-90, 0]];   // 눈 i+1이 위에 오도록 돌리는 각도(x, z)
+function cubeRot(face, spins) { const r = CUBE_ROT[face]; return 'rotateX(' + (r[0] + 360 * spins) + 'deg) rotateY(' + (360 * (spins + 1)) + 'deg) rotateZ(' + r[1] + 'deg)'; }
 // 헤더 숫자 옆에 '+3'이 떠올랐다 사라짐
 function shopGain(kind, amt, conv) {
   const el = $(kind === 'ap' || conv ? 'lmShopAp' : kind === 'scrap' ? 'lmShopScrap' : 'lmShopAff'); if (!el) return;
