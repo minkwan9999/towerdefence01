@@ -1036,6 +1036,11 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .lm-head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-2xl); line-height: 1.2; }
 .lm-ap { margin-left: auto; font-family: var(--f-mono); font-size: var(--fs-md); color: #c2a6ff; }
 .lm-x { margin-left: auto; min-width: 40px; min-height: 36px; } .lm-ap + .lm-x { margin-left: 0; }
+.lm-res { display: flex; gap: 10px; align-items: center; font-family: var(--f-mono); font-size: var(--fs-md); font-weight: 700; }
+.lm-res span { display: inline-flex; align-items: center; gap: 4px; }
+.lm-res .ico { width: 1.3em; height: 1.3em; vertical-align: middle; }
+#lmShopAff { color: #f2a0bd; } #lmShopScrap { color: #c9d3dc; }
+.lm-ap + .lm-res { margin-left: 4px; }
 .boxshop { display: grid; gap: 10px; }
 .bx-have { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.03); font-weight: 700; }
 .bx-have b { font-size: var(--fs-xl); color: #c9d3dc; }
@@ -1049,6 +1054,20 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .bx-body { flex: 1; display: grid; gap: 2px; min-width: 0; } .bx-body small { color: var(--muted); }
 .bx-res { min-height: 54px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: var(--fs-md); }
 .bx-res .pop { font-size: var(--fs-2xl); font-weight: 800; color: var(--brass); animation: bxPop .45s cubic-bezier(.2,1.6,.4,1); }
+/* 무기 해금 연출: 지도 가운데 큰 문구 + 무기 그림 + 반짝이, 카드 번쩍임, 전공 −N */
+.unlock-fx { position: fixed; z-index: 60; pointer-events: none; display: grid; justify-items: center; gap: 4px; transform: translate(-50%, -50%); animation: ufxIn 1.9s cubic-bezier(.2, 1.4, .4, 1) both; }
+.unlock-fx .u-t { font: 400 var(--fs-3xl) "Black Han Sans", sans-serif; color: #ffe08a; text-shadow: 0 2px 0 #7a5a12, 0 0 18px rgba(255, 210, 90, .8), 0 0 2px #000; white-space: nowrap; }
+.unlock-fx canvas { width: 104px; height: 104px; filter: drop-shadow(0 0 14px rgba(255, 210, 90, .9)); animation: ufxSpin 1.9s ease-out both; }
+.unlock-fx .u-n { font-weight: 800; font-size: var(--fs-xl); color: #fff; text-shadow: 0 2px 6px #000, 0 0 2px #000; }
+.unlock-fx i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 2px; background: #ffe08a; box-shadow: 0 0 8px #ffd25a; transform: rotate(45deg); opacity: 0; animation: ufxSpark 1.2s ease-out both; }
+@keyframes ufxIn { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); } 26% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -62%) scale(1.04); } }
+@keyframes ufxSpin { 0% { transform: rotate(-25deg) scale(.6); } 30% { transform: rotate(8deg) scale(1.1); } 50% { transform: rotate(0) scale(1); } }
+@keyframes ufxSpark { 0% { opacity: 0; transform: translate(0, 0) rotate(45deg) scale(.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(225deg) scale(.2); } }
+.tcard.unlock-pop { animation: cardUnlock 1.3s ease-out; }
+@keyframes cardUnlock { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); } 20% { transform: scale(1.14); box-shadow: 0 0 0 4px #ffd25a, 0 0 26px rgba(255, 210, 90, .9); } 60% { transform: scale(1); box-shadow: 0 0 0 2px #ffd25a, 0 0 14px rgba(255, 210, 90, .6); } 100% { box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); } }
+.ap-spend { position: fixed; z-index: 61; pointer-events: none; font: 800 var(--fs-lg) var(--f-mono); color: #ff8a7a; text-shadow: 0 0 4px #000; transform: translateX(-50%); animation: apSpend 1.4s ease-out both; }
+@keyframes apSpend { 0% { opacity: 0; transform: translate(-50%, 6px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -22px); } }
+@media (prefers-reduced-motion: reduce) { .unlock-fx canvas, .unlock-fx i, .tcard.unlock-pop { animation: none; } }
 @keyframes bxPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .lm-tabs { display: flex; gap: 6px; flex: none; }
 .lm-tab { flex: 1 1 0; min-width: 0; min-height: 36px; font: inherit; font-weight: 700; font-size: var(--fs-md); cursor: pointer; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; }
@@ -1385,7 +1404,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
 </div>
 <div class="lm wide" id="lmShop" role="dialog" aria-modal="true" aria-labelledby="lmShopTitle" hidden>
   <div class="lm-box">
-    <div class="lm-head"><h2 id="lmShopTitle">상점</h2><span class="lm-ap"><span data-apn></span> <b id="lmShopAp">0</b></span><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
+    <div class="lm-head"><h2 id="lmShopTitle">상점</h2><span class="lm-ap"><span data-apn></span> <b id="lmShopAp">0</b></span><span class="lm-res"><span id="lmShopAff"></span><span id="lmShopScrap"></span></span><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
     <div class="lm-tabs" role="tablist"><button class="lm-tab" type="button" role="tab" data-tab="paneSkills" aria-selected="true">패시브</button><button class="lm-tab" type="button" role="tab" data-tab="panePaint" aria-selected="false">색칠</button><button class="lm-tab" type="button" role="tab" data-tab="paneBox" aria-selected="false">🎲 주사위</button></div>
     <div class="lm-body">
       <div class="lm-pane" data-pane="paneSkills"><p class="fine">전공으로 영구 강화해요. 방어전에만 적용돼요.</p><div class="skills" id="skills"></div></div>
@@ -3426,7 +3445,7 @@ if (IS_EN) {
     '무기 배치': 'Place weapons', '📖 무기 특성': '📖 Weapon stats',
     '호감도 아이템 · 한 판에 한 번': 'Affection items · cost 💗 per use',
     '웨이브 1 시작': 'Start wave 1',
-    '게임 속도': 'Game speed', '일시정지': 'Pause', '무기 특성': 'Weapon stats', '대화 열기': 'Open chat', '로비로 나가기': 'Leave to lobby', '로비': 'Lobby',
+    '게임 속도': 'Game speed', '새 무기 해금!': 'New weapon unlocked!', '일시정지': 'Pause', '무기 특성': 'Weapon stats', '대화 열기': 'Open chat', '로비로 나가기': 'Leave to lobby', '로비': 'Lobby',
     'keys': '<kbd>1</kbd>–<kbd>5</kbd> Select weapon · <kbd>Space</kbd> Start wave · <kbd>U</kbd> Upgrade · <kbd>X</kbd> Sell · <kbd>I</kbd> Weapon stats · <kbd>P</kbd> Pause · <kbd>Esc</kbd> Cancel',
     '무기 특성 닫기': 'Close weapon stats', '닫기': 'Close',
     '대화 상대': 'Chat', '대화': 'Chat', '대화 상대 고르기': 'Choose a chat partner', '함께 수다 떨 사람을 골라 주세요': 'Pick someone to chat with',
@@ -5582,14 +5601,13 @@ function rollDice() {
 }
 let boxBusy = false;
 const DIE_CH = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-const diceText = f => f[0] === 'ap' ? AP_N + ' +' + f[1] : f[0] === 'scrap' ? '🔩 +' + f[1] : '💗 +' + f[1];
+const diceText = f => f[0] === 'ap' ? AP_N + ' +' + f[1] : f[0] === 'scrap' ? ico('scrap') + ' +' + f[1] : ico('heart') + ' +' + f[1];
 function renderBoxShop(res, rolling) {
   const el = $('boxShop'); if (!el) return;
   const free = !!prog.dfree, can = (free || prog.scrap >= DICE.cost) && !boxBusy;
   const shown = rolling ? Math.floor(Math.random() * 6) : res ? res.face : 5;
   const msg = rolling ? '' : res ? `<span class="pop">${diceText(DICE.faces[res.face])}</span>${res.again ? `<small>${tr('6이 나왔어요! 한 번 더 굴릴 수 있어요')}</small>` : ''}` : (!free && prog.scrap < DICE.cost ? tr('웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.', { n: DICE.cost }) : '');
-  el.innerHTML = `<div class="bx-have"><span>🔩 ${tr('폐부품')}</span><b>${prog.scrap}</b></div>
-    <div class="bx-card"><div class="die${rolling ? ' roll' : ''}" aria-hidden="true">${DIE_CH[shown]}</div><div class="bx-body"><b>${tr('주사위')}</b><small>${tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : '🔩 ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
+  el.innerHTML = `<div class="bx-card"><div class="die${rolling ? ' roll' : ''}" aria-hidden="true">${DIE_CH[shown]}</div><div class="bx-body"><b>${tr('주사위')}</b><small>${tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
     <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
     <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && !rolling && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>`;
 }
@@ -5598,7 +5616,7 @@ document.addEventListener('click', e => {
   if (!prog.dfree && prog.scrap < DICE.cost) return;
   boxBusy = true; renderBoxShop(null, true);
   const spin = reduceMotion ? null : setInterval(() => { const d = document.querySelector('#boxShop .die'); if (d) d.textContent = DIE_CH[Math.floor(Math.random() * 6)]; }, 80);
-  setTimeout(() => { if (spin) clearInterval(spin); const r = rollDice(); boxBusy = false; renderLobby(); renderBoxShop(r); $('lmShopAp').textContent = prog.ap; try { SND.item(); } catch (x) { /* 소리 없이도 계속 */ } }, reduceMotion ? 0 : 900);
+  setTimeout(() => { if (spin) clearInterval(spin); const r = rollDice(); boxBusy = false; renderLobby(); renderBoxShop(r); $('lmShopAp').textContent = prog.ap; shopRes(); try { SND.item(); } catch (x) { /* 소리 없이도 계속 */ } }, reduceMotion ? 0 : 900);
 });
 function unlockHint() {
   const locked = ORDER.filter(k => !isUnlocked(k)).sort((a, b) => TOWERS[a].ap - TOWERS[b].ap); if (!locked.length) return '';
@@ -5932,7 +5950,25 @@ function unlockVehicle(type) {
   if (isUnlocked(type) || prog.ap < cost) return false;
   prog.ap -= cost; prog.unlocked.push(type); saveProg();
   const card = [...$('shop').children].find(x => x.dataset.type === type); if (card) drawShopIcon(card, type);
+  try { unlockFx(type, cost, card); } catch (e) { /* 연출 실패는 해금에 영향 없음 */ }
   return true;
+}
+// 해금 연출: 지도 가운데에 큰 문구와 무기 그림, 카드 번쩍임, 전공 −N (약 1.9초, 조작을 막지 않음)
+function unlockFx(type, cost, card) {
+  const d = TOWERS[type], cr = $('game').getBoundingClientRect();
+  const el = document.createElement('div'); el.className = 'unlock-fx';
+  el.style.left = (cr.left + cr.width / 2) + 'px'; el.style.top = (cr.top + cr.height * .42) + 'px';
+  const cv = document.createElement('canvas'); cv.width = 208; cv.height = 208;
+  const g = cv.getContext('2d'); g.setTransform(3.1, 0, 0, 3.1, 0, 0); drawTower(g, type, 33.5, 35, 1, -.7);
+  const t = document.createElement('div'); t.className = 'u-t'; t.textContent = tr('새 무기 해금!');
+  const n = document.createElement('div'); n.className = 'u-n'; n.textContent = d.name;
+  el.append(t, cv, n);
+  for (let i = 0; i < 14; i++) { const sp = document.createElement('i'), a = i / 14 * Math.PI * 2 + Math.random() * .4, r = 80 + Math.random() * 70; sp.style.setProperty('--dx', Math.cos(a) * r + 'px'); sp.style.setProperty('--dy', Math.sin(a) * r + 'px'); sp.style.animationDelay = (.08 + Math.random() * .2) + 's'; el.appendChild(sp); }
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2000);
+  if (card) { card.classList.remove('unlock-pop'); void card.offsetWidth; card.classList.add('unlock-pop'); setTimeout(() => card.classList.remove('unlock-pop'), 1400); }
+  const ap = [$('sAP'), document.querySelector('.shop .apchip'), document.querySelector('.items .apbox')].find(x => x && x.getBoundingClientRect().width > 0); if (ap) { const r = ap.getBoundingClientRect(), m = document.createElement('div'); m.className = 'ap-spend'; m.textContent = '−' + cost; m.style.left = (r.left + r.width / 2) + 'px'; m.style.top = r.top + 'px'; document.body.appendChild(m); setTimeout(() => m.remove(), 1500); }
+  try { SND.up(); } catch (e) { /* 소리 없음 */ }
+  try { navigator.vibrate && navigator.vibrate(30); } catch (e) { /* 진동 없음 */ }
 }
 
 const fmt = n => (Math.round(n * 10) / 10).toString();
@@ -6475,7 +6511,7 @@ function renderLobby() {
   for (const id of ['diffTabs', 'diffTabsSp']) $(id).innerHTML = DIFFS.map((D, i) => `<button class="chip-btn" type="button" role="tab" data-dtab="${i}" style="--dc:${D.color}"><i aria-hidden="true">${DIFF_ICONS[i]}</i><span>${D.name}</span></button>`).join('');
   renderChalBox();
   diffPick();
-  $('lmShopAp').textContent = prog.ap;
+  $('lmShopAp').textContent = prog.ap; shopRes();
   { const dice = prog.scrap >= DICE.cost, m = $('menuShop'); if (m) m.classList.toggle('alert', dice); const dt = document.querySelector('#lmShop [data-tab="paneBox"]'); if (dt) dt.classList.toggle('dot', dice); }   // 폐부품이 5개 이상이면 상점 버튼과 🎲 탭에 표시(무기 해금은 게임 중 잠긴 카드에서)
   { const own = ORDER.filter(t => isUnlocked(t) && t in prog.paint);   // 색칠권을 산 뒤 무기별 색 고르기(예전 무기고 탭에 있던 것)
     $('paintBox').innerHTML += own.length ? '<div class="paintlist">' + own.map(type => { const d = TOWERS[type];
@@ -7246,6 +7282,7 @@ const AFF_MILESTONES = [10, 25, 50, 100, 200];
 const AFF_CLEAR_SP = 27, AFF_CLEAR_CH = 36;   // 특수 모드 · 도전 모드를 클리어하면 받는 호감도
 const AFF_LOSE = 3, AFF_LOSE_SP = 6, AFF_LOSE_CH = 9;   // 패배했을 때 받는 호감도(기본·특수·도전)
 const AFF_START = 15, AFF_CLEAR = 18;   // 처음 시작할 때 대화 상대마다 받는 호감도 · 판을 클리어할 때마다 지금 대화 상대가 받는 호감도
+function shopRes() { const a = $('lmShopAff'), c = $('lmShopScrap'); if (!a || !c) return; a.innerHTML = ico('heart') + (prog.aff && prog.aff.r7 != null ? prog.aff.r7 : AFF_START); c.innerHTML = ico('scrap') + (prog.scrap || 0); }   // 상점 머리글: 💗(볼트 호감도)·폐부품도 함께 보여 줌(주사위 보상이 바뀌는 값)
 const affOf = P => prog.aff[P.id] ?? AFF_START;
 function gainAff(c, amt) {
   const before = affOf(c.P), after = Math.round((before + amt) * 10) / 10;
