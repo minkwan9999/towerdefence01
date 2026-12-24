@@ -4869,6 +4869,7 @@ function place(type, c, r) {
   if (!canPlace(c, r) || S.gold < cost) return false;
   S.gold -= cost;
   const t = { type, c, r, x: (c + .5) * T, y: (r + .5) * T, lv: 1, cd: 0, ang: -Math.PI / 2, invested: cost, kills: 0, hp: 100, down: 0, hitT: 0, calm: 0, pop: .3 };
+  t.hp = towerMax(t);   // 처음부터 가득(내구도 강화 기술을 배웠다면 그만큼 더 많이)
   if (S.allStrong && tgtOk(t)) t.strong = true;   // '모든 타워 센 적부터'를 켜 둔 상태
   S.towers.push(t); occ.set(c + ',' + r, t);
   ring(t.x, t.y, 10, 34, TOWERS[type].color, .35); SND.place();
