@@ -1049,22 +1049,25 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .die.roll { animation: dieRoll .9s linear; }
 @keyframes dieRoll { 0% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-14px) rotate(120deg); } 40% { transform: translateY(0) rotate(240deg); } 60% { transform: translateY(-8px) rotate(360deg); } 80% { transform: translateY(0) rotate(450deg); } 100% { transform: translateY(0) rotate(540deg); } }
 .bx-res:empty { display: none; }
-.bx-stage { position: relative; display: grid; place-items: center; min-height: 220px; margin-top: 0; padding-top: 40px; box-sizing: border-box; perspective: 700px; }
+.bx-stage { position: relative; display: grid; place-items: center; min-height: 190px; margin-top: 0; padding-top: 22px; box-sizing: border-box; perspective: 700px; }
 .bx-tilt { transform-style: preserve-3d; transform: rotateX(-38deg) rotateY(-22deg); }
 .bx-hop { transform-style: preserve-3d; }
 .bx-hop.go { animation: bxHop 1.15s cubic-bezier(.3, .1, .6, 1); }
 @keyframes bxHop { 0% { transform: translateY(0); } 22% { transform: translateY(-70px); } 45% { transform: translateY(0); } 62% { transform: translateY(-26px); } 80% { transform: translateY(0); } 90% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
-.bx-cube { position: relative; width: 104px; height: 104px; transform-style: preserve-3d; }
-.cf { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 14px; box-sizing: border-box; border-radius: 16px; background: linear-gradient(145deg, #2e3d34, #1b2620); border: 2px solid var(--brass); backface-visibility: hidden; }
-.cf b { place-self: center; width: 16px; height: 16px; border-radius: 50%; }
+.bx-cube { position: relative; width: 88px; height: 88px; transform-style: preserve-3d; }
+.cf { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 12px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(145deg, #2e3d34, #1b2620); border: 2px solid var(--brass); backface-visibility: hidden; }
+.cf b { place-self: center; width: 13px; height: 13px; border-radius: 50%; }
 .cf b.on { background: radial-gradient(circle at 35% 30%, #fff1b8, var(--brass)); box-shadow: 0 0 6px rgba(255, 210, 90, .7); }
-.cf0 { transform: translateZ(52px); } .cf5 { transform: rotateY(180deg) translateZ(52px); } .cf2 { transform: rotateY(90deg) translateZ(52px); } .cf3 { transform: rotateY(-90deg) translateZ(52px); } .cf1 { transform: rotateX(90deg) translateZ(52px); } .cf4 { transform: rotateX(-90deg) translateZ(52px); }
-.bx-shadow { position: absolute; bottom: 24px; width: 110px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(5px); }
+.cf0 { transform: translateZ(44px); } .cf5 { transform: rotateY(180deg) translateZ(44px); } .cf2 { transform: rotateY(90deg) translateZ(44px); } .cf3 { transform: rotateY(-90deg) translateZ(44px); } .cf1 { transform: rotateX(90deg) translateZ(44px); } .cf4 { transform: rotateX(-90deg) translateZ(44px); }
+.bx-shadow { position: absolute; bottom: 16px; width: 96px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(5px); }
 .ap-spend.gain { color: #9be28b; font-size: var(--fs-xl); }
 .ap-spend.gain.rare { color: #7fd0ff; font-size: var(--fs-2xl); } .ap-spend.gain.legend { color: #ffd25a; font-size: var(--fs-3xl); text-shadow: 0 0 10px #ffb300, 0 0 3px #000; }
 .unlock-fx.tier-rare .u-t { color: #8fd8ff; text-shadow: 0 2px 0 #1b4b66, 0 0 18px rgba(90, 190, 255, .85), 0 0 2px #000; }
 .unlock-fx.tier-rare i { background: #8fd8ff; box-shadow: 0 0 8px #4db8ff; }
 .unlock-fx.tier-legend .u-t { font-size: 44px; }
+.bx-hist { display: flex; justify-content: center; gap: 22px; margin-top: 8px; }
+.bx-hist span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); } .bx-hist small { font-size: var(--fs-sm); } .bx-hist b { font-size: 34px; line-height: 1; font-weight: 400; color: #9fb0a6; }
+.bx-hist span.same b { color: var(--brass); text-shadow: 0 0 8px rgba(255, 210, 90, .6); }
 .bx-streak { text-align: center; color: var(--muted); font-size: var(--fs-sm); margin-top: 6px; }
 .bx-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: var(--fs-md); }
 .bx-faces li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid transparent; }
@@ -1801,7 +1804,7 @@ function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -3463,7 +3466,7 @@ if (IS_EN) {
     '무기 배치': 'Place weapons', '📖 무기 특성': '📖 Weapon stats',
     '호감도 아이템 · 한 판에 한 번': 'Affection items · cost 💗 per use',
     '웨이브 1 시작': 'Start wave 1',
-    '게임 속도': 'Game speed', '희귀!': 'Rare!', '전설!': 'Legendary!', '같은 눈 ×{n}': 'Same face ×{n}', '한 번 더 같으면 희귀!': 'One more match: Rare!', '한 번 더 같으면 전설!': 'One more match: Legendary!', '새 무기 해금!': 'New weapon unlocked!', '일시정지': 'Pause', '무기 특성': 'Weapon stats', '대화 열기': 'Open chat', '로비로 나가기': 'Leave to lobby', '로비': 'Lobby',
+    '게임 속도': 'Game speed', '직전': 'Last', '그 전': 'Before', '희귀!': 'Rare!', '전설!': 'Legendary!', '같은 눈 ×{n}': 'Same face ×{n}', '한 번 더 같으면 희귀!': 'One more match: Rare!', '한 번 더 같으면 전설!': 'One more match: Legendary!', '새 무기 해금!': 'New weapon unlocked!', '일시정지': 'Pause', '무기 특성': 'Weapon stats', '대화 열기': 'Open chat', '로비로 나가기': 'Leave to lobby', '로비': 'Lobby',
     'keys': '<kbd>1</kbd>–<kbd>5</kbd> Select weapon · <kbd>Space</kbd> Start wave · <kbd>U</kbd> Upgrade · <kbd>X</kbd> Sell · <kbd>I</kbd> Weapon stats · <kbd>P</kbd> Pause · <kbd>Esc</kbd> Cancel',
     '무기 특성 닫기': 'Close weapon stats', '닫기': 'Close',
     '대화 상대': 'Chat', '대화': 'Chat', '대화 상대 고르기': 'Choose a chat partner', '함께 수다 떨 사람을 골라 주세요': 'Pick someone to chat with',
@@ -5614,6 +5617,7 @@ function rollDice() {
   const stk = prog.dstk || (prog.dstk = { f: -1, n: 0 }); stk.n = stk.f === face ? stk.n + 1 : 1; stk.f = face;
   const tier = stk.n >= 3 ? 'legend' : stk.n === 2 ? 'rare' : '', mult = tier === 'legend' ? 5 : tier === 'rare' ? 2 : 1, streak = stk.n;
   if (tier === 'legend') { stk.f = -1; stk.n = 0; }
+  prog.dhist = [face, ...(prog.dhist || [])].slice(0, 2);   // 최근 2번의 눈(최신이 앞)
   let kind = f[0], amt = f[1] * mult, P = null, conv = false;
   if (kind === 'aff') { P = curP(); if (!P) { kind = 'ap'; conv = true; } }   // 호감도 상대는 볼트 한 명뿐(PERSONAS 한 명으로 고정). 혹시 없을 때만 전공으로
   if (kind === 'ap') prog.ap += amt; else if (kind === 'scrap') prog.scrap += amt; else prog.aff[P.id] = Math.round((affOf(P) + amt) * 10) / 10;
@@ -5632,6 +5636,7 @@ function renderBoxShop(res, rolling) {
   el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && !rolling && res.again ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
     <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
     <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && !rolling && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>
+    ${(prog.dhist && prog.dhist.length) ? `<div class="bx-hist">${prog.dhist.map((f, i) => `<span class="${prog.dhist.length > 1 && prog.dhist[0] === prog.dhist[1] ? 'same' : ''}"><small>${tr(i ? '그 전' : '직전')}</small><b>${DIE_CH[f]}</b></span>`).join('')}</div>` : ''}
     ${(prog.dstk && prog.dstk.n >= 1) ? `<div class="bx-streak">${tr('같은 눈 ×{n}', { n: prog.dstk.n })} · ${tr(prog.dstk.n === 1 ? '한 번 더 같으면 희귀!' : '한 번 더 같으면 전설!')}</div>` : ''}
     <div class="bx-stage" aria-hidden="true"><div class="bx-hop"><div class="bx-tilt"><div class="bx-cube" style="transform: ${cubeRot(res && !rolling ? res.face : 0, 0)}">${[0, 1, 2, 3, 4, 5].map(i => `<div class="cf cf${i}">${Array.from({ length: 9 }, (_, k) => `<b${PIPS[i].includes(k) ? ' class="on"' : ''}></b>`).join('')}</div>`).join('')}</div></div></div><div class="bx-shadow"></div></div>`;
 }
