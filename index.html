@@ -210,7 +210,8 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   .icard { grid-template-columns: 24px minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; gap: 5px; padding: 4px 6px; border-top-width: 2px; }
   .icard canvas { width: 24px; height: 24px; }
   .icard .nm { font-size: 12px; }
-  .affbox { min-width: 50px; padding: 3px 4px; }
+  .items .icard { grid-template-columns: 1fr; justify-items: center; padding: 3px 1px; }
+  .affbox { min-width: 0; padding: 3px 4px; }
   .affbox .ah { display: none; }
   .affbox .av::before { content: '💗'; font-size: 11px; margin-right: 2px; }
   .affbox .av { font-size: 15px; }
@@ -598,7 +599,14 @@ img.mi { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .mcard canvas { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 4px; display: block; }
 .mname { font-weight: 700; }
 .mcard .kv { font-size: 12px; }
-.items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 6px; }
+.items { display: flex; gap: 6px; align-items: stretch; }
+.items > * { flex: 1 1 0; min-width: 0; }
+.items .icard, .items .icard.on { grid-template-columns: 1fr; justify-items: center; padding: 4px 2px; } .items .icard .nm { display: none; } .items .icard > span { display: block; width: 100%; min-width: 0; } .items .icard .st { font-size: 11px; text-align: center; max-width: 100%; }
+.items .affbox .an { display: none; } .items .affbox { min-width: 0; }
+.items .rctl { flex: 2.1 1 0; }
+.rctl.idle { opacity: .4; } .rctl button:disabled { cursor: default; }
+.scrapbox { display: grid; justify-items: center; align-content: center; gap: 1px; padding: 4px 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; border-top: 3px solid #9aa7b3; }
+.scrapbox .sh { font-size: 14px; line-height: 1; } .scrapbox .sv { font-size: 18px; font-weight: 700; line-height: 1.1; color: #c9d3dc; }
 .affbox { position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-width: 64px; padding: 4px 8px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid #e86a92; border-radius: 6px; cursor: pointer; }
 .affbox .ah { font-size: 14px; line-height: 1; }
 .affbox .av { font-size: 18px; font-weight: 700; line-height: 1.1; color: #f2a0bd; }
@@ -614,6 +622,9 @@ img.mi { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .icard:hover:not(:disabled) { background: var(--panel-2); }
 .icard:disabled { cursor: default; opacity: .55; }
 .icard.on { box-shadow: 0 0 0 2px var(--ic); }
+.rctl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-self: stretch; }
+.rctl button { font: inherit; font-size: 18px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; padding: 0; min-height: 36px; }
+.rctl button.on { background: #1f4650; border-color: #5fe3ff; box-shadow: 0 0 0 1px #5fe3ff; }
 .icard canvas { width: 36px; height: 36px; }
 .icard.locked canvas { filter: grayscale(.8); opacity: .6; }
 .icard .nm { display: block; font-weight: 700; font-size: 13px; }
@@ -884,6 +895,20 @@ img.mi { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .lm-head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.2; }
 .lm-ap { margin-left: auto; font-family: var(--f-mono); font-size: 13px; color: #c2a6ff; }
 .lm-x { margin-left: auto; min-width: 40px; min-height: 36px; } .lm-ap + .lm-x { margin-left: 0; }
+.boxshop { display: grid; gap: 10px; }
+.bx-have { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.03); font-weight: 700; }
+.bx-have b { font-size: 20px; color: #c9d3dc; }
+.bx-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: rgba(226,181,74,.06); }
+.die { font-size: 56px; line-height: 1; color: var(--brass); width: 64px; text-align: center; }
+.die.roll { animation: dieRoll .9s linear; }
+@keyframes dieRoll { 0% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-14px) rotate(120deg); } 40% { transform: translateY(0) rotate(240deg); } 60% { transform: translateY(-8px) rotate(360deg); } 80% { transform: translateY(0) rotate(450deg); } 100% { transform: translateY(0) rotate(540deg); } }
+.bx-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; }
+.bx-faces li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid transparent; }
+.bx-faces li .n { font-size: 22px; color: var(--muted); } .bx-faces li.hit { border-color: var(--brass); background: rgba(226,181,74,.12); } .bx-faces li.hit .n { color: var(--brass); }
+.bx-body { flex: 1; display: grid; gap: 2px; min-width: 0; } .bx-body small { color: var(--muted); }
+.bx-res { min-height: 54px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; }
+.bx-res .pop { font-size: 26px; font-weight: 800; color: var(--brass); animation: bxPop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes bxPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .lm-tabs { display: flex; gap: 6px; flex: none; }
 .lm-tab { flex: 1 1 0; min-width: 0; min-height: 36px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; }
 .lm-tab[aria-selected="true"] { color: #1d1606; background: var(--brass); border-color: var(--brass); }
@@ -1218,11 +1243,12 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
 <div class="lm wide" id="lmShop" role="dialog" aria-modal="true" aria-labelledby="lmShopTitle" hidden>
   <div class="lm-box">
     <div class="lm-head"><h2 id="lmShopTitle">상점</h2><span class="lm-ap"><span data-apn></span> <b id="lmShopAp">0</b></span><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
-    <div class="lm-tabs" role="tablist"><button class="lm-tab" type="button" role="tab" data-tab="paneSkills" aria-selected="true">패시브</button><button class="lm-tab" type="button" role="tab" data-tab="paneGarage" aria-selected="false">무기고</button><button class="lm-tab" type="button" role="tab" data-tab="panePaint" aria-selected="false">색칠</button><button class="lm-tab" type="button" role="tab" data-tab="paneAff" aria-selected="false">호감도</button></div>
+    <div class="lm-tabs" role="tablist"><button class="lm-tab" type="button" role="tab" data-tab="paneSkills" aria-selected="true">패시브</button><button class="lm-tab" type="button" role="tab" data-tab="paneGarage" aria-selected="false">무기고</button><button class="lm-tab" type="button" role="tab" data-tab="panePaint" aria-selected="false">색칠</button><button class="lm-tab" type="button" role="tab" data-tab="paneAff" aria-selected="false">호감도</button><button class="lm-tab" type="button" role="tab" data-tab="paneBox" aria-selected="false">🎲 주사위</button></div>
     <div class="lm-body">
       <div class="lm-pane" data-pane="paneSkills"><p class="fine">전공으로 영구 강화해요. 방어전에만 적용돼요.</p><div class="skills" id="skills"></div></div>
       <div class="lm-pane" data-pane="paneGarage" hidden><div class="label-row"><p class="fine">전공으로 새 무기를 해제해요.</p><button class="btn sm" id="guideBtnLobby" type="button">📖 무기 특성 전체 보기</button></div><div class="garage" id="garage"></div></div>
       <div class="lm-pane" data-pane="panePaint" hidden><div class="skills" id="paintBox"></div></div>
+      <div class="lm-pane" data-pane="paneBox" hidden><div class="boxshop" id="boxShop"></div></div>
       <div class="lm-pane" data-pane="paneAff" hidden><p class="fine" id="affNote"></p><div class="affshop" id="affShop"></div></div>
     </div>
   </div>
@@ -1598,7 +1624,7 @@ function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, scrap: p.scrap | 0, dfree: !!p.dfree, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -1661,7 +1687,7 @@ const ER = 16;
 // 특수 모드: 기본 모드에는 없는 '검은 차량의 타워 공격'이 있고, 클리어 전공이 apMul 배입니다.
 Object.assign(EN, { '임시 코드 만들기': 'Make temp code', '임시 코드로 받기': 'Get by temp code', '임시 코드 (예: K7M2-9QXP)': 'Temp code (e.g. K7M2-9QXP)', '임시 코드는 서버에 2시간 동안만 보관되고 자동으로 지워져요. 2시간 안에는 몇 번이든 받을 수 있어요.': 'A temp code is kept on a server for 2 hours only, then deleted automatically. You can use it as many times as you like within 2 hours.', '틀린 입력이 너무 많아 잠시 막혔어요. 10분 뒤에 다시 해 주세요.': 'Too many wrong tries. Please try again in 10 minutes.', '코드를 찾을 수 없어요. 2시간이 지났거나 잘못 입력했을 수 있어요.': 'Code not found. It may have expired (2 hours) or been typed wrong.', '지금은 사용자가 많아요. 잠시 뒤에 다시 해 주세요.': 'Busy right now. Please try again in a moment.', '서버와 연결하지 못했어요. 인터넷을 확인하거나 긴 코드 방식을 써 주세요.': 'Couldn\'t reach the server. Check your connection or use the long code instead.', '올리는 중…': 'Uploading…', '받는 중…': 'Fetching…', '코드는 {c} 예요. 2시간 안에 새 기기의 설정에서 「임시 코드로 받기」를 눌러 입력하세요.': 'Your code is {c}. Within 2 hours, open Settings on the new device, tap "Get by temp code" and enter it.', '임시 코드 8자리를 입력해 주세요.': 'Please enter the 8-character temp code.', '기록을 받았어요. 이 기기의 지금 기록이 바뀌어요. 계속하려면 「코드로 불러오기」를 눌러 주세요.': 'Progress received. Your current progress on this device will be replaced. Tap "Load from code" to continue.', '기록 옮기기': 'Move your progress', '기록은 이 기기의 브라우저에만 저장돼요. 다른 기기로 옮기려면 여기서 코드를 만들어 복사한 뒤, 옮길 기기의 설정에서 붙여넣어 주세요.': 'Your progress is saved only in this device\'s browser. To move it, make a code here, copy it, and paste it into Settings on the other device.', '저장 코드가 여기에 나와요 · 불러올 코드는 여기에 붙여넣기': 'Your code appears here · paste a code here to load it', '코드 만들기·복사': 'Make & copy code', '코드로 불러오기': 'Load from code', '코드를 복사했어요. 옮길 기기의 설정에서 붙여넣고 「코드로 불러오기」를 눌러 주세요.': 'Code copied. On the other device, paste it in Settings and tap "Load from code".', '코드를 만들었어요. 위 칸을 길게 눌러 직접 복사해 주세요.': 'Code ready. Long-press the box above to copy it yourself.', '코드를 읽을 수 없어요. 처음부터 끝까지 그대로 붙여넣었는지 확인해 주세요.': 'Couldn\'t read that code. Make sure you pasted all of it, unchanged.', '이 기기의 지금 기록이 코드의 기록으로 바뀌어요. 계속하려면 한 번 더 눌러 주세요.': 'Your current progress on this device will be replaced by the code\'s. Tap once more to continue.', '불러왔어요! 게임을 다시 시작합니다…': 'Loaded! Restarting the game…', '저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.': 'Couldn\'t save. Please check your browser storage.', '특수 크레이지 클리어 후': 'Clear Special Crazy first', '저주! 타워가 흩어져요': 'Curse! Towers scatter', '날아갔어요!': 'Flung away!', '버텼어요': 'Held on', '젤리 탱크로 변신!': 'Jelly Tank!', '젤리 탱크': 'Jelly Tank', '🟢 젤리 탱크로 변신': '🟢 Become Jelly Tank', '🟢 변신': '🟢 Morph', '맞은 자리에 젤리 웅덩이를 남겨 차량과 적 타워를 느리게 해요. 대신 공격이 느려 피해는 4분의 1이에요.': 'Leaves a jelly puddle where it hits, slowing vehicles and enemy towers. It fires slower, so it deals a quarter of the damage.', '반대편 길로!': 'To the other road!', '💀 해골차 등장!': '💀 Skull Car!', '죽으면 반대편 길에 오토바이가 나와요': 'When it dies, motorbikes appear on the other road', '쌍둥이 협곡': 'Twin Canyon', '도전 {n}': 'Challenge {n}', '준비 중이에요': 'Coming soon', '가시덤불 미로': 'Bramble Maze', '검은 요새': 'Black Fortress', '타워와 덤불로 길을 만들어요. 웨이브마다 덤불이 바뀌어요.': 'Build the road with towers and brambles. Brambles shift every wave.', '가시덤불': 'Brambles', '모험의 로봇이 출동해요. 관문 3개를 부수고 본성을 함락하세요.': 'Your Adventure robot deploys. Break three gates, then take the keep.', '💥 관문 파괴! 남은 관문 {n}개': '💥 Gate destroyed! {n} left', '🏰 본성이 나타났어요!': '🏰 The keep has appeared!', '🏰 검은 요새 함락!': '🏰 The Black Fortress has fallen!', '🔒 {n}웨이브부터': '🔒 From wave {n}', '충격파 준비 중': 'Shockwave charging', '눌러서 충격파': 'Tap: shockwave', '마비!': 'Jammed!', '마비 해제': 'Unjammed', '로봇 복귀!': 'Robot is back!', '로봇 복귀까지': 'Robot returns in', '회피!': 'Dodged!', '이번엔 공격이에요! 타워를 차량으로 이끌고 로봇과 함께 요새를 함락하세요.': 'Your turn to attack! Lead your towers as vehicles and storm the fortress.', '무기 카드를 눌러 부대를 만들고 출발하세요': 'Tap weapon cards to build a convoy, then set off', '부대가 가득 찼어요': 'Convoy is full', "⚔ 부대 출격 (도전 3)": "Squad sortie (Challenge 3)", "타워 메뉴의 🚚 합류를 누르면 진지에서 기다립니다. 화면 아래 ⚔ 출전 버튼을 누르면 한 줄로 함께 출발합니다. 한 번에 최대 8대까지 합류할 수 있고, 출전한 뒤에는 다시 8대까지 보낼 수 있습니다. 부대나 로봇이 적 기관포·화염탑·전격탑에 닿으면 멈춰서 부술 때까지 싸웁니다. 곡사포는 출전할 수 없습니다.": "Tap \ud83d\ude9a in the tower menu to wait at camp. Press \u2694 Sortie to march out in single file. Up to 8 can wait per sortie, and you can send 8 more after they leave. The squad and robot stop to fight when they reach an enemy gun, flame or shock tower. Howitzers cannot sortie.", "💥 타워 파괴 (도전 3)": "Tower destruction (Challenge 3)", "설치한 타워의 체력이 0이 되면 바로 부서집니다. 적 타워는 부대가 멈춰서 부수거나, 사거리가 닿는 설치 타워(기관포·박격포·화염탑·전격탑·석상)가 쏴서 부술 수 있습니다.": "A placed tower at 0 HP is destroyed at once. Enemy turrets can be destroyed by the squad, or by placed towers in range (guns, mortars, flame, shock, statues).", "✨ 3단계 변신 (특수·도전)": "Level 3 forms (Special / Challenge)", "전공으로 한 번 해금한 뒤 금화를 내고 변신합니다. 새총→힐러 탱크, 느림보 총→젤리 탱크, 대형 대포→곡사포.": "Unlock once with Valor, then pay gold. Slingshot\u2192Healer Tank, Slow gun\u2192Jelly Tank, Big Cannon\u2192Howitzer.", "🎯 곡사포": "Howitzer", "웨이브 중 40초 동안 게이지가 찹니다. 가득 차면 눌러서 게임을 멈추고, 6칸 안의 떨어뜨릴 곳을 고르면 포탄 3발이 떨어집니다. 다시 누르면 취소. 대신 일반 공격은 하지 않습니다.": "Charges for 40s during waves. When full, tap it to pause, then pick a spot within 6 tiles for 3 shells. Tap it again to cancel. It no longer fires normal shots.", "🌋 화산과 용암 (도전 3)": "Volcanoes and lava (Challenge 3)", "타워를 지을 수 없는 장애물입니다. 두 번 누르면 금화 50으로 식혀 없앱니다. 성문이 부서진 뒤 새로 솟는 용암은 5초 안에 식히지 않으면 그 자리의 타워를 삼킵니다.": "They block building. Tap twice to cool for 50 gold. After the gate falls, new lava swallows a tower unless cooled within 5s.", "👁 저주의 눈 첨탑 (도전 3)": "Cursed eye spire (Challenge 3)", "돌아가는 빛에 닿은 타워와 부대는 3초 동안 돌이 됩니다. 부수면 금화 70을 받습니다.": "Its turning beam petrifies towers and units for 3s. Destroy it for 70 gold.", "🔥⚡ 새 적 타워와 차량 (도전 3)": "New enemy turrets and cars (Challenge 3)", "2단계부터 화염탑(짧은 거리에서 부채꼴 불길)과 불꽃차(맞은 타워에 화상)가 나옵니다. 3단계에는 번개가 옆 타워로 튀는 전격탑과, 주기적으로 사라져서 공격받지 않는 그림자차가 나옵니다. 그림자차는 느리게 하거나 묶으면 사라지지 못합니다. 2단계부터는 곡사포 타워가 가끔 대형 미사일을 쏩니다. 경보가 울리고 시간이 느려지면 날아오는 미사일을 눌러 요격하세요. 못 누르면 부대 차량이 파괴되고 로봇은 크게 다칩니다.": "From stage 2: flame towers (short-range cone of fire) and flame cars (burn the towers they hit). Stage 3 adds shock towers (lightning jumps to nearby towers) and shade cars that fade out periodically and cannot be hit. Slow or freeze a shade car to stop it fading. From stage 2, mortar towers sometimes fire a big missile: when the alarm sounds and time slows, tap the missile to shoot it down. If you miss, convoy cars are destroyed and the robot takes heavy damage.", "🏰 검은 요새 (도전 3)": "Black Fortress (Challenge 3)", "10웨이브에 성문 보호막이 풀립니다. 성문을 부수면 내성이 어두워지고 감옥의 동료를 구할 수 있습니다. 요새의 주인을 잡아야 본성이 열리고, 주인이 진지에 닿으면 집니다.": "The gate shield drops at wave 10. Past the gate it is dark, and you can free a prisoner. Kill the Lord to open the keep; you lose if the Lord reaches your camp.", "☠ 도전 모드의 적": "Challenge enemies", "해골차: 표적이 된 타워 2대를 옮깁니다(그 전에 잡으면 취소). 검은 거미: 주변 타워를 잠시 마비시킵니다. 검은 지네: 마디가 끊어질수록 빨라집니다.": "Skull car: moves 2 targeted towers (kill it first to cancel). Black spider: stuns nearby towers. Black centipede: speeds up as segments break.", "전장 요소": "Battlefield", "👆 다 모았으면 눌러요": "\ud83d\udc46 Press when ready", '부서지기 직전이라 못 나가요': 'Too damaged to march', '타워 파괴!': 'Tower destroyed!', '타워 위험! 더 맞으면 파괴': 'Tower failing! More hits destroy it', '부대 합류!': 'Joined the squad!', '⚔ 부대 {n}대 출전!': '⚔ {n} units march out!', '⚔ 출전 ({n})': '⚔ Sortie ({n})', '🚚 누르면 부대에 합류해요!': 'Tap 🚚 to join the squad!', '합류': 'Join', '부대에 합류': 'Join the squad', '한 번 더 누르면 식혀요 (금화 {n})': 'Tap again to cool ({n} gold)', '금화가 부족해요': 'Not enough gold', '용암은 두 번 눌러 식힐 수 있어요 (금화 {n})': 'Tap lava twice to cool it ({n} gold)', '힐러 탱크': 'Healer Tank', '곡사포': 'Howitzer', '전공이 {n} 부족해요': 'Need {n} more Valor', '한 번 더 누르면 {n} 전공으로 해금': 'Tap again to unlock for {n} Valor', '{name} 해금: {n} 전공 · 한 번 더 누르세요': 'Unlock {name}: {n} Valor · tap again', '해금!': 'Unlocked!', '곡사포로 변신!': 'Howitzer!', '🎯 곡사포로 변신': '🎯 Become a howitzer', '사거리 밖이에요': 'Out of range', '포격 준비!': 'Barrage ready!', '눌러서 포격': 'Tap to fire', '떨어뜨릴 곳을 누르세요': 'Tap where to strike', '돌이 됐어요!': 'Turned to stone!', '출전': 'Deploy', '🚚 누르면 길로 출전해요!': '🚚 sends it down the road!', '이 타워를 눌러 보세요': 'Tap this tower', '🌑 요새가 무너집니다! 용암을 피해 포로를 구하세요': '🌑 The fortress is collapsing! Dodge lava, free the prisoner', '⛓ 포로 구출! 영웅 대포가 합류합니다': '⛓ Freed! A hero cannon joins you', '👑 요새의 주인이 옵니다! 본진에 닿으면 패배': '👑 The Lord is coming! Stop it before your base', '용암에 삼켜졌어요!': 'Swallowed by lava!', '요새 주인을 잡으세요': 'Kill the Lord', '요새의 주인 격파!': 'Lord defeated!', '성문 돌파! 강화를 하나 고르세요': 'Gate broken! Pick one upgrade', '이제 적이 본성에서 더 강해져 나옵니다': 'Stronger enemies now come from the keep', '기동대': 'Strike force', '출전 8대 → 12대, 이동이 30% 빨라짐': 'Deploy 12 instead of 8, 30% faster', '철벽': 'Iron wall', '설치한 타워가 받는 피해 절반': 'Built towers take half damage', '로봇 각성': 'Robot awakening', '충격파 2배 자주, 로봇 체력 1.5배': 'Shockwave twice as often, 1.5x robot HP', '💀 해골차 등장! 표적이 뜨면 서둘러 잡으세요': '💀 Skull car! Kill it when targets appear', '💀 5웨이브마다 해골차가 타워를 옮겨요': '💀 Every 5th wave a car moves your towers', '💀 다음 웨이브에 해골차가 옵니다': '💀 Skull car next wave', '타워를 옮깁니다': 'Moves towers', '지금 잡으면 취소!': 'Kill to cancel!', '표적 고정!': 'Locked!', '해골차 1대 포함: 타워 {n}대를 표적으로 잡아 옮깁니다. 그 전에 잡으면 취소!': 'Includes 1 skull car: it locks {n} towers, then moves them. Kill it first to cancel!', '🕷 거미 요새 등장! 타워가 마비됩니다': '🕷 Spider Fortress! It stuns towers', '🐛 철갑 지네 등장! 마디를 떼어낼수록 빨라집니다': '🐛 Armored Centipede! It speeds up as it loses segments', '🔓 본성 보호막 해제! 총공격': '🔓 Keep shield down! All-out attack', '🔓 성문 보호막 해제! 뚫고 들어가세요': '🔓 Gate shield down! Break through', '{n}웨이브': 'Wave {n}', '타워를 짓고, 눌러서 🚚 출전! 본성을 부수세요': 'Build, tap it, 🚚 deploy. Take the keep!', '출전!': 'Deployed!', '타워 마비!': 'Tower stunned!', '길로 출전': 'Deploy to road', '💥 성문 돌파! 이제 성벽 너머에도 지을 수 있어요 · 금화 +100': '💥 Gate breached! You can now build beyond the wall · +100 gold', '부대가 전멸했습니다': 'Your convoy was wiped out', '플레이 시간 {t}.': 'Play time {t}.', '버틴 보상: 전공 +{n}': 'Consolation reward: +{n} Valor', '성문을 뚫고 안쪽 본성을 함락하세요 — 미니맵을 누르면 둘러볼 수 있어요': 'Break the gate and storm the keep. Tap the minimap to look around', '💥 성문 돌파! 부대 수리 · 금화 +100': '💥 Gate breached! Convoy repaired, +100 gold', '1구역 외성 — 성문을 부수세요': 'Sector 1: break the gate', '2구역 내성 — 정비 완료! 금화 +100, 보충하고 출발하세요': 'Sector 2: repaired! +100 gold. Reinforce and set off', '💥 성문 돌파!': '💥 Gate breached!', '차량을 사고 로봇을 눌러 출전시키세요': 'Buy vehicles and tap the robot to deploy it', '먼저 차량을 사거나 로봇을 출전시키세요': 'Buy a vehicle or deploy the robot first', '로봇 출전!': 'Robot deployed!', '눌러서 출전': 'Tap to deploy', '먼저 차량을 사세요': 'Buy a vehicle first', '차량 파괴!': 'Vehicle lost!', '⏸ 부대 정지': '⏸ Halt', '▶ 다시 진격': '▶ Advance', '▶ 출발': '▶ Set off', '적 포탑': 'Enemy turret', '남은 적 타워': 'Enemy towers', '요새 공략': 'Assault', '부대': 'Convoy', '무기 카드를 눌러 차량을 사고, 차량을 눌러 강화·변신해요. 로봇은 눌러서 출전시키면 부대를 따라가며 싸우고, 다시 누르면 충격파. 붉은 원은 미사일이 떨어질 자리예요.': 'Tap weapon cards to buy vehicles, tap a vehicle to upgrade it. Tap the robot to deploy it, tap again for a shockwave. Red circles mark incoming missiles.', '로봇 대파! 잠시 후 복귀': 'Robot down! Returning soon', '검은 요새 함락!': 'Black Fortress has fallen!', '새 길 {n}칸': 'New road {n}', '길 그대로': 'Road unchanged', '여기는 놓을 수 없어요': 'Cannot build here', '길이 두 갈래예요. 길마다 짧게 또는 길게 골라요.': 'Two roads. Pick short or long for each.', '도전하기': 'Challenge', '단계 목록': 'Stages', '① 둘 다 짧게': '① Both short', '② 위만 길게': '② Top long', '③ 아래만 길게': '③ Bottom long', '④ 둘 다 길게': '④ Both long', '지난번 조건': 'Last setup', '같은 조건으로 도전': 'Retry same setup', '조건 바꾸기': 'Change setup', '이 조건으로 도전': 'Start with this setup', '클리어 전공': 'Clear Valor', '위쪽 길': 'Top road', '아래쪽 길': 'Bottom road', '놓을 수 있는 칸': 'Open tiles', '길이 두 갈래예요. 시작 전에 각 길을 짧게 또는 길게 고르면, 판이 끝날 때까지 바꿀 수 없어요. 길게 하면 오래 맞히지만 우회로(주황 점선)에서 차량이 빨라져요. 짧은 길을 고를수록 보상이 커지고, 같은 조합을 반복해서 깨면 보상이 줄어요.': 'Two roads. Before starting, pick short or long for each road; it stays until the run ends. A long road keeps enemies in range longer, but vehicles speed up on the detour (orange dashes). Shorter roads pay more, and repeating the same setup pays less.', '도전 모드': 'Challenge Mode', '도전 모드: 미궁': 'Challenge: The Maze', '🏔 도전 모드: 미궁': '🏔 Challenge: The Maze', '도전 모드 보너스 ×{m}': 'Challenge bonus ×{m}', '도전 시작': 'Start challenge', '길과 규칙이 다른 특별 맵': 'Special maps with new roads and rules', '특수 모드 크레이지를 클리어한 분만 도전할 수 있어요. 코스마다 길과 규칙이 달라요.': 'Only players who cleared Special Crazy can enter. Each course has its own road and rules.', '없음': 'None', '특수 모드 크레이지를 클리어하면 열려요': 'Opens after you clear Special Crazy', '특수 모드 크레이지 클리어 후 열려요': 'Clear Special Crazy to unlock', '아주 긴 길을 따라 검은 차량이 몰려와요. 특수 모드 크레이지 규칙 그대로, 클리어 전공은 ×{m}배예요.': 'Black vehicles swarm along a very long road. Same rules as Special Crazy, with ×{m} clear Valor.' });
 if (IS_EN) Object.assign(EN, { '새로 열렸어요!': 'Newly unlocked!', '기본 모드 크레이지 클리어!': 'Classic Crazy cleared!', '특수 모드': 'Special mode', '위험을 감수하고 전공을 더 받아요': 'Take on more risk for more Valor', '모험 모드': 'Adventure mode', '로봇으로 괴물을 사냥해요': 'Hunt monsters with a robot', '상점 특수 강화': 'Special shop upgrades', '특수 모드 전용 강화를 살 수 있어요': 'Buy upgrades that only work in Special', '확인': 'OK' });
-if (IS_EN) Object.assign(EN, { '센 적 먼저': 'Strongest first', '센 적': 'Strongest', '센 적부터 쏴요': 'Shoots the strongest first', '앞에 있는 적부터 쏴요': 'Shoots the front-most first', '앞에 있는 적': 'Front-most', '노리는 적': 'Targets', '켬': 'On', '끔': 'Off', '보스는 「센 적 먼저」를 켜면 빨리 잡아요': 'Turn on "Strongest first" to take down bosses faster', '해금': 'Unlock', '전공으로 새 무기를 해금할 수 있어요! 로비의 상점 → 무기고, 또는 게임 중 잠긴 무기 카드를 눌러 보세요.': 'You can unlock a new weapon with Valor! Open Shop → Armory in the lobby, or tap a locked weapon card during a game.', '전공을 모으면 잠긴 무기를 해금할 수 있어요 (다음: {n} {a} {p}).': 'Earn Valor to unlock locked weapons (next: {n}, {a} {p}).', '성능': 'Performance', '화질·프레임': 'Quality & FPS', '자동': 'Auto', '절전': 'Saver', '고화질': 'High', '자동: 느려질 때만 화질을 조금씩 낮춰요. 절전: 30프레임으로 열을 줄여요. 고화질: 프레임 제한 없이 가장 선명하게 그려요. 눌러서 바꿔요.': 'Auto lowers quality a little only when the game slows down. Saver runs at 30 fps to reduce heat. High has no frame limit and is the sharpest. Tap to switch.', '📉 화질을 조금 낮췄어요': '📉 Quality lowered a bit' });
+if (IS_EN) Object.assign(EN, { '모험 로봇': 'Adventure robot', '출전 중 {n}/{m}': 'Out {n}/{m}', '후퇴': 'Retreat', '멈춤': 'Hold', '전진': 'Advance', '로봇 출전!': 'Robot deployed!', '임무 완료!': 'Mission complete!', '폐부품이 모자라요': 'Not enough scrap', '칸을 고르세요 · 취소': 'Pick a tile · cancel', '출전 중': 'Deployed', '{n}초': '{n}s', '폐부품으로 모험 로봇을 불러 잠깐 함께 싸워요': 'Call the adventure robot with scrap for a short fight', '폐부품': 'Scrap parts', '주사위': 'Dice', '눈에 따라 보상이 달라요': 'Each face has a prize', '굴리기': 'Roll', '한 번 더 (무료)': 'Roll again (free)', '한 번 더': 'Roll again', '6이 나왔어요! 한 번 더 굴릴 수 있어요': 'A six! You can roll again', '웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.': 'Earn scrap each wave. Collect {n} to roll.', '폐부품 +{n} (로비 상점 → 주사위)': 'Scrap +{n} (lobby Shop → Dice)', '이동': 'Move', '옮길 빈 칸을 누르세요': 'Tap an empty tile to move it', '센 적 먼저': 'Strongest first', '센 적': 'Strongest', '센 적부터 쏴요': 'Shoots the strongest first', '앞에 있는 적부터 쏴요': 'Shoots the front-most first', '앞에 있는 적': 'Front-most', '노리는 적': 'Targets', '켬': 'On', '끔': 'Off', '보스는 「센 적 먼저」를 켜면 빨리 잡아요': 'Turn on "Strongest first" to take down bosses faster', '해금': 'Unlock', '전공으로 새 무기를 해금할 수 있어요! 로비의 상점 → 무기고, 또는 게임 중 잠긴 무기 카드를 눌러 보세요.': 'You can unlock a new weapon with Valor! Open Shop → Armory in the lobby, or tap a locked weapon card during a game.', '전공을 모으면 잠긴 무기를 해금할 수 있어요 (다음: {n} {a} {p}).': 'Earn Valor to unlock locked weapons (next: {n}, {a} {p}).', '성능': 'Performance', '화질·프레임': 'Quality & FPS', '자동': 'Auto', '절전': 'Saver', '고화질': 'High', '자동: 느려질 때만 화질을 조금씩 낮춰요. 절전: 30프레임으로 열을 줄여요. 고화질: 프레임 제한 없이 가장 선명하게 그려요. 눌러서 바꿔요.': 'Auto lowers quality a little only when the game slows down. Saver runs at 30 fps to reduce heat. High has no frame limit and is the sharpest. Tap to switch.', '📉 화질을 조금 낮췄어요': '📉 Quality lowered a bit' });
 if (IS_EN) Object.assign(EN, { '호감도 +{n} · {name}': 'Affection +{n} · {name}', '로비에서 대화 상대를 고르면 클리어마다 호감도 +{n}': 'Pick a chat partner in the lobby to earn affection +{n} per clear' });
 const SPECIAL = { apMul: 2, base: 1.07, step: 1.08, fireMul: 1.6 };
 // 기본 모드 크레이지를 한 번 클리어해야 특수 모드·모험이 열립니다.
@@ -3643,11 +3669,12 @@ const phoneUI = () => matchMedia('(max-width: 700px), (orientation: landscape) a
 let kvOpen = false;   // 정보창의 「ⓘ」 접이를 펼쳐 두었는지(한 번 펼치면 다른 창에서도 유지)
 const fold = inner => `<details class="fi" ${kvOpen ? 'open' : ''}><summary>ⓘ ${tr('설명')}</summary>${inner}</details>`;   // 설명은 접어 두고 버튼만 보이게
 let pend = null; // 바닥을 먼저 눌러 표시해 둔 설치 예정 칸 {c, r}
+let moveFrom = null;   // 이동 중인 타워(타워 이동 모드)
 let S, occ, build = null, hover = null, sel = null, speed = 1, paused = false, time = 0, inLobby = true, lockView = null, obsView = null;
 // 웨이브는 자동으로 이어집니다: 첫 웨이브는 준비 시간 뒤, 다음 웨이브는 앞 웨이브를 막고 잠시 뒤 시작합니다. 버튼으로 바로 부를 수도 있습니다.
 const FIRST_WAVE_DELAY = 12, NEXT_WAVE_DELAY = 5;
 function reset(diff, mode, chal, opt) {
-  pend = null;
+  pend = null; moveFrom = null;
   S = { mode: mode || (S ? S.mode : 'basic'), goldEarned: 0, eproj: [], strikes: [], aim: null, prevMap: S ? S.map : -1, diff: diff ?? (S ? S.diff : 0), chal: !!chal, time: 0, gold: 180 + skillVal('gold'), lives: 20 + skillVal('def'), wave: 0, waveActive: false, queue: [], spawnT: 0, enemies: [], towers: [], proj: [], balls: [], walls: [], whirls: [], fx: [], over: false, won: false, autoT: FIRST_WAVE_DELAY, slowAll: 0, itemUsed: {}, hazards: [], planes: [] };
   MAX_WAVE = S.chal ? 20 : (isSpecial() ? SP_WAVES : WAVES)[Math.min(4, S.diff | 0)];
   if (isSpecial()) S.gold += skillVal('spgold');
@@ -3684,7 +3711,7 @@ function giveStartTowers() {
     }
     if (!best) continue;
     const g = S.gold; S.gold += TOWERS[type].cost;
-    if (place(type, best[0], best[1])) { const t = occ.get(best[0] + ',' + best[1]); t.lv = 3; t.hp = towerMax(t); t.invested = 0; t.pop = .3; if (!first) first = t; }
+    if (place(type, best[0], best[1])) { const t = occ.get(best[0] + ',' + best[1]); t.lv = 3; t.hp = towerMax(t); t.invested = TOWERS[type].cost + Math.round(TOWERS[type].cost * .75) + Math.round(TOWERS[type].cost * .75 * 2); t.pop = .3; if (!first) first = t; }   // 판매 금액은 직접 Lv.3 까지 올린 타워와 같게(설치비 + 1·2단계 강화비)
     S.gold = g;
   }
 }
@@ -3939,6 +3966,64 @@ function drawFog(g) {   // 밝혀진 곳은 계속 밝게: 타워·출전 부대
 }
 // 저주 석상: 눈에서 나온 붉은 빛이 돌아가며, 닿은 타워·출전 차량은 3초 동안 돌이 됨. 출전 부대·로봇이 부숨
 const STATUE = { hp: 1400, gold: 70, len: 3.2, half: .15, turn: .7, stone: 3 };
+// ---------- 🤖 모험 로봇 출전(기본·특수 모드): 폐부품(기본 5 · 특수 10)으로 한 마리씩, 동시에 최대 3마리. 성에서 출발해 길을 따라 적 출발점 쪽으로 걸으며 20초 동안 모험 로봇의 무기로 쏩니다.
+// 검은 요새의 로봇과 같은 발사·그림을 씁니다. 위치는 아이템 줄의 ⏪ 후퇴 · ⏸ 멈춤 · ⏩ 전진 버튼 하나로 모두에게 지시(지도는 누르지 않음).
+const ROBOT = { life: 20, max: 3, speed: 66 };
+const robotCost = () => isSpecial() ? 10 : 5;
+const robotOpen = () => !!S && !S.chal && !MAP.fort && (isSpecial() || (S.diff | 0) >= 2);   // 기본 모드는 하드부터 자동으로 열림(이지·노멀은 폐부품을 모아 주사위만), 특수 모드는 항상
+const botDps = () => { const g = ENEMIES.grunt.hp * Math.pow(waveGrow(), Math.max(0, S.wave - 1)) * dmult(S.diff); return 30 + .6 * g; };   // 로봇 한 마리의 합계 초당 공격력: 그 웨이브 택시 체력에 맞춰 커짐
+function robotNew() { const b = fortNew(); Object.assign(b, { out: true, life: ROBOT.life, kneeT: -9, punchT: -9, frostT: -9, _px: null, _py: null, d: 0 }); fortPlaceCar(b, 4); b.ang = b.va == null ? 0 : b.va + Math.PI; return b; }
+function robotDeploy() {
+  if (inLobby || S.over || !robotOpen()) return;
+  S.rbts = S.rbts || [];
+  if (S.rbts.filter(b => b.life > 0).length >= ROBOT.max) return;
+  if (!S.waveActive) { floatText(80, PTS[0].y - 24, tr('웨이브 중에만 쓸 수 있어요'), '#ffd34a'); return; }
+  if (prog.scrap < robotCost()) { floatText(80, PTS[0].y - 24, tr('폐부품이 모자라요'), '#ff8a7a'); return; }
+  prog.scrap -= robotCost(); saveProg(); itemsKey = '';
+  const b = robotNew(); S.rbts.push(b); if (!S.rmode || S.rmode === 'back') S.rmode = 'fwd';
+  ring(b.x, b.y, 10, 64, '#5fe3ff', .5, 4); sparks(b.x, b.y, '#8fefff', 16); floatText(b.x, b.y - 50, tr('로봇 출전!'), '#8fefff'); SND.place();
+}
+function robotUpdate(dt) {
+  if (!S.rbts || !S.rbts.length) return;
+  const L = LANES[0].len, mode = S.rmode || 'fwd', k = botDps() / Math.max(1, fortDps()), wl = advWeaponList();
+  for (const b of S.rbts) {
+    b.t += dt; fortFx(dt, b);
+    if (b.recoil > 0) b.recoil = Math.max(0, b.recoil - dt * 6); if (b.skill > 0) b.skill -= dt;
+    if (b.life > 0) {
+      b.life -= dt;
+      const px = b.x, py = b.y, v = ROBOT.speed * dt;
+      if (mode === 'fwd') fortPlaceCar(b, Math.min(L - 24, b.d + v)); else if (mode === 'back') fortPlaceCar(b, Math.max(4, b.d - v));
+      b.moving = Math.hypot(b.x - px, b.y - py) > .05; if (b.moving) { b.ang = Math.atan2(b.y - py, b.x - px); b.walk += dt * 9; }
+      wl.forEach((W0, wi) => {
+        const Wp = Object.assign({}, W0, { dmg: W0.dmg * k });
+        b.cds[wi] = (b.cds[wi] || 0) - dt; if (b.cds[wi] > 0) return;
+        const inR = q => Math.hypot(q.x - b.x, q.y - b.y) <= Wp.range + 20;
+        let tg = null, bd = Infinity; for (const e of S.enemies) if (e.alive && !e.phase && inR(e)) { const q = Math.hypot(e.x - b.x, e.y - b.y); if (q < bd) { bd = q; tg = e; } }
+        if (!tg) return;
+        b.cds[wi] = Wp.rate; b.ang = Math.atan2(tg.y - b.y, tg.x - b.x);
+        fortAdv(() => advFire(Wp, { e: tg, x: tg.x, y: tg.y, air: true, dead: 1, max: 1, d: { r: 14 } }), b);
+        if (Wp.type === 'bumper') { hurt(tg, Wp.dmg, null); if (!tg.fixed) tg.stun = Math.max(tg.stun || 0, .25); }
+        else if (Wp.type === 'flume') for (const e of S.enemies) if (e.alive && inR(e)) { hurt(e, Wp.dmg, null); if (e.alive) slowDown(e, .6, 1); }
+      });
+      if (b.life <= 0) { ring(b.x, b.y, 8, 56, '#5fe3ff', .5, 3); sparks(b.x, b.y, '#8fefff', 12); floatText(b.x, b.y - 40, tr('임무 완료!'), '#8fefff'); itemsKey = ''; }
+    }
+    botProj(dt, b);
+  }
+  const n = S.rbts.length; S.rbts = S.rbts.filter(b => b.life > 0 || b.proj.length); if (S.rbts.length !== n) itemsKey = '';
+}
+function robotDraw(g) {
+  if (!S.rbts) return;
+  for (const b of S.rbts) {
+    fortAdv(() => advDrawDecals(g), b);
+    if (b.life > 0) {
+      const worldAng = b.ang; if (ROT) b.ang += Math.PI / 2;
+      b.d8 = (Math.round(Math.atan2(Math.sin(b.ang), Math.cos(b.ang)) / (Math.PI / 4)) + 8) % 8;
+      g.save(); fortUp(g, b.x, b.y); try { fortAdv(() => advDrawHero(g, b), b); } catch (err) { if (!robotDraw.warned) { robotDraw.warned = true; console.warn('robot hero', err.message); } } g.restore(); b.ang = worldAng;
+    }
+    fortAdv(() => { for (const p of A.proj) advDrawShot(g, p); advDrawFxList(g); }, b);
+    if (b.life > 0) { g.save(); fortUp(g, b.x, b.y); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(b.x - 26, b.y - 54, 52, 6); g.fillStyle = '#5fe3ff'; g.fillRect(b.x - 25, b.y - 53, 50 * Math.max(0, b.life / ROBOT.life), 4); g.restore(); }
+  }
+}
 function fortStatues() {
   const taken = (c, r, gap) => FORT_SPOTS.some(q => Math.abs(q[1] - c) < gap && Math.abs(q[2] - r) < gap) || Math.hypot(c - 6, r - 8) < 3;
   const road = (c, r) => onPath(c + 1, r) || onPath(c - 1, r) || onPath(c, r + 1) || onPath(c, r - 1);
@@ -4305,13 +4390,18 @@ function fortOutpostDraw(g) {
   advTextOut(g, o.cap ? tr('🏕 전진 기지') : o.p > 0 ? '🏕 ' + Math.ceil(OUTPOST.time - o.p) + tr('초') : tr('🏕 전진 기지'), o.x, o.y - 46, col, 14);
   g.restore();
 }
-function fortAdv(fn) {   // 모험의 함수(발사·그리기)를 요새의 로봇·탄환·효과로 잠깐 바꿔 끼워 실행
-  const b = S.bot, keep = { hero: A.hero, proj: A.proj, fx: A.fx, decals: A.decals, mobs: A.mobs, t: A.t, shake: A.shake, fuse: A.fuse };
+function fortAdv(fn, b = S.bot) {   // 모험의 함수(발사·그리기)를 요새의 로봇·탄환·효과로 잠깐 바꿔 끼워 실행(b: 다른 로봇이면 그 로봇)
+  const keep = { hero: A.hero, proj: A.proj, fx: A.fx, decals: A.decals, mobs: A.mobs, t: A.t, shake: A.shake, fuse: A.fuse };
   Object.assign(A, { hero: b, proj: b.proj, fx: b.fx, decals: b.decals, mobs: [], t: b.t, shake: 0, fuse: null });
   try { fn(); } finally { b.proj = A.proj; b.fx = A.fx; b.decals = A.decals; if (A.shake) S.shake = Math.max(S.shake || 0, A.shake); Object.assign(A, keep); }
 }
 function fortShots(dt) {   // 날아가는 탄: 로봇의 탄, 적 타워의 탄과 미사일
   const b = S.bot;
+  botProj(dt, b);
+  const hitBot = (dmg) => { if (!b.out) return; b.hp -= b.max * dmg * .6 * (S.chal ? CHAL_ATK : 1); sparks(b.x, b.y - 6, '#ff6a4d', 5); };
+  fortEnemyShots(dt, b, hitBot);
+}
+function botProj(dt, b) {   // 로봇이 쏜 탄이 날아가 적을 맞힘(요새 로봇과 기본 모드 출전 로봇이 함께 씀)
   fortAdv(() => {
     for (const p of A.proj) {
       if (p.k === 'rock' || p.k === 'wreck') {
@@ -4333,8 +4423,9 @@ function fortShots(dt) {   // 날아가는 탄: 로봇의 탄, 적 타워의 탄
       }
     }
     A.proj = A.proj.filter(p => !p.dead);
-  });
-  const hitBot = (dmg) => { if (!b.out) return; b.hp -= b.max * dmg * .6 * (S.chal ? CHAL_ATK : 1); sparks(b.x, b.y - 6, '#ff6a4d', 5); };
+  }, b);
+}
+function fortEnemyShots(dt, b, hitBot) {   // 적 타워의 탄과 미사일(요새 전용)
   for (const q of b.eshots) {
     if (q.gun) {   // 기관포: 겨눈 대상을 따라가는 작은 탄
       const dx = q.tg.x - q.x, dy = q.tg.y - q.y, d = Math.hypot(dx, dy), st = 460 * dt; q.vx = dx; q.vy = dy;
@@ -4355,8 +4446,7 @@ function fortShots(dt) {   // 날아가는 탄: 로봇의 탄, 적 타워의 탄
   }
   b.eshots = b.eshots.filter(q => !q.done);
 }
-function fortFx(dt) {
-  const b = S.bot;
+function fortFx(dt, b = S.bot) {
   for (const f of b.fx) { f.life -= dt; if (f.k === 'spark' || f.k === 'puff') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .92; f.vy *= .92; } if (f.k === 'text') f.y -= 26 * dt; if (f.k === 'chip') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 520 * dt; f.rot += f.vr * dt; } }
   b.fx = b.fx.filter(f => f.life > 0);
   for (const d of b.decals) d.life -= dt; b.decals = b.decals.filter(d => d.life > 0);
@@ -4543,6 +4633,27 @@ function place(type, c, r) {
   S.towers.push(t); occ.set(c + ',' + r, t);
   ring(t.x, t.y, 10, 34, TOWERS[type].color, .35); SND.place();
   if (MAP.fort && !S.coach && !S.coachInit && !coachDone()) S.coach = t;   // 첫 타워: 출전 방법 안내
+  return true;
+}
+// 타워 이동: 아래쪽 창의 ↔ 이동을 누르고 빈 칸을 누르면 옮깁니다. 이동비는 기본 10 · 특수 30 · 도전 90 금화. 레벨·처치 수·표적 설정은 그대로, 옮긴 직후 1초는 쉽니다. 부대 차량(road)은 제외.
+const moveCost = () => S.chal ? 90 : isSpecial() ? 30 : 10;
+const moveOk = t => !!t && !t.road && !t.dead && !!S && S.towers.includes(t);
+function moveStart(t) {
+  if (!moveOk(t) || S.gold < moveCost()) return;
+  moveFrom = t; build = null; pend = null; itemPlace = null; panelKey = '';
+  S.banner = { txt: '↔ ' + tr('옮길 빈 칸을 누르세요'), col: '#9ad0ff', t: 3 };
+}
+function moveTo(c, r) {
+  const t = moveFrom; if (!moveOk(t)) { moveFrom = null; panelKey = ''; return false; }
+  const cost = moveCost();
+  if (S.gold < cost) { floatText(t.x, t.y - 30, tr('금화가 부족해요'), '#ff9a8f'); moveFrom = null; panelKey = ''; return false; }
+  const k0 = t.c + ',' + t.r; occ.delete(k0);
+  if (!canPlace(c, r)) { occ.set(k0, t); floatText((c + .5) * T, (r + .5) * T - 20, tr('여기는 놓을 수 없어요'), '#ff9a8f'); return false; }   // 이동 모드는 유지
+  ring(t.x, t.y, 6, 40, '#9ad0ff', .4);
+  S.gold -= cost; t.c = c; t.r = r; t.x = (c + .5) * T; t.y = (r + .5) * T; occ.set(c + ',' + r, t); t.cd = Math.max(t.cd, 1); t.aim = null; t.pop = .5;
+  ring(t.x, t.y, 8, 46, '#9ad0ff', .5); sparks(t.x, t.y, '#9ad0ff', 10); floatText(t.x, t.y - 36, '↔ -' + cost, '#e2b54a'); SND.place();
+  if (MAP.maze) mazeSync(true);
+  moveFrom = null; sel = t; panelKey = '';
   return true;
 }
 // 센 적 먼저: 타워마다 켜고 끄는 스위치. 켜면 사거리 안에서 체력이 가장 많은 적(보스·장갑차 등)부터 쏩니다. 쏘는 방식이 표적과 상관없는 타워는 제외.
@@ -5183,6 +5294,7 @@ function update(dt) {
   S.enemies = S.enemies.filter(e => e.alive);
   if (MAP.maze) mazeSync();
   if (MAP.fort) fortStep(dt);
+  robotUpdate(dt);
 
   if (S.lives <= 0) { S.lives = 0; endGame(false); return; }
   if (S.waveActive && !S.queue.length && !S.enemies.some(e => !e.fixed)) {
@@ -5190,6 +5302,7 @@ function update(dt) {
     if (MAP.fort && S.wave >= MAX_WAVE) { S.wave--; S.fortLoop = true; }   // 본성을 부술 때까지 마지막 웨이브가 반복
     S.waveActive = false;
     const bonus = 20 + S.wave * 3; S.gold += bonus; S.goldEarned += bonus;
+    if (!S.chal) scrapDrop(clearedW);   // 폐부품
     if (S.wave < MAX_WAVE) S.banner = { txt: tr('✅ 웨이브 {w} 방어 성공! 보너스 +{b}', { w: clearedW, b: bonus }), col: '#7fe08a', t: 2.6 };   // 클리어 알림 띠(마지막 웨이브는 승리 화면이 대신함)
     SND.clear();
     onWaveCleared();
@@ -5230,11 +5343,50 @@ function endGame(won) {
   $('ovText').textContent = won
     ? tr('클리어 시간 {t}', { t: mmss(S.time) })
     : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (earned ? ' ' + tr('버틴 보상: 전공 +{n}', { n: earned }) : '') + (S.affGain ? ' 💗 ' + tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name }) : '');
-  $('ovNote').textContent = tr('금화는 사라지고 전공만 남습니다. 보유 전공 {n}.', { n: prog.ap }) + unlockHint();
+  $('ovNote').textContent = tr('금화는 사라지고 전공만 남습니다. 보유 전공 {n}.', { n: prog.ap }) + (S.scrapGot ? ' 🔩 ' + tr('폐부품 +{n} (로비 상점 → 주사위)', { n: S.scrapGot }) : '') + unlockHint();
   showReward(won, earned, goldAp, spAp);
   $('overlay').hidden = false;
 }
 // 전공으로 무기를 해금한다는 안내(잠긴 무기가 있을 때만): 살 수 있으면 바로 알려 주고, 아니면 다음 무기까지 얼마나 모자란지 알려 줍니다.
+// 🔩 폐부품: 웨이브를 막을 때마다 얻고(보스 웨이브 5개), 로비 상점의 상자를 여는 데 씁니다. 도전 모드는 제외.
+const DICE = { cost: 5, faces: [['ap', 1], ['aff', 2], ['scrap', 3], ['ap', 3], ['aff', 4], ['ap', 8, 'again']] };   // 눈 1~6의 보상 [종류, 양, 보너스]
+function scrapDrop(w) {
+  const n = isBossWave(w, S.diff) ? 5 : (Math.random() < .3 ? 2 : 1);
+  prog.scrap += n; S.scrapGot = (S.scrapGot | 0) + n; saveProg();
+  const g = PTS[PTS.length - 1] || PTS[0]; floatText(g.x, g.y - 34, '🔩 +' + n, '#c9d3dc');
+}
+function rollDice() {
+  const free = !!prog.dfree;
+  if (!free && prog.scrap < DICE.cost) return null;
+  if (free) prog.dfree = false; else prog.scrap -= DICE.cost;
+  const face = Math.floor(Math.random() * 6), f = DICE.faces[face];
+  let kind = f[0], amt = f[1], P = null, conv = false;
+  if (kind === 'aff') { P = curP(); if (!P) { kind = 'ap'; conv = true; } }   // 호감도 상대는 볼트 한 명뿐(PERSONAS 한 명으로 고정). 혹시 없을 때만 전공으로
+  if (kind === 'ap') prog.ap += amt; else if (kind === 'scrap') prog.scrap += amt; else prog.aff[P.id] = Math.round((affOf(P) + amt) * 10) / 10;
+  if (f[2] === 'again') prog.dfree = true;
+  saveProg(); updateAffUI();
+  return { face, kind, amt, again: f[2] === 'again', name: P ? P.name : '', conv };
+}
+let boxBusy = false;
+const DIE_CH = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+const diceText = f => f[0] === 'ap' ? AP_N + ' +' + f[1] : f[0] === 'scrap' ? '🔩 +' + f[1] : '💗 +' + f[1];
+function renderBoxShop(res, rolling) {
+  const el = $('boxShop'); if (!el) return;
+  const free = !!prog.dfree, can = (free || prog.scrap >= DICE.cost) && !boxBusy;
+  const shown = rolling ? Math.floor(Math.random() * 6) : res ? res.face : 5;
+  const msg = rolling ? '' : res ? `<span class="pop">${diceText(DICE.faces[res.face])}</span>${res.again ? `<small>${tr('6이 나왔어요! 한 번 더 굴릴 수 있어요')}</small>` : ''}` : (!free && prog.scrap < DICE.cost ? tr('웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.', { n: DICE.cost }) : '');
+  el.innerHTML = `<div class="bx-have"><span>🔩 ${tr('폐부품')}</span><b>${prog.scrap}</b></div>
+    <div class="bx-card"><div class="die${rolling ? ' roll' : ''}" aria-hidden="true">${DIE_CH[shown]}</div><div class="bx-body"><b>${tr('주사위')}</b><small>${tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : '🔩 ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
+    <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
+    <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && !rolling && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#boxShop [data-box="open"]') || boxBusy) return;
+  if (!prog.dfree && prog.scrap < DICE.cost) return;
+  boxBusy = true; renderBoxShop(null, true);
+  const spin = reduceMotion ? null : setInterval(() => { const d = document.querySelector('#boxShop .die'); if (d) d.textContent = DIE_CH[Math.floor(Math.random() * 6)]; }, 80);
+  setTimeout(() => { if (spin) clearInterval(spin); const r = rollDice(); boxBusy = false; renderLobby(); renderBoxShop(r); $('lmShopAp').textContent = prog.ap; try { SND.item(); } catch (x) { /* 소리 없이도 계속 */ } }, reduceMotion ? 0 : 900);
+});
 function unlockHint() {
   const locked = ORDER.filter(k => !isUnlocked(k)).sort((a, b) => TOWERS[a].ap - TOWERS[b].ap); if (!locked.length) return '';
   const k = locked[0], d = TOWERS[k];
@@ -5329,6 +5481,9 @@ function render() {
   const sorted = S.enemies.slice().sort((a, b) => a.y - b.y);
   drawSkullAura(ctx);
   for (const e of sorted) drawEnemy(ctx, e);
+  robotDraw(ctx);
+  if (moveFrom && !S.towers.includes(moveFrom)) moveFrom = null;
+  if (moveFrom) { const t = moveFrom, q = 1 + .06 * Math.sin(time * 8); ctx.save(); ctx.strokeStyle = '#9ad0ff'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.arc(t.x, t.y, T * .62 * q, 0, 6.2832); ctx.stroke(); ctx.restore(); }   // 이동 중인 타워 표시
   for (const t of S.towers) if (t.strong && t.aim && t.aim.alive && (t === sel || t.strongT > 0)) {   // 센 적 먼저를 켠 타워(선택했거나 방금 바꿈): 노리는 적에 🎯
     const e = t.aim, q = 1 + .08 * Math.sin(time * 9), r = ER * (e.type === 'boss' ? 2.1 : 1.45) * q;
     ctx.save(); ctx.strokeStyle = '#ffd24a'; ctx.fillStyle = '#ffd24a'; ctx.lineWidth = 2.2; ctx.globalAlpha = .95; ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, 6.2832); ctx.stroke();
@@ -5739,14 +5894,14 @@ function refreshUI() {
     const nx = max ? null : stats({ type: sel.type, lv: sel.lv + 1, buff: sel.buff });
     key = 's' + S.towers.indexOf(sel) + (sel.road ? 'R' : '') + (sel.heal ? 'H' : '') + (healOk(sel) && S.gold >= HEAL.cost ? 'h' : '') + (sel.jelly ? 'J' : '') + (jellyOk(sel) && S.gold >= JELLY.cost ? 'j' : '') + (sel.how ? 'W' : '') + (howOk(sel) ? (S.gold >= HOW.cost ? 'w' : 'x') : '') + (bmOk(sel) ? (S.gold >= BALL.cost ? 'b' : 'c') : '') + (wallOk(sel) ? (S.gold >= WALL.cost ? 'v' : 'u') : '') + (sel.bm || '') + (bmOpen ? 'o' : '') + (prog.morph || []).join('') + (sel.buff || 1) + '|' + sel.lv + sel.kills + (sel.earned || 0) + (S.gold >= c) + '|' + (sel.unread || 0) + '|' + Math.floor(sel.hp / towerMax(sel) * 10) + (sel.down > 0);
     if (tgtOk(sel) && !prog.tgtHint && S.waveActive && S.enemies.some(e => e.alive && e.type === 'boss')) { prog.tgtHint = true; saveProg(); S.banner = { txt: '💪 ' + tr('보스는 「센 적 먼저」를 켜면 빨리 잡아요'), col: '#ffd24a', t: 4 }; sel.tgtGlow = 6; }   // 보스가 나왔을 때 처음 한 번만 안내하고 버튼을 반짝임
-    key += (tgtOk(sel) ? (sel.strong ? 'T' : 't') : '') + ((sel.tgtGlow | 0) > 0 ? 'g' : '');
+    key += (tgtOk(sel) ? (sel.strong ? 'T' : 't') : '') + ((sel.tgtGlow | 0) > 0 ? 'g' : '') + (moveFrom === sel ? 'M' : S.gold >= moveCost() ? 'm' : 'n');
     const up = (a, b) => nx ? ` <span class="up">→ ${b}</span>` : '';
     html = `<h3>${sel.heal ? tr('힐러 탱크') : sel.jelly ? tr('젤리 탱크') : sel.bm ? tr(MORPH_NAME[sel.bm]) : d.name} <span class="lv">Lv.${sel.lv}${max ? tr(' · 최대') : ''}</span></h3>
       <details class="fi" ${kvOpen ? 'open' : ''}><summary>ⓘ ${tr('정보')}</summary><dl class="kv">${st.income ? `<dt>${tr('웨이브당 채굴')}</dt><dd>${st.income}${up(0, nx && nx.income)}</dd><dt>${tr('캐낸 금화')}</dt><dd>${sel.earned || 0}</dd>` : `<dt>${tr('피해')}</dt><dd>${fmt(st.dmg)}${up(0, nx && fmt(nx.dmg) + ' (+' + Math.round((nx.dmg / st.dmg - 1) * 100) + '%)')}</dd><dt>${tr('사거리')}</dt><dd>${tr('{n}칸', { n: fmt(st.range / T) })}${up(0, nx && fmt(nx.range / T))}</dd><dt>${tr('공격 간격')}</dt><dd>${st.rate.toFixed(2)}${tr('초')}${up(0, nx && nx.rate.toFixed(2))}</dd>
       ${st.slow ? `<dt>${tr('둔화')}</dt><dd>${Math.round(st.slow * 100)}%${up(0, nx && Math.round(nx.slow * 100) + '%')}</dd>` : ''}${st.freeze ? `<dt>${tr('정지')}</dt><dd>${st.freeze.toFixed(1)}${tr('초')}${up(0, nx && nx.freeze.toFixed(1) + tr('초'))}</dd>` : ''}${st.knock ? `<dt>${tr('밀쳐내기')}</dt><dd>${tr('{n}칸', { n: fmt(st.knock / T) })}${up(0, nx && fmt(nx.knock / T))}</dd>` : ''}
       <dt>${tr('처치')}</dt><dd>${sel.kills}</dd>${tgtOk(sel) ? `<dt>${tr('노리는 적')}</dt><dd>${sel.strong ? '💪 ' + tr('센 적') : tr('앞에 있는 적')}</dd>` : ''}`}${sel.heal ? `<dt>${tr('치유')}</dt><dd>${tr('내구도 +{p}% / {s}초', { s: HEAL.every, p: Math.round(HEAL.pct * 100) })}</dd>` : ''}<dt>${tr('들인 금화')}</dt><dd>${sel.invested}</dd>${isSpecial() ? `<dt>${tr('내구도')}</dt><dd>${Math.ceil(sel.hp)}/${towerMax(sel)}${sel.down > 0 ? ' ⚠' : ''}</dd>` : ''}${sel.buff > 1 ? `<dt>${tr('퀴즈 보너스')}</dt><dd>+${Math.round((sel.buff - 1) * 100)}%</dd>` : ''}</dl></details>
       <div class="row"><button class="btn primary grow" type="button" data-act="up" ${max || S.gold < c ? 'disabled' : ''}>${max ? tr('최대 강화') : tr('강화') + ' <span class="mono">' + c + '</span>'}</button><button class="btn danger" type="button" data-act="sell" title="${tr('설치비와 강화비 합계의 {p}%를 돌려받습니다', { p: Math.round(sellRate() * 100) })}">${tr('판매')} <span class="mono">+${refund(sel)}</span></button>${jellyOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="jelly" ${S.gold < JELLY.cost ? 'disabled' : ''} title="${tr('맞은 자리에 젤리 웅덩이를 남겨 차량과 적 타워를 느리게 해요. 대신 공격이 느려 피해는 4분의 1이에요.')}"><span class="hl-long">${tr('🟢 젤리 탱크로 변신')}</span><span class="hl-short">${tr('🟢 변신')}</span> <span class="mono">${JELLY.cost}</span></button>` : ''}${healOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="heal" ${S.gold < HEAL.cost ? 'disabled' : ''} title="${tr('사거리 안 무기의 내구도를 채워 줘요. 대신 공격은 하지 않아요.')}"><span class="hl-long">${tr('🩺 힐러 탱크로 변신')}</span><span class="hl-short">${tr('🩺 변신')}</span> <span class="mono">${HEAL.cost}</span></button>` : ''}${wallOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="wall" ${morphSpGate('wall') || (morphOpen('wall') && S.gold < WALL.cost) ? 'disabled' : ''} title="${tr('12초마다 가장 앞선 적 앞 길에 얼음벽을 세워 막아요. 대신 얼리지는 못해요.')}"><span class="hl-long">${tr('🧊 얼음벽으로 변신')}</span><span class="hl-short">${tr('🧊 변신')}</span> <span class="mono">${morphTag('wall', WALL.cost)}</span></button>` : ''}${bmOk(sel) ? `<button class="btn primary heal-btn${bmOpen ? ' on' : ''}" type="button" data-act="bm"><span class="hl-long">${tr('🥊 변신 고르기')} ▸</span><span class="hl-short">${tr('🥊 변신')} ▸</span></button>` : ''}${howOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="how" ${morphSpGate('how') || (morphOpen('how') && S.gold < HOW.cost) ? 'disabled' : ''}><span class="hl-long">${tr('🎯 곡사포로 변신')}</span><span class="hl-short">${tr('🎯 변신')}</span> <span class="mono">${morphTag('how', HOW.cost)}</span></button>` : ''}<button class="btn sheet-x m-only" type="button" data-act="close">${tr('닫기')}</button></div>
-      ${tgtOk(sel) ? `<div class="row"><button class="btn grow tgtbtn${sel.strong ? ' on' : ''}${(sel.tgtGlow | 0) > 0 ? ' glow' : ''}" type="button" data-act="tgt" aria-pressed="${!!sel.strong}">💪 ${tr('센 적 먼저')} · ${sel.strong ? tr('켬') : tr('끔')}</button></div>` : ''}
+      ${moveFrom === sel ? `<div class="row"><button class="btn grow primary" type="button" data-act="mvcancel">↔ ${tr('옮길 빈 칸을 누르세요')} · ${tr('취소')}</button></div>` : (tgtOk(sel) || moveOk(sel)) ? `<div class="row">${tgtOk(sel) ? `<button class="btn grow tgtbtn${sel.strong ? ' on' : ''}${(sel.tgtGlow | 0) > 0 ? ' glow' : ''}" type="button" data-act="tgt" aria-pressed="${!!sel.strong}">💪 ${tr('센 적 먼저')} · ${sel.strong ? tr('켬') : tr('끔')}</button>` : ''}${moveOk(sel) ? `<button class="btn" type="button" data-act="move" ${S.gold < moveCost() ? 'disabled' : ''}>↔ ${tr('이동')} <span class="mono">${moveCost()}</span></button>` : ''}</div>` : ''}
       ${bmOk(sel) && bmOpen ? `<div class="row bmpick">${BM_KINDS.map(o => { const open = morphOpen(o.k); return `<button class="btn${o.soon ? '' : ' primary'}" type="button" data-act="bmk" data-k="${o.k}" ${o.soon || morphSpGate(o.k) || (open && S.gold < BALL.cost) ? 'disabled' : ''}><span>${o.ic} ${tr(o.name)}</span><small>${o.soon ? tr('준비 중') : morphTag(o.k, BALL.cost)}</small></button>`; }).join('')}</div>` : ''}
       <button class="btn" type="button" data-act="guide">${tr('📖 특성 보기')}</button>`;
   } else {
@@ -5774,11 +5929,13 @@ $('panel').addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'fitoggle') { const fi = $('panel').querySelector(':scope > details.fi'); if (fi) { fi.open = !fi.open; b.classList.toggle('on', fi.open); } return; }
   if (a === 'guide') openGuide(build || (sel && sel.type) || lockView);
-  if (a === 'close') { sel = null; build = null; lockView = null; obsView = null; itemPlace = null; }
-  if (a === 'cancel') { build = null; lockView = null; obsView = null; itemPlace = null; }
+  if (a === 'close') { moveFrom = null; sel = null; build = null; lockView = null; obsView = null; itemPlace = null; }
+  if (a === 'cancel') { moveFrom = null; build = null; lockView = null; obsView = null; itemPlace = null; }
   if (a === 'clear' && obsView && clearObstacle(obsView)) obsView = null;
   if (a === 'unlock' && lockView && unlockVehicle(lockView)) { const t = lockView; lockView = null; build = t; }
   if (a === 'tgt') { toggleStrong(sel); sel.tgtGlow = 0; panelKey = ''; return; }
+  if (a === 'move') { moveStart(sel); return; }
+  if (a === 'mvcancel') { moveFrom = null; panelKey = ''; return; }
   if (a === 'up') upgrade(sel);
   if (a === 'go' && MAP.fort) { fortDeploy(sel); panelKey = ''; }
   if (a === 'heal') { if (morphOpen('heal')) transformHeal(sel); else morphUnlock('heal', sel); }
@@ -6072,7 +6229,7 @@ function renderLobby() {
   advRenderStash();
   { const ok = crazyCleared(), ms = $('modeSpecial'), ab = $('advBtn'); ms.classList.toggle('locked', !ok); ab.classList.remove('locked'); ms.querySelector('small').textContent = ok ? tr('위험을 감수하고 전공을 더') : '🔒 ' + tr('기본 모드 크레이지 클리어 후 열려요'); ab.querySelector('small').textContent = tr('로봇을 타고 사냥'); }
   { const ok = spCrazyCleared(), mc = $('modeChal'); mc.classList.toggle('locked', !ok); mc.querySelector('small').textContent = ok ? tr('길과 규칙이 다른 특별 맵') : '🔒 ' + tr('특수 모드 크레이지 클리어 후 열려요'); }
-  renderSkills(); renderMaps(); renderAffShop();
+  renderSkills(); renderMaps(); renderAffShop(); renderBoxShop();
   for (const [box, mode] of [['diffs', 'basic'], ['diffsSp', 'special']]) $(box).innerHTML = DIFFS.map((D, i) => {
     const r = prog.rec[recKey(D.id, mode)] || { plays: 0, clears: 0, best: null };
     const open = diffOpen(i, mode);
@@ -6222,6 +6379,7 @@ cv.addEventListener('click', e => {
   lockView = null;
   if (S.over) return;
   const h = tileAt(e); if (!h) return;
+  if (moveFrom) { if (occ.get(h.c + ',' + h.r)) { moveFrom = null; panelKey = ''; } else { moveTo(h.c, h.r); return; } }   // 이동 모드: 빈 칸이면 옮기고, 타워를 누르면 취소하고 평소처럼
   dbgIn('탭 칸=' + h.c + ',' + h.r + (occ.get(h.c + ',' + h.r) ? ' [타워 있음]' : ' [빈 칸]') + ' 카드선택=' + build + ' 아이템모드=' + itemPlace);
   if (itemPlace) { const used = ITEMS[itemPlace].target ? useBubble(h) : placeHazard(h.c, h.r); if (used) return; itemPlace = null; panelKey = ''; }   // 적·길 칸이 아닌 곳을 누르면 아이템 모드를 풀고, 그 탭은 평소처럼(타워 선택 등) 처리합니다
   if (MAP.fort && joinMode) { const jt = occ.get(h.c + ',' + h.r) || nearTower(h); if (jt && !jt.road) fortDeploy(jt); return; }   // 합류 모드: 누르는 타워를 차례로 부대에 합류
@@ -6257,7 +6415,7 @@ window.addEventListener('keydown', e => {
   }
   const slot = n === 0 ? 10 : n;
   if (n >= 0 && slot <= ORDER.length) toggleBuild(ORDER[slot - 1]);
-  else if (e.key === 'Escape') { build = null; sel = null; lockView = null; obsView = null; itemPlace = null; }
+  else if (e.key === 'Escape') { moveFrom = null; build = null; sel = null; lockView = null; obsView = null; itemPlace = null; }
   else if (e.code === 'Space') { e.preventDefault(); startWave(); }
   else if (e.key === 'u' || e.key === 'U') upgrade(sel);
   else if (e.key === 'i' || e.key === 'I') openGuide(build || (sel && sel.type) || lockView);
@@ -7321,7 +7479,7 @@ let itemsKey = '';
 function renderItemsBar() {
   const P = curP(), aff = P ? Math.floor(affOf(P)) : 0;
   const key = ITEM_KEYS.map(k => [!!prog.items[k], !!S.itemUsed[k], itemPlace === k, S.hazards.filter(h => h.type === k).length, k === 'secret1' ? S.planes.length : k === 'secret4' ? S.enemies.filter(e => e.alive && e.bubT > 0).length : 0]).join() + '|' + aff + (P ? P.id : '') + S.over;
-  const key2 = key + (S.chal ? 'p' : ''); if (key2 === itemsKey) return; itemsKey = key2;
+  const key2 = key + (S.chal ? 'p' : '') + '|' + prog.scrap + '|' + (S.rbts || []).filter(b => b.life > 0).length + (S.rmode || '') + S.waveActive + robotOpen(); if (key2 === itemsKey) return; itemsKey = key2;
   const bar = $('itemsBar'); bar.innerHTML = '';
   for (const k of ITEM_KEYS) {
     const it = ITEMS[k], own = !!prog.items[k], used = !!S.itemUsed[k], placing = itemPlace === k;
@@ -7330,7 +7488,7 @@ function renderItemsBar() {
     const nOn = k === 'secret4' ? S.enemies.filter(e => e.alive && e.bubT > 0).length : k === 'secret1' ? S.planes.length : S.hazards.filter(h => h.type === k).length;
     if (it.consumable) {
       if (placing) { st = it.target ? tr('적을 누르세요 · 취소') : tr('길 칸을 고르세요 · 취소'); act = 'use'; }
-      else { st = tr('💗 {c}씩 · ', { c: ITEM_COST }) + (it.target ? tr('10초') : it.place ? tr('1분') : tr('출격')) + (nOn ? `<span class="cnt"> · ${nOn}${it.target ? tr('마리 갇힘') : it.place ? tr('개 놓임') : tr('대 비행 중')}</span>` : ''); act = 'use'; b.disabled = S.over || !P || aff < ITEM_COST; b.title = P ? tr('{n}의 호감도 {a}', { n: P.name, a: aff }) : tr('대화 상대를 먼저 고르세요'); }
+      else { st = '💗 ' + ITEM_COST + (it.target ? '' : it.place ? ' · ' + tr('1분') : ' · ' + tr('출격')) + (nOn ? `<span class="cnt"> · ${nOn}${it.target ? tr('마리 갇힘') : it.place ? tr('개 놓임') : tr('대 비행 중')}</span>` : ''); act = 'use'; b.disabled = S.over || !P || aff < ITEM_COST; b.title = P ? tr('{n}의 호감도 {a}', { n: P.name, a: aff }) : tr('대화 상대를 먼저 고르세요'); }
       b.classList.remove('locked');
     } else if (!own) { st = tr('💗 {c}로 구매', { c: ITEM_COST }); act = 'buy'; b.disabled = !P || aff < ITEM_COST; b.title = P ? tr('{n}의 호감도 {a}', { n: P.name, a: aff }) : tr('대화 상대를 먼저 고르세요'); }
     else if (used) { st = tr('이번 판 사용함'); act = ''; b.disabled = true; }
@@ -7351,11 +7509,26 @@ function renderItemsBar() {
   }
   lastBarAff = P ? { id: P.id, v: aff } : null;
   bar.appendChild(box);
+  if (robotOpen()) {   // 🤖 모험 로봇 출전(폐부품) + ⏪ ⏸ ⏩ 지시 버튼(로봇이 없으면 흐리게)
+    const act = (S.rbts || []).filter(r => r.life > 0).length, cost = robotCost(), short = prog.scrap < cost, full = act >= ROBOT.max;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'icard'; b.style.setProperty('--ic', '#5fe3ff'); b.dataset.robot = '1';
+    const st = full ? act + '/' + ROBOT.max : '🔩 −' + cost + (act ? ' · ' + act + '/' + ROBOT.max : '');
+    b.disabled = S.over || full || short; b.title = tr('폐부품으로 모험 로봇을 불러 잠깐 함께 싸워요');
+    b.innerHTML = `<canvas width="72" height="72" aria-hidden="true"></canvas><span><span class="st">${st}</span></span>`;
+    { const g = b.querySelector('canvas').getContext('2d'); g.font = '44px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🤖', 36, 38); }
+    bar.appendChild(b);
+    { const c = document.createElement('div'); c.className = 'rctl' + (act ? '' : ' idle'); const m = S.rmode || 'fwd'; c.innerHTML = [['back', '⏪', tr('후퇴')], ['hold', '⏸', tr('멈춤')], ['fwd', '⏩', tr('전진')]].map(x => `<button type="button" class="${m === x[0] ? 'on' : ''}" data-rmode="${x[0]}" title="${x[2]}" aria-label="${x[2]}"${act ? '' : ' disabled'}>${x[1]}</button>`).join(''); bar.appendChild(c); }
+  }
+  if (!S.chal && !MAP.fort) {   // 🔩 폐부품 개수(이지·노멀에서도 보임)
+    { const sc = document.createElement('div'); sc.className = 'scrapbox'; sc.title = tr('폐부품'); sc.innerHTML = `<span class="sh">🔩</span><span class="sv mono">${prog.scrap}</span>`; bar.appendChild(sc); }
+  }
   if (S.chal) bar.appendChild(planeBtn);   // 비행기 버튼은 맨 오른쪽, 물방울·볼트와 같은 줄(타워 정보창이 이 줄은 가리지 않음)
 }
 let lastBarAff = null;
 $('itemsBar').addEventListener('click', e => {
   if (e.target.closest('[data-affbox]')) { openChat(); return; }
+  if (e.target.closest('[data-robot]')) { if (!e.target.closest('[data-robot]').disabled) robotDeploy(); itemsKey = ''; return; }
+  { const rm = e.target.closest('[data-rmode]'); if (rm) { S.rmode = rm.dataset.rmode; itemsKey = ''; return; } }
   const b = e.target.closest('[data-item]'); if (!b || b.disabled) return;
   if (b.dataset.act === 'buy') buyItem(b.dataset.item);
   else if (b.dataset.act === 'use') useItem(b.dataset.item);
