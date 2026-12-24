@@ -7737,7 +7737,7 @@ function bindTips(bar, sel_, textFn, ref, ms, noTouch) {   // 길게 누르면(�
   for (const ev of ['pointerup', 'pointercancel', 'pointerleave', 'pointermove']) bar.addEventListener(ev, e => { if (ev === 'pointermove' && e.pointerType !== 'mouse') { if (Math.abs(e.movementX) + Math.abs(e.movementY) < 3) return; } clearTimeout(lp); });
   bar.addEventListener('click', e => { if (lpFired) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   bar.addEventListener('contextmenu', e => { if (e.target.closest(sel_)) e.preventDefault(); });
-  bar.addEventListener('mouseover', e => { const t = e.target.closest(sel_); clearTimeout(hov); if (!t) return; hov = setTimeout(() => { const x = textFn(t); if (x) scrapTip(x, ref, ms); }, 350); });
+  bar.addEventListener('mouseover', e => { const t = e.target.closest(sel_); clearTimeout(hov); if (!t || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;   /* 폰은 탭하면 가짜 mouseover가 와서 설명이 뜨므로 마우스가 있는 기기만 */ hov = setTimeout(() => { const x = textFn(t); if (x) scrapTip(x, ref, ms); }, 350); });
   bar.addEventListener('mouseleave', () => { clearTimeout(hov); tipHide(); });
 }
 bindTips($('itemsBar'), '[data-item],[data-affbox],[data-robot],[data-rmode]', itemTipText);
