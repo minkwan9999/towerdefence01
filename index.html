@@ -335,6 +335,18 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   .panel.sheet .row { margin-top: 2px; }
   .panel.sheet > .btn[data-act="guide"], .panel.sheet .row .btn[data-act="guide"] { display: none; }
   .panel:not(.sheet) .sheet-x { display: none; }
+  /* 폰 세로 · 간단한 타워 정보창: 무기 줄과 같은 자리·같은 높이. 왼쪽은 이름 / Lv(+ⓘ), 오른쪽은 아이콘 버튼 */
+  .panel.sheet.compact { display: flex; flex-direction: row; align-items: stretch; gap: 8px; padding: 6px 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--brass), 0 6px 20px rgba(0, 0, 0, .5); border-radius: 8px; }
+  .panel.sheet.compact > h3 { display: grid; grid-template-columns: auto; justify-content: start; align-content: center; gap: 2px; margin: 0; padding: 0; min-height: 0; flex: 0 0 auto; font-size: var(--fs-md); white-space: nowrap; }
+  .panel.sheet.compact > h3 .lv { grid-column: 1; grid-row: 2; font-size: var(--fs-xs); }
+  .panel.sheet.compact > h3 .fi-btn { display: none; }
+  .panel.sheet.compact > h3 { border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 0 12px; cursor: pointer; }
+  .panel.sheet.compact > details.fi { display: none; }
+  .panel.sheet.compact > .row { flex: 1 1 0; min-width: 0; display: flex; gap: 6px; margin: 0; }
+  .panel.sheet.compact > .row .btn { height: 100%; min-height: 0; padding: 0 6px; flex: 1 1 0; min-width: 0; font-size: var(--fs-md); }
+  .panel.sheet.compact > .row .btn[data-act="up"] { flex: 1.1 1 0; }
+  .panel.sheet.compact > .row .btn.sheet-x { flex: .6 1 0; }
+  .panel.sheet.compact > .row .btn .ico { width: 1.5em; height: 1.5em; }
   .panel.sheet .row .sheet-x { position: static; height: auto; min-height: 42px; padding: 6px 12px; font-size: var(--fs-lg); }
   .panel.sheet:has(.row .sheet-x) h3 { padding-right: 0; }
   .btn { padding: 8px 12px; font-size: var(--fs-md); }
@@ -364,6 +376,8 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
 /* 폰 세로: 버튼 줄 · 무기 줄 · 아이템 줄의 높이를 모두 같게(66px) */
 @media (max-width: 700px) and (orientation: portrait) {
   .controls { grid-auto-rows: 66px; }
+  .panel.sheet > h3 .fi-btn { display: none; }   /* 이름·Lv 칸을 누르면 설명이 열리고 닫힘 */
+  .panel.sheet > h3 { cursor: pointer; }
   .controls .btn { height: 66px; min-height: 0; padding-block: 0; }
   .shop { grid-auto-rows: 66px; }
   .shop .tcard, .shop .apchip { height: 66px; min-height: 0; box-sizing: border-box; }
@@ -6097,7 +6111,7 @@ function refreshUI() {
     if (tgtOk(sel) && !prog.tgtHint && S.waveActive && S.enemies.some(e => e.alive && e.type === 'boss')) { prog.tgtHint = true; saveProg(); S.banner = { txt: '💪 ' + tr('보스는 「센 적 먼저」를 켜면 빨리 잡아요'), col: '#ffd24a', t: 4 }; sel.tgtGlow = 6; }   // 보스가 나왔을 때 처음 한 번만 안내하고 버튼을 반짝임
     key += (tgtOk(sel) ? (sel.strong ? 'T' : 't') : '') + ((sel.tgtGlow | 0) > 0 ? 'g' : '') + (moveFrom === sel ? 'M' : S.gold >= moveCost() ? 'm' : 'n');
     const up = (a, b) => nx ? ` <span class="up">→ ${b}</span>` : '';
-    html = `<h3>${sel.heal ? tr('힐러 탱크') : sel.jelly ? tr('젤리 탱크') : sel.bm ? tr(MORPH_NAME[sel.bm]) : d.name} <span class="lv">Lv.${sel.lv}${max ? tr(' · 최대') : ''}</span></h3>
+    html = `<h3>${sel.heal ? tr('힐러 탱크') : sel.jelly ? tr('젤리 탱크') : sel.bm ? tr(MORPH_NAME[sel.bm]) : d.name} <span class="lv">Lv.${sel.lv}</span></h3>
       <details class="fi" ${kvOpen ? 'open' : ''}><summary>ⓘ ${tr('정보')}</summary><dl class="kv">${st.income ? `<dt>${tr('웨이브당 채굴')}</dt><dd>${st.income}${up(0, nx && nx.income)}</dd><dt>${tr('캐낸 금화')}</dt><dd>${sel.earned || 0}</dd>` : `<dt>${tr('피해')}</dt><dd>${fmt(st.dmg)}${up(0, nx && fmt(nx.dmg) + ' (+' + Math.round((nx.dmg / st.dmg - 1) * 100) + '%)')}</dd><dt>${tr('사거리')}</dt><dd>${tr('{n}칸', { n: fmt(st.range / T) })}${up(0, nx && fmt(nx.range / T))}</dd><dt>${tr('공격 간격')}</dt><dd>${st.rate.toFixed(2)}${tr('초')}${up(0, nx && nx.rate.toFixed(2))}</dd>
       ${st.slow ? `<dt>${tr('둔화')}</dt><dd>${Math.round(st.slow * 100)}%${up(0, nx && Math.round(nx.slow * 100) + '%')}</dd>` : ''}${st.freeze ? `<dt>${tr('정지')}</dt><dd>${st.freeze.toFixed(1)}${tr('초')}${up(0, nx && nx.freeze.toFixed(1) + tr('초'))}</dd>` : ''}${st.knock ? `<dt>${tr('밀쳐내기')}</dt><dd>${tr('{n}칸', { n: fmt(st.knock / T) })}${up(0, nx && fmt(nx.knock / T))}</dd>` : ''}
       <dt>${tr('처치')}</dt><dd>${sel.kills}</dd>${tgtOk(sel) ? `<dt>${tr('노리는 적')}</dt><dd>${sel.strong ? '💪 ' + tr('센 적') : tr('앞에 있는 적')}</dd>` : ''}`}${sel.heal ? `<dt>${tr('치유')}</dt><dd>${tr('내구도 +{p}% / {s}초', { s: HEAL.every, p: Math.round(HEAL.pct * 100) })}</dd>` : ''}<dt>${tr('들인 금화')}</dt><dd>${sel.invested}</dd>${isSpecial() ? `<dt>${tr('내구도')}</dt><dd>${Math.ceil(sel.hp)}/${towerMax(sel)}${sel.down > 0 ? ' ⚠' : ''}</dd>` : ''}${sel.buff > 1 ? `<dt>${tr('퀴즈 보너스')}</dt><dd>+${Math.round((sel.buff - 1) * 100)}%</dd>` : ''}</dl></details>
@@ -6123,9 +6137,15 @@ function refreshUI() {
   // 휴대폰에서는 창이 맵을 가리지 않도록 맵 바로 아래부터 화면 끝까지만 차지합니다.
   $('panel').style.top = '';   // 위쪽 자리를 고정하지 않음: 정보를 펼쳐 내용이 길어지면 창이 위로 늘어나 버튼이 잘리지 않음(지도 아래쪽을 덮음)
   { const pn = $('panel'); pn.style.minHeight = ''; pn.style.bottom = ''; if (sheet && ROT) { const ib = $('itemsBar'), ir = ib && ib.getBoundingClientRect(), keepItems = !!(ir && ir.height > 0 && ir.top > 0 && ir.top < window.innerHeight), bot = keepItems ? Math.ceil(window.innerHeight - ir.top + 6) : (parseFloat(getComputedStyle(pn).bottom) || 8); if (keepItems) pn.style.bottom = bot + 'px'; const avail = Math.floor(window.innerHeight - ($('startBtn').getBoundingClientRect().bottom + 6) - bot); pn.style.maxHeight = avail > 70 ? avail + 'px' : ''; } else pn.style.maxHeight = ''; }   // 물방울·볼트 줄은 가리지 않고 그 위까지만 차지함   // 정보창은 내용 높이만큼만, 웨이브 버튼(남은 적 수) 줄은 가리지 않게 그 아래에 둡니다
+  { const pn = $('panel'), mqP = matchMedia('(max-width: 700px) and (orientation: portrait)');   // 폰 세로: 타워 정보창은 무기 줄(두 번째 줄) 자리에 같은 크기로
+    const compact = sheet && mqP.matches && !!pn.querySelector('[data-act="up"]') && !pn.querySelector('details.fi[open], .heal-btn, .bmpick, [data-act="mvcancel"]');
+    pn.classList.toggle('compact', compact);
+    if (compact) { const sr = $('shop').getBoundingClientRect(); if (sr.height > 0) { pn.style.top = sr.top + 'px'; pn.style.bottom = 'auto'; pn.style.left = sr.left + 'px'; pn.style.right = 'auto'; pn.style.width = sr.width + 'px'; pn.style.height = sr.height + 'px'; pn.style.maxHeight = 'none'; } }
+    else { pn.style.height = ''; pn.style.width = ''; if (!sheet || !mqP.matches) { pn.style.left = ''; pn.style.right = ''; } else { pn.style.left = ''; pn.style.right = ''; } } }
 }
 $('panel').addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('fi')) kvOpen = e.target.open; }, true);
 $('panel').addEventListener('click', e => {
+  { const h = e.target.closest('#panel > h3'); if (h && $('panel').classList.contains('sheet') && matchMedia('(max-width: 700px) and (orientation: portrait)').matches && !e.target.closest('[data-act]')) { const fi = $('panel').querySelector(':scope > details.fi'); if (fi) { fi.open = !fi.open; kvOpen = fi.open; } return; } }   // 폰 세로 간단 정보창: 이름·Lv 칸이 곧 정보 버튼
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
   if (a === 'fitoggle') { const fi = $('panel').querySelector(':scope > details.fi'); if (fi) { fi.open = !fi.open; b.classList.toggle('on', fi.open); } return; }
