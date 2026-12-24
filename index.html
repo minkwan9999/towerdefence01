@@ -58,11 +58,6 @@ h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 5vw
 .stat.lives.low .v { color: var(--danger); }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
-/* itch.io 전용(html.itch): 큰 모니터 전체화면에서 지도를 화면 높이에 맞춰 키움. 앱인토스/구글 플레이/임시 서버에는 적용되지 않음 */
-@media (min-width: 1500px) and (min-height: 820px) and (hover: hover) and (pointer: fine) {
-  html.itch .app:not(.in-lobby) { max-width: min(1860px, calc(64px + 360px + (100vh - 128px) * 1.6)); }
-  html.itch .main { grid-template-columns: minmax(0, 1fr) 360px; }
-}
 @media (max-width: 920px) { .main { grid-template-columns: minmax(0, 1fr); } }
 
 .board { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
@@ -172,6 +167,49 @@ details.kvfold > summary { display: none; }   /* 컴퓨터 화면에서는 접�
 .keys { color: var(--muted); font-size: 12px; line-height: 1.7; }
 canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
 
+/* PC(두 단 화면): 창 높이를 끝까지 쓰고(지도 = 남는 높이, 오른쪽 패널 = 남는 폭), 글은 줄이고, 버튼은 한 줄·같은 모양으로 */
+@media (min-width: 921px) and (min-height: 561px) {
+  .app:not(.in-lobby) { max-width: none; height: 100vh; height: 100dvh; box-sizing: border-box; padding: 8px 14px 10px; gap: 8px; grid-template-rows: auto minmax(0, 1fr); }
+  .app:not(.in-lobby) header { align-items: center; flex-wrap: nowrap; }
+  .app:not(.in-lobby) header > div:first-child { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+  .app:not(.in-lobby) .eyebrow { display: none; }
+  .app:not(.in-lobby) h1 { font-size: 26px; margin: 0; white-space: nowrap; }
+  .app:not(.in-lobby) .stat { padding: 4px 10px; }
+  .app:not(.in-lobby) .stat .v { font-size: 18px; line-height: 1.2; }
+  .main.game-only { min-height: 0; align-items: stretch; gap: 10px;
+    grid-template-columns: min(calc((100vh - 84px) * 16 / var(--rows, 10)), calc(100% - 372px)) minmax(360px, 1fr); }
+  .main.game-only .board { align-self: stretch; display: flex; align-items: center; justify-content: center; background: #0f1d15; }   /* 창 비율이 지도와 안 맞을 때 남는 부분은 지도 판 색으로 이어 붙임 */
+  .main.game-only .board canvas#game { width: 100%; flex: none; }
+  .main.game-only aside { display: flex; flex-direction: column; gap: 6px; min-height: 0; height: 100%; overflow: hidden; }
+  .main.game-only aside > .controls { order: -2; }
+  .main.game-only aside > .shop { order: -1; }
+  aside > .label-row, aside > .section-label, #lobbyBtn, .auto, .keys { display: none !important; }
+  .controls { grid-template-columns: minmax(0, 1fr) repeat(5, 44px); gap: 5px; }
+  .controls .btn { padding: 0; height: 44px; min-width: 0; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+  #startBtn { padding: 0 8px; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
+  #guideBtnM, #chatBtnM { display: none; }
+  #lobbyBtnM { display: inline-flex; font-size: 12px; }
+  .main.game-only .shop { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .main.game-only .shop.has-plane { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tcard { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2px; padding: 6px 2px 5px; border-radius: 6px; }
+  .tcard canvas { width: 38px; height: 38px; }
+  .tcard .cost { white-space: nowrap; }
+  .tcard .nm { display: none; }
+  .tcard .meta { justify-content: center; font-size: 12px; white-space: nowrap; }
+  .tcard .meta span:last-child { display: none; }
+  .items { gap: 5px; }
+  .items .icard { grid-template-columns: 1fr; justify-items: center; padding: 5px 2px; }
+  .affbox { min-width: 0; padding: 4px 4px; }
+  .affbox .ah { display: none; }
+  .affbox .av::before { content: '💗'; font-size: 13px; margin-right: 2px; }
+  .icard .st { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .icard > span { min-width: 0; overflow: hidden; }
+  .icard .cnt { display: none; }
+  .main.game-only aside > .panel { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  .panel .wave-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+  .panel .wave-list > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel .wave-list > div > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+}
 /* 휴대폰: 스크롤 없이 한 화면. 맵은 남는 높이를 모두 쓰고, 나머지는 작고 촘촘하게 */
 .m-only { display: none; }
 @media (max-width: 700px), (orientation: landscape) and (max-height: 560px) {
@@ -193,7 +231,7 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   aside { gap: 6px; }
   aside .controls { order: -2; }
   aside > .shop { order: -1; }
-  aside > .label-row, aside > .section-label, #lobbyBtn, .auto, .keys { display: none !important; }
+  aside > .label-row, aside > .section-label, #lobbyBtn, .auto, .keys, #guideBtn { display: none !important; }
   .controls { grid-template-columns: minmax(0, 1fr) repeat(4, 40px); gap: 4px; }
   #guideBtnM, #chatBtnM { display: none; }   /* 게임 중 📖·💬 버튼은 없앰(무기 특성·대화는 로비에서) */
   .controls .btn { padding: 7px 0; font-size: 13px; min-width: 0; }
@@ -5935,7 +5973,7 @@ function refreshUI() {
       b.classList.toggle('locked', lock);
       b.title = lock ? tr('눌러서 전공으로 해제') : '';
     }
-    const can = lock && prog.ap >= TOWERS[t].ap, want = String(lock ? (can ? '🔓\n' + tr('해금') : '🔒 ' + TOWERS[t].ap + '\n' + AP_N) : TOWERS[t].cost), ce = b.querySelector('.cost');   // 잠긴 카드: 가격과 '전공'을 두 줄로(잘리지 않게), 살 수 있으면 '해금'
+    const can = lock && prog.ap >= TOWERS[t].ap, want = String(lock ? (can ? '🔓 ' + TOWERS[t].ap : '🔒 ' + TOWERS[t].ap) : TOWERS[t].cost), ce = b.querySelector('.cost');   // 잠긴 카드: 가격과 '전공'을 두 줄로(잘리지 않게), 살 수 있으면 '해금'
     b.classList.toggle('canbuy', can); if (ce.textContent !== want) ce.textContent = want;
   }
   { const on = !!S.chal; if (planeBtn.hidden === on) { planeBtn.hidden = !on; itemsKey = ''; } if (on) { if (!planeBtn.dataset.icon) { planeBtn.dataset.icon = 1; drawItemIcon(planeBtn.querySelector('canvas'), 'secret1'); } planeBtn.classList.toggle('poor', !S.waveActive || prog.ap < PLANE_AP); } }
@@ -7614,15 +7652,17 @@ function itemTipText(el) {
   const it = el.closest('[data-item]'); if (it && ITEMS[it.dataset.item]) return '💧 <b>' + ITEMS[it.dataset.item].name + '</b><br>' + ITEMS[it.dataset.item].desc;
   return '';
 }
-{ let lp = 0, lpFired = false, hov = 0;
-  const bar = $('itemsBar'), sel_ = '[data-item],[data-affbox],[data-robot],[data-rmode]';
-  bar.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const t = e.target.closest(sel_); if (!t) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { const x = itemTipText(t); if (x) { lpFired = true; scrapTip(x); } }, 520); });
+function bindTips(bar, sel_, textFn) {   // 길게 누르면(폰) / 마우스를 올리면(PC) 설명. 길게 눌렀을 때는 원래 클릭 동작을 하지 않음
+  let lp = 0, lpFired = false, hov = 0;
+  bar.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const t = e.target.closest(sel_); if (!t) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { const x = textFn(t); if (x) { lpFired = true; scrapTip(x); } }, 520); });
   for (const ev of ['pointerup', 'pointercancel', 'pointerleave', 'pointermove']) bar.addEventListener(ev, e => { if (ev === 'pointermove' && e.pointerType !== 'mouse') { if (Math.abs(e.movementX) + Math.abs(e.movementY) < 3) return; } clearTimeout(lp); });
   bar.addEventListener('click', e => { if (lpFired) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   bar.addEventListener('contextmenu', e => { if (e.target.closest(sel_)) e.preventDefault(); });
-  bar.addEventListener('mouseover', e => { const t = e.target.closest(sel_); clearTimeout(hov); if (!t) return; hov = setTimeout(() => { const x = itemTipText(t); if (x) scrapTip(x); }, 350); });
+  bar.addEventListener('mouseover', e => { const t = e.target.closest(sel_); clearTimeout(hov); if (!t) return; hov = setTimeout(() => { const x = textFn(t); if (x) scrapTip(x); }, 350); });
   bar.addEventListener('mouseleave', () => { clearTimeout(hov); tipHide(); });
 }
+bindTips($('itemsBar'), '[data-item],[data-affbox],[data-robot],[data-rmode]', itemTipText);
+bindTips($('shop'), '.tcard[data-type]', el => { const d = TOWERS[el.dataset.type]; if (!d) return ''; const lock = !isUnlocked(el.dataset.type); return '<b>' + tr(d.name) + '</b> · 🪙' + d.cost + (lock ? ' · 🔒 ' + d.ap + ' ' + AP_N : '') + '<br>' + d.desc; });
 $('itemsBar').addEventListener('click', e => {
   if (e.target.closest('[data-affbox]')) { openChat(); return; }
   if (e.target.closest('[data-robot]')) { const rb = e.target.closest('[data-robot]'); if (!robotOpen()) scrapTip(tr('🤖 모험 로봇은 하드부터 열려요. 폐부품 {n}개로 최대 3마리까지 불러 길을 따라 함께 싸워요.', { n: robotCost() })); else if (!rb.disabled) robotDeploy(); itemsKey = ''; return; }
@@ -7689,6 +7729,7 @@ function openGuide(focus) {
 function closeGuide() { guideOpen = false; $('guide').hidden = true; }
 $('guideClose').addEventListener('click', closeGuide);
 $('guide').addEventListener('click', e => { if (e.target === $('guide')) closeGuide(); });
+{ const gb = $('guideBtn'); gb.textContent = 'ⓘ'; gb.title = gb.ariaLabel = tr('무기 특성'); gb.classList.remove('sm'); document.querySelector('.controls').insertBefore(gb, $('lobbyBtnM')); }   // 무기 특성 버튼: 글 대신 ⓘ 아이콘으로 버튼 줄에 같이 둠
 $('guideBtn').addEventListener('click', () => openGuide(build || (sel && sel.type) || lockView));
 $('guideBtnM').addEventListener('click', () => openGuide(build || (sel && sel.type) || lockView));
 
