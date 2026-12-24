@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+:root {
+ padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
@@ -385,17 +386,63 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   .items { height: var(--rowh, 56px); }
   .items > * { height: 100%; min-height: 0; box-sizing: border-box; }
   .items .icard canvas { width: calc(var(--rowh, 56px) * .5); height: calc(var(--rowh, 56px) * .5); }
-  /* ── 버튼 공통 양식(폰 세로) ──
-     1) 주요 버튼: 노란 채움(웨이브 시작 하나뿐)  2) 카드·도구 버튼: 같은 바탕·같은 1px 테두리·같은 8px 모서리
-     3) 선택·켜짐 표시: 금색 테두리 하나로 통일  4) 줄 사이·칸 사이 간격 8px, 줄 높이 --rowh 하나로 */
+  /* ── 협곡 방어전 버튼 양식 '정비소 철판'(폰 세로) ──
+     어두운 철판 + 아래쪽 두꺼운 턱(눌리는 느낌) + 모서리 황동 꺾쇠(무기 카드 그림틀과 같은 모양).
+     주요 버튼은 황동 판(웨이브 시작 하나뿐), 선택·켜짐은 꺾쇠가 진해지고 황동 테두리가 켜짐. 줄 높이 --rowh, 간격 8px. */
   .controls, #shop, #itemsBar { gap: 8px; }
   .controls .btn, #shop .tcard, #shop .apchip, #itemsBar .icard, #itemsBar .affbox, #itemsBar .scrapbox, #itemsBar .rctl button {
-    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: none; }
-  .controls .btn.primary { background: var(--brass); border-color: var(--brass); }
+    --br: rgba(226, 181, 74, .42);
+    border: 1px solid #34453b; border-radius: 6px;
+    background:
+      linear-gradient(var(--br), var(--br)) 4px 4px / 9px 2px no-repeat, linear-gradient(var(--br), var(--br)) 4px 4px / 2px 9px no-repeat,
+      linear-gradient(var(--br), var(--br)) calc(100% - 4px) calc(100% - 4px) / 9px 2px no-repeat, linear-gradient(var(--br), var(--br)) calc(100% - 4px) calc(100% - 4px) / 2px 9px no-repeat,
+      linear-gradient(180deg, #223229, #151f1a);
+    box-shadow: 0 3px 0 #0a100d, 0 5px 8px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .07);
+    transition: transform .06s, box-shadow .06s; }
+  .controls .btn:active:not(:disabled), #shop .tcard:active, #itemsBar .icard:active:not(:disabled), #itemsBar .affbox:active, #itemsBar .rctl button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0a100d, inset 0 1px 0 rgba(255, 255, 255, .07); }
+  .controls .btn.primary {
+    --br: rgba(29, 22, 6, .45); border-color: #f3d27a; color: #1d1606;
+    background:
+      linear-gradient(var(--br), var(--br)) 4px 4px / 9px 2px no-repeat, linear-gradient(var(--br), var(--br)) 4px 4px / 2px 9px no-repeat,
+      linear-gradient(var(--br), var(--br)) calc(100% - 4px) calc(100% - 4px) / 9px 2px no-repeat, linear-gradient(var(--br), var(--br)) calc(100% - 4px) calc(100% - 4px) / 2px 9px no-repeat,
+      linear-gradient(180deg, #f1cd6b, #d4a237);
+    box-shadow: 0 3px 0 #7d5a12, 0 5px 8px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .45); font-family: "Black Han Sans", "IBM Plex Sans KR", sans-serif; font-weight: 400; letter-spacing: .02em; }
   .controls .btn { font-size: var(--fs-md); }
   #itemsBar .rctl { gap: 8px; }
   #itemsBar .rctl button { height: 100%; min-height: 0; }
-  #itemsBar .icard.on, #itemsBar .rctl button.on, #shop .tcard[aria-pressed="true"] { border-color: var(--brass); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--brass); }
+  #itemsBar .icard.on, #itemsBar .rctl button.on, #shop .tcard[aria-pressed="true"] { --br: #e2b54a; border-color: var(--brass); box-shadow: 0 3px 0 #0a100d, 0 0 0 1px var(--brass), 0 0 12px rgba(226, 181, 74, .35), inset 0 1px 0 rgba(255, 255, 255, .07); }
+  #shop .tcard, #shop .tcard.locked, #shop .tcard[aria-pressed="true"] { --br: transparent; }   /* 무기 카드는 그림 자체에 꺾쇠 틀이 있어 겹치지 않게 뺌 */
+  /* ── 시안 E '계기판' 개선(B에서 발전): 경고띠 시작판 · 금속 노브 · 오목 슬롯+황동 라벨 · LCD 숫자창 · 스위치 ── */
+  body[data-bs="e"] .controls .btn, body[data-bs="e"] #shop .tcard, body[data-bs="e"] #shop .apchip, body[data-bs="e"] #itemsBar .icard, body[data-bs="e"] #itemsBar .affbox, body[data-bs="e"] #itemsBar .scrapbox, body[data-bs="e"] #itemsBar .rctl button { border: 0; border-image: none; box-shadow: none; filter: none; transition: transform .06s, box-shadow .06s; }
+  body[data-bs="e"] .controls .btn.primary { position: relative; isolation: isolate; border-radius: 8px; padding: 0 6px; height: var(--rowh, 56px);
+    background: repeating-linear-gradient(-45deg, #e2b54a 0 9px, #17140a 9px 18px); box-shadow: 0 3px 0 #070b09, 0 5px 8px rgba(0, 0, 0, .35);
+    color: #ffd75e; font-family: "Black Han Sans", "IBM Plex Sans KR", sans-serif; font-weight: 400; font-size: 18px; text-shadow: 0 0 8px rgba(255, 200, 70, .55); }
+  body[data-bs="e"] .controls .btn.primary::before { content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: 4px; background: linear-gradient(#2a322c, #151c18); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .75); }
+  body[data-bs="e"] .controls .btn.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #070b09; }
+  /* tb10: 어두운 소프트 본체 + 푸른 빛(레퍼런스: 남색 스퀘어클 위 발광 스위치) */
+  body[data-bs="e"][data-tb="10"] #speedBtn, body[data-bs="e"][data-tb="10"] #pauseBtn, body[data-bs="e"][data-tb="10"] #tgtAllBtn, body[data-bs="e"][data-tb="10"] #lobbyBtnM { width: 100%; height: auto; aspect-ratio: 1; align-self: center; padding: 0; border: 0; border-radius: 16px; font-weight: 800; font-size: 15px; color: #7fe4ff;
+    background: radial-gradient(120% 100% at 50% 0%, #34506a 0%, #1f3248 45%, #121c2a 100%);
+    box-shadow: 0 5px 9px rgba(0, 0, 0, .55), inset 0 1.5px 1px rgba(190, 225, 255, .45), inset 0 -3px 5px rgba(0, 0, 0, .45), 0 0 0 1px rgba(10, 20, 32, .9);
+    text-shadow: 0 0 8px rgba(95, 214, 255, .95), 0 0 2px rgba(190, 240, 255, .9); transition: box-shadow .06s, transform .06s; }
+  body[data-bs="e"][data-tb="10"] #speedBtn .ico, body[data-bs="e"][data-tb="10"] #pauseBtn .ico, body[data-bs="e"][data-tb="10"] #tgtAllBtn .ico, body[data-bs="e"][data-tb="10"] #lobbyBtnM .ico { width: 24px; height: 24px; filter: grayscale(1) brightness(1.25) contrast(1.15) sepia(1) hue-rotate(150deg) saturate(4) drop-shadow(0 0 4px rgba(95, 214, 255, .85)); }
+  body[data-bs="e"][data-tb="10"] #speedBtn:active, body[data-bs="e"][data-tb="10"] #pauseBtn:active, body[data-bs="e"][data-tb="10"] #tgtAllBtn:active, body[data-bs="e"][data-tb="10"] #lobbyBtnM:active { transform: translateY(2px); box-shadow: 0 2px 4px rgba(0, 0, 0, .55), inset 0 2px 5px rgba(0, 0, 0, .55), 0 0 0 1px rgba(10, 20, 32, .9); }
+  body[data-bs="e"] #shop .tcard { border-radius: 6px; background: linear-gradient(#0f1712, #16211b); box-shadow: inset 0 3px 6px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .09); overflow: hidden; padding: 3px 0 0; justify-content: space-between; }
+  body[data-bs="e"] #shop .tcard > div { width: 100%; }
+  body[data-bs="e"] #shop .tcard .meta { justify-content: center; background: linear-gradient(#d3b76e, #8d7434); color: #241a04; padding: 2px 0; font-weight: 700; }
+  body[data-bs="e"] #shop .tcard .meta span + span { display: none; } body[data-bs="e"] #shop .tcard .cost, body[data-bs="e"] #shop .tcard.poor .cost { color: #241a04; }
+  body[data-bs="e"] #shop .tcard.poor .meta { background: linear-gradient(#c77a70, #7e3c36); color: #fff; } body[data-bs="e"] #shop .tcard.poor .cost { color: #fff; }
+  body[data-bs="e"] #shop .tcard.locked { opacity: .62; }
+  body[data-bs="e"] #shop .tcard[aria-pressed="true"] { box-shadow: inset 0 3px 6px rgba(0, 0, 0, .75), 0 0 0 2px #e2b54a, 0 0 14px rgba(226, 181, 74, .5); }
+  body[data-bs="e"] #shop .tcard:active { transform: translateY(1px); }
+  body[data-bs="e"] #shop .apchip, body[data-bs="e"] #itemsBar .icard, body[data-bs="e"] #itemsBar .affbox, body[data-bs="e"] #itemsBar .scrapbox { position: relative; border-radius: 6px; color: #dfe9e1;
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px), #08120c; box-shadow: inset 0 0 12px rgba(0, 0, 0, .9), 0 0 0 2px #1f2a24, 0 0 0 3px #0b100d; }
+  body[data-bs="e"] .controls, body[data-bs="e"] #shop, body[data-bs="e"] #itemsBar { gap: 10px; }
+  body[data-bs="e"] #itemsBar .icard::after, body[data-bs="e"] #itemsBar .affbox::after, body[data-bs="e"] #itemsBar .scrapbox::after, body[data-bs="e"] #shop .apchip::after { content: ""; position: absolute; right: 5px; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--led, #6fd0ff); box-shadow: 0 0 6px var(--led, #6fd0ff); }
+  body[data-bs="e"] #itemsBar .affbox { --led: #ff7aa8; } body[data-bs="e"] #itemsBar .scrapbox { --led: #9fb0be; } body[data-bs="e"] #itemsBar .icard { --led: var(--ic, #6fd0ff); } body[data-bs="e"] #shop .apchip { --led: #c2a6ff; }
+  body[data-bs="e"] #itemsBar .affbox .av, body[data-bs="e"] #itemsBar .scrapbox .sv, body[data-bs="e"] #shop .apchip .v { text-shadow: 0 0 8px currentColor; }
+  body[data-bs="e"] #itemsBar .rctl button { border-radius: 5px; background: linear-gradient(#34413a, #19221d); box-shadow: 0 3px 0 #070b09, inset 0 1px 0 rgba(255, 255, 255, .2); }
+  body[data-bs="e"] #itemsBar .rctl button.on { background: linear-gradient(#16261e, #243a2f); box-shadow: inset 0 3px 5px rgba(0, 0, 0, .7), 0 0 0 2px #5fe3ff, 0 0 10px rgba(95, 227, 255, .5); }
+  body[data-bs="e"] #itemsBar .rctl button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #070b09; }
 }
 /* 가로가 짧은 화면: 맵은 왼쪽에 화면 높이만큼 크게(확대는 맵만), 버튼·무기·정보는 오른쪽 열, 타워 정보는 오른쪽에 떠서 맵을 가리지 않음 */
 @media (orientation: landscape) and (max-height: 560px) {
@@ -1259,7 +1306,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
 .snd-note { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
 </style>
 </head>
-<body>
+<body data-bs="e" data-tb="10">
 <!-- 시작 화면(스플래시): 파일을 내려받는 동안 전투 화면 뼈대가 비쳐 보이지 않게 가립니다. 로비가 준비되면 start()가 걷어냅니다. -->
 <div id="splash" aria-hidden="true">
 <style>
@@ -7845,7 +7892,7 @@ function renderItemsBar() {
     const act = (S.rbts || []).filter(r => r.life > 0).length, cost = robotCost(), short = prog.scrap < cost, full = act >= ROBOT.max;
     const lockedR = !robotOpen();
     const b = document.createElement('button'); b.type = 'button'; b.className = 'icard' + (lockedR ? ' locked' : ''); b.style.setProperty('--ic', '#5fe3ff'); b.dataset.robot = '1';
-    const st = lockedR ? ico('lock') + ' ' + tr('하드') : full ? act + '/' + ROBOT.max : ico('scrap') + '−' + cost + (act ? ' · ' + act + '/' + ROBOT.max : '');
+    const st = lockedR ? ico('lock') + ' ' + tr('하드') : full ? act + '/' + ROBOT.max : ico('scrap') + ' ' + cost + (act ? ' · ' + act + '/' + ROBOT.max : '');
     b.disabled = S.over || (!lockedR && (full || short)); b.title = lockedR ? tr('모험 로봇은 하드부터 열려요') : tr('폐부품으로 모험 로봇을 불러 잠깐 함께 싸워요');
     b.innerHTML = `<canvas width="72" height="72" aria-hidden="true"></canvas><span><span class="st">${st}</span></span>` + (act ? '<i class="tbar" aria-hidden="true"><b></b></i>' : '');
     drawIco(b.querySelector('canvas'), 'robot');
