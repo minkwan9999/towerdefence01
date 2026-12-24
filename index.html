@@ -361,6 +361,17 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   html.ait .guide-box { max-height: 100%; }
   html.ait .chat { height: min(560px, calc(100vh - 140px)); }
 }
+/* 폰 세로: 버튼 줄 · 무기 줄 · 아이템 줄의 높이를 모두 같게(66px) */
+@media (max-width: 700px) and (orientation: portrait) {
+  .controls { grid-auto-rows: 66px; }
+  .controls .btn { height: 66px; min-height: 0; padding-block: 0; }
+  .shop { grid-auto-rows: 66px; }
+  .shop .tcard, .shop .apchip { height: 66px; min-height: 0; box-sizing: border-box; }
+  .tcard canvas { max-width: 40px; }
+  .items { height: 66px; }
+  .items > * { height: 100%; min-height: 0; box-sizing: border-box; }
+  .items .icard canvas { width: 34px; height: 34px; }
+}
 /* 가로가 짧은 화면: 맵은 왼쪽에 화면 높이만큼 크게(확대는 맵만), 버튼·무기·정보는 오른쪽 열, 타워 정보는 오른쪽에 떠서 맵을 가리지 않음 */
 @media (orientation: landscape) and (max-height: 560px) {
   .app { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); padding-block: 6px 6px; gap: 6px; }
