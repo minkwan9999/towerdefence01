@@ -193,7 +193,8 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   aside .controls { order: -2; }
   aside > .shop { order: -1; }
   aside > .label-row, aside > .section-label, #lobbyBtn, .auto, .keys { display: none !important; }
-  .controls { grid-template-columns: minmax(0, 1fr) repeat(5, 40px); gap: 4px; }
+  .controls { grid-template-columns: minmax(0, 1fr) repeat(3, 40px); gap: 4px; }
+  #guideBtnM, #chatBtnM { display: none; }   /* 게임 중 📖·💬 버튼은 없앰(무기 특성·대화는 로비에서) */
   .controls .btn { padding: 7px 0; font-size: 13px; min-width: 0; }
   #startBtn { padding: 7px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
   .m-only { display: inline-flex; position: relative; }
