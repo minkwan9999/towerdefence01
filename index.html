@@ -2423,7 +2423,8 @@ function clampCam() {
   const mw = mapW(); cam.x = vx >= mw ? (mw - vx) / 2 : Math.max(0, Math.min(mw - vx, cam.x)); cam.y = vy >= H ? (H - vy) / 2 : Math.max(0, Math.min(H - vy, cam.y));
 }
 function miniFit() {   // 작은 지도 크기를 지금 맵 너비에 맞춤
-  const k = mapW() > W ? (ROT ? .11 : .13) * Math.min(1, 1920 / mapW()) : .16; MINI.k = MINIL.k = k; MINI.w = H * k; MINI.h = mapW() * k; MINI.x = H - 8 - MINI.w; MINI.y = mapW() > W ? 22 : (ROT ? CH : W) - 8 - MINI.h; MINIL.w = mapW() * k; MINIL.h = H * k; MINIL.x = W - 8 - MINIL.w; MINIL.y = H - 8 - MINIL.h;
+  const k = mapW() > W ? (ROT ? .11 : .13) * Math.min(1, 1920 / mapW()) : .16; MINI.k = MINIL.k = k; MINI.w = H * k; MINI.h = mapW() * k; MINI.x = H - 8 - MINI.w; MINI.y = (ROT ? CH : W) - 8 - MINI.h;   // 미니맵은 오른쪽 아래(접으면 그 모서리의 작은 버튼으로 남음)
+   MINIL.w = mapW() * k; MINIL.h = H * k; MINIL.x = W - 8 - MINIL.w; MINIL.y = H - 8 - MINIL.h;
 }
 function focusStart() { if (!MAP.fort && cam.fortZ) { cam.z = ZOOM; cam.fortZ = false; } miniFit(); const z = zoomOf(), lead = MAP.fort && S && S.bot && fortUnits().sort((p, q) => q.d - p.d)[0]; cam.x = lead ? lead.x - VX() / z / 2 : MAP.fort ? mapW() : 0; cam.y = PTS[0].y - H / z / 2; clampCam(); }
 // 확대했을 때 오른쪽 아래에 작은 지도를 띄웁니다: 길·무기·적과 지금 보는 구역. 누르거나 끌면 그쪽으로 옮깁니다.
@@ -6008,6 +6009,7 @@ function render() {
     ctx.restore();
   }
   if (canPan() && !S.over && !miniOff) {
+    ctx.save(); if (build || itemPlace) ctx.globalAlpha = .3;   // 무기를 고른 동안은 미니맵을 흐리게(그 밑 칸에도 설치할 수 있음)
     const M = ROT ? MINI : MINIL, mx = ROT ? (x, y) => M.x + (H - y) * M.k : (x, y) => M.x + x * M.k, my = ROT ? (x, y) => M.y + x * M.k : (x, y) => M.y + y * M.k;
     ctx.fillStyle = 'rgba(8, 14, 12, .72)'; ctx.strokeStyle = 'rgba(235, 230, 211, .5)'; ctx.lineWidth = 1;
     rr(ctx, M.x - 3, M.y - 3, M.w + 6, M.h + 6, 5); ctx.fill(); ctx.stroke();
@@ -6019,6 +6021,7 @@ function render() {
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
     if (ROT) ctx.strokeRect(M.x + (H - (cam.y + H / zm)) * M.k, M.y + cam.x * M.k, H / zm * M.k, VX() / zm * M.k);
     else ctx.strokeRect(M.x + cam.x * M.k, M.y + cam.y * M.k, W / zm * M.k, H / zm * M.k);
+    ctx.restore();
   }
   if (canPan() && !S.over) drawMiniBtn();
 }
@@ -6721,7 +6724,7 @@ cv.addEventListener('pointerdown', e => {
   dragMoved = false;
   const [lx, ly] = logicalOf(e);
   if (canPan() && inMiniBtn(lx, ly)) { toggleMini(); dragMoved = true; return; }
-  if (canPan() && inMini(lx, ly)) { miniDrag = true; dragMoved = true; camHold = performance.now() + 5000; miniJump(lx, ly); return; }
+  if (canPan() && !build && !itemPlace && inMini(lx, ly)) { miniDrag = true; dragMoved = true; camHold = performance.now() + 5000; miniJump(lx, ly); return; }
   if (canPan()) drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
 });
 cv.addEventListener('pointermove', e => {
