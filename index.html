@@ -1061,6 +1061,11 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .cf0 { transform: translateZ(52px); } .cf5 { transform: rotateY(180deg) translateZ(52px); } .cf2 { transform: rotateY(90deg) translateZ(52px); } .cf3 { transform: rotateY(-90deg) translateZ(52px); } .cf1 { transform: rotateX(90deg) translateZ(52px); } .cf4 { transform: rotateX(-90deg) translateZ(52px); }
 .bx-shadow { position: absolute; bottom: 24px; width: 110px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(5px); }
 .ap-spend.gain { color: #9be28b; font-size: var(--fs-xl); }
+.ap-spend.gain.rare { color: #7fd0ff; font-size: var(--fs-2xl); } .ap-spend.gain.legend { color: #ffd25a; font-size: var(--fs-3xl); text-shadow: 0 0 10px #ffb300, 0 0 3px #000; }
+.unlock-fx.tier-rare .u-t { color: #8fd8ff; text-shadow: 0 2px 0 #1b4b66, 0 0 18px rgba(90, 190, 255, .85), 0 0 2px #000; }
+.unlock-fx.tier-rare i { background: #8fd8ff; box-shadow: 0 0 8px #4db8ff; }
+.unlock-fx.tier-legend .u-t { font-size: 44px; }
+.bx-streak { text-align: center; color: var(--muted); font-size: var(--fs-sm); margin-top: 6px; }
 .bx-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: var(--fs-md); }
 .bx-faces li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid transparent; }
 .bx-faces li .n { font-size: var(--fs-2xl); color: var(--muted); } .bx-faces li.hit { border-color: var(--brass); background: rgba(226,181,74,.12); } .bx-faces li.hit .n { color: var(--brass); }
@@ -1796,7 +1801,7 @@ function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -3458,7 +3463,7 @@ if (IS_EN) {
     '무기 배치': 'Place weapons', '📖 무기 특성': '📖 Weapon stats',
     '호감도 아이템 · 한 판에 한 번': 'Affection items · cost 💗 per use',
     '웨이브 1 시작': 'Start wave 1',
-    '게임 속도': 'Game speed', '새 무기 해금!': 'New weapon unlocked!', '일시정지': 'Pause', '무기 특성': 'Weapon stats', '대화 열기': 'Open chat', '로비로 나가기': 'Leave to lobby', '로비': 'Lobby',
+    '게임 속도': 'Game speed', '희귀!': 'Rare!', '전설!': 'Legendary!', '같은 눈 ×{n}': 'Same face ×{n}', '한 번 더 같으면 희귀!': 'One more match: Rare!', '한 번 더 같으면 전설!': 'One more match: Legendary!', '새 무기 해금!': 'New weapon unlocked!', '일시정지': 'Pause', '무기 특성': 'Weapon stats', '대화 열기': 'Open chat', '로비로 나가기': 'Leave to lobby', '로비': 'Lobby',
     'keys': '<kbd>1</kbd>–<kbd>5</kbd> Select weapon · <kbd>Space</kbd> Start wave · <kbd>U</kbd> Upgrade · <kbd>X</kbd> Sell · <kbd>I</kbd> Weapon stats · <kbd>P</kbd> Pause · <kbd>Esc</kbd> Cancel',
     '무기 특성 닫기': 'Close weapon stats', '닫기': 'Close',
     '대화 상대': 'Chat', '대화': 'Chat', '대화 상대 고르기': 'Choose a chat partner', '함께 수다 떨 사람을 골라 주세요': 'Pick someone to chat with',
@@ -5605,12 +5610,16 @@ function rollDice() {
   if (!free && prog.scrap < DICE.cost) return null;
   if (free) prog.dfree = false; else prog.scrap -= DICE.cost;
   const face = Math.floor(Math.random() * 6), f = DICE.faces[face];
-  let kind = f[0], amt = f[1], P = null, conv = false;
+  // 같은 눈이 연속으로 나오면: 2연속 희귀(보상 ×2), 3연속 전설(보상 ×5, 연속 기록은 처음으로)
+  const stk = prog.dstk || (prog.dstk = { f: -1, n: 0 }); stk.n = stk.f === face ? stk.n + 1 : 1; stk.f = face;
+  const tier = stk.n >= 3 ? 'legend' : stk.n === 2 ? 'rare' : '', mult = tier === 'legend' ? 5 : tier === 'rare' ? 2 : 1, streak = stk.n;
+  if (tier === 'legend') { stk.f = -1; stk.n = 0; }
+  let kind = f[0], amt = f[1] * mult, P = null, conv = false;
   if (kind === 'aff') { P = curP(); if (!P) { kind = 'ap'; conv = true; } }   // 호감도 상대는 볼트 한 명뿐(PERSONAS 한 명으로 고정). 혹시 없을 때만 전공으로
   if (kind === 'ap') prog.ap += amt; else if (kind === 'scrap') prog.scrap += amt; else prog.aff[P.id] = Math.round((affOf(P) + amt) * 10) / 10;
   if (f[2] === 'again') prog.dfree = true;
   saveProg(); updateAffUI();
-  return { face, kind, amt, again: f[2] === 'again', name: P ? P.name : '', conv };
+  return { face, kind, amt, again: f[2] === 'again', name: P ? P.name : '', conv, tier, streak };
 }
 let boxBusy = false;
 const DIE_CH = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -5623,16 +5632,29 @@ function renderBoxShop(res, rolling) {
   el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && !rolling && res.again ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
     <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
     <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && !rolling && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>
+    ${(prog.dstk && prog.dstk.n >= 1) ? `<div class="bx-streak">${tr('같은 눈 ×{n}', { n: prog.dstk.n })} · ${tr(prog.dstk.n === 1 ? '한 번 더 같으면 희귀!' : '한 번 더 같으면 전설!')}</div>` : ''}
     <div class="bx-stage" aria-hidden="true"><div class="bx-hop"><div class="bx-tilt"><div class="bx-cube" style="transform: ${cubeRot(res && !rolling ? res.face : 0, 0)}">${[0, 1, 2, 3, 4, 5].map(i => `<div class="cf cf${i}">${Array.from({ length: 9 }, (_, k) => `<b${PIPS[i].includes(k) ? ' class="on"' : ''}></b>`).join('')}</div>`).join('')}</div></div></div><div class="bx-shadow"></div></div>`;
+}
+// 희귀·전설 연출: 지도 해금 연출과 같은 문구+반짝이(희귀는 파랑, 전설은 금색으로 더 크게)
+function tierFx(tier) {
+  const st = document.querySelector('#boxShop .bx-stage'); if (!st) return;
+  const r = st.getBoundingClientRect(), L = tier === 'legend', el = document.createElement('div'); el.className = 'unlock-fx tier-' + tier;
+  el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.top + r.height * .45) + 'px';
+  const t = document.createElement('div'); t.className = 'u-t'; t.textContent = tr(L ? '전설!' : '희귀!'); el.appendChild(t);
+  const n = L ? 24 : 12;
+  for (let i = 0; i < n; i++) { const sp = document.createElement('i'), a = i / n * Math.PI * 2 + Math.random() * .4, rr = (L ? 110 : 80) + Math.random() * 80; sp.style.setProperty('--dx', Math.cos(a) * rr + 'px'); sp.style.setProperty('--dy', Math.sin(a) * rr + 'px'); sp.style.animationDelay = (Math.random() * .25) + 's'; el.appendChild(sp); }
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2000);
+  try { SND.up(); if (L) setTimeout(() => { try { SND.up(); } catch (e) { /* 소리 없음 */ } }, 220); } catch (e) { /* 소리 없음 */ }
+  try { navigator.vibrate && navigator.vibrate(L ? [40, 40, 80] : 30); } catch (e) { /* 진동 없음 */ }
 }
 const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
 const CUBE_ROT = [[90, 0], [0, 0], [0, -90], [0, 90], [180, 0], [-90, 0]];   // 눈 i+1이 위에 오도록 돌리는 각도(x, z)
 function cubeRot(face, spins) { const r = CUBE_ROT[face]; return 'rotateX(' + (r[0] + 360 * spins) + 'deg) rotateY(' + (360 * (spins + 1)) + 'deg) rotateZ(' + r[1] + 'deg)'; }
 // 헤더 숫자 옆에 '+3'이 떠올랐다 사라짐
-function shopGain(kind, amt, conv) {
+function shopGain(kind, amt, conv, tier) {
   const el = $(kind === 'ap' || conv ? 'lmShopAp' : kind === 'scrap' ? 'lmShopScrap' : 'lmShopAff'); if (!el) return;
   const r = el.getBoundingClientRect(); if (!r.width) return;
-  const m = document.createElement('div'); m.className = 'ap-spend gain'; m.textContent = '+' + amt; m.style.left = (r.left + r.width / 2) + 'px'; m.style.top = (r.top - 4) + 'px';
+  const m = document.createElement('div'); m.className = 'ap-spend gain' + (tier ? ' ' + tier : ''); m.textContent = '+' + amt; m.style.left = (r.left + r.width / 2) + 'px'; m.style.top = (r.top - 4) + 'px';
   document.body.appendChild(m); setTimeout(() => m.remove(), 1500);
 }
 document.addEventListener('click', e => {
@@ -5647,7 +5669,7 @@ document.addEventListener('click', e => {
     if (hop) hop.classList.add('go');
   }
   try { SND.item(); } catch (x) { /* 소리 없이도 계속 */ }
-  setTimeout(() => { boxBusy = false; renderLobby(); renderBoxShop(r); $('lmShopAp').textContent = prog.ap; shopRes(); shopGain(r.kind, r.amt, r.conv); }, reduceMotion ? 0 : 1250);
+  setTimeout(() => { boxBusy = false; renderLobby(); renderBoxShop(r); $('lmShopAp').textContent = prog.ap; shopRes(); shopGain(r.kind, r.amt, r.conv, r.tier); if (r.tier) tierFx(r.tier); }, reduceMotion ? 0 : 1250);
 });
 function unlockHint() {
   const locked = ORDER.filter(k => !isUnlocked(k)).sort((a, b) => TOWERS[a].ap - TOWERS[b].ap); if (!locked.length) return '';
