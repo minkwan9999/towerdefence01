@@ -2481,7 +2481,7 @@ function syncCanvasSize() {   // 캔버스 비트맵 크기를 화면에 보이�
     }
   }
   const w = Math.round((ROT ? H : W) * dpr), h = Math.round((ROT ? ch : H) * dpr);
-  if (ROT) { CH = ch; MINI.y = MINI.h > H * .17 ? 22 : CH - 8 - MINI.h; }
+  if (ROT) { CH = ch; MINI.y = CH - 8 - MINI.h; }
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   clampCam();
 }
