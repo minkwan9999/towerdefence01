@@ -3198,7 +3198,7 @@ function towerAtkXf(g, t, ang) {   // 무기마다 다른 공격 동작(무기 �
 }
 const fxRich = () => !reduceMotion && fxMul() > 0 && perfLevel() < 2 && S.fx.length < 170;   // 덧붙인 연출은 여유가 있을 때만(느려지면 자동으로 빠짐)
 function towerFireFx(t) {   // 발사 순간 효과: 무기마다 다르게
-  t.rec = REC_T; if (S.fx.length > 240) return;
+  t.rec = REC_T; t.shotAt = performance.now(); if (S.fx.length > 240) return;
   const ca = Math.cos(t.ang), sa = Math.sin(t.ang), mx = t.x + ca * 24, my = t.y + sa * 24, lv = t.lv || 1, kk = 1 + .25 * (lv - 1), rich = fxRich(), R = Math.random;
   switch (t.type) {
     case 'police':
@@ -3293,6 +3293,9 @@ function drawTower(g, type, x, y, lv, ang, t) {
   if (lift) g.translate(sx(0, -lift), sy(0, -lift));
   const isJelly = !!(t && t.jelly) && jellyArtOk();
   if (L.scale !== 1) g.scale(L.scale, L.scale);
+  if (t && g === ctx && !t.heal && !(t.rec > 0) && performance.now() - (t.shotAt || 0) > 1200) {   // 대기 중: 무기만 천천히 숨쉬듯 부풀었다 가라앉음(발판은 그대로, 타워마다 시작 시점이 다름)
+    const br = Math.sin(performance.now() / 430 + t.x * .013 + t.y * .007); g.scale(1 + .02 * br, 1 + .02 * br); g.translate(0, -.5 * br);
+  }
   towerAtkXf(g, t, ang);
   const pc = paintOf(type);
   if (t && t.bm) bmTowerDraw(g, t); else if (t && t.how) howDraw(g, ang, t); else if (t && t.heal) { if (tw3dHealOk()) tw3dHeal(g, ang, t); else drawHealTurret(g, ang, t); } else if (isJelly) tw3dJelly(g, ang, t); else if (t3) tw3dDraw(g, type, ang); else if (pc) drawWeaponPainted(g, type, ang, t, pc.hex); else drawWeapon(g, type, ang, t);
