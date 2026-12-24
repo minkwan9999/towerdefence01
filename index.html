@@ -373,18 +373,29 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   html.ait .guide-box { max-height: 100%; }
   html.ait .chat { height: min(560px, calc(100vh - 140px)); }
 }
-/* 폰 세로: 버튼 줄 · 무기 줄 · 아이템 줄의 높이를 모두 같게(66px) */
+/* 폰 세로: 버튼 줄 · 무기 줄 · 아이템 줄의 높이를 모두 같게(var(--rowh, 56px)) */
 @media (max-width: 700px) and (orientation: portrait) {
-  .controls { grid-auto-rows: 66px; }
+  .controls { grid-auto-rows: var(--rowh, 56px); }
   .panel.sheet > h3 .fi-btn { display: none; }   /* 이름·Lv 칸을 누르면 설명이 열리고 닫힘 */
   .panel.sheet > h3 { cursor: pointer; }
-  .controls .btn { height: 66px; min-height: 0; padding-block: 0; }
-  .shop { grid-auto-rows: 66px; }
-  .shop .tcard, .shop .apchip { height: 66px; min-height: 0; box-sizing: border-box; }
-  .tcard canvas { max-width: 40px; }
-  .items { height: 66px; }
+  .controls .btn { height: var(--rowh, 56px); min-height: 0; padding-block: 0; }
+  .shop { grid-auto-rows: var(--rowh, 56px); }
+  .shop .tcard, .shop .apchip { height: var(--rowh, 56px); min-height: 0; box-sizing: border-box; }
+  .tcard canvas { max-width: calc(var(--rowh, 56px) * .6); }
+  .items { height: var(--rowh, 56px); }
   .items > * { height: 100%; min-height: 0; box-sizing: border-box; }
-  .items .icard canvas { width: 34px; height: 34px; }
+  .items .icard canvas { width: calc(var(--rowh, 56px) * .5); height: calc(var(--rowh, 56px) * .5); }
+  /* ── 버튼 공통 양식(폰 세로) ──
+     1) 주요 버튼: 노란 채움(웨이브 시작 하나뿐)  2) 카드·도구 버튼: 같은 바탕·같은 1px 테두리·같은 8px 모서리
+     3) 선택·켜짐 표시: 금색 테두리 하나로 통일  4) 줄 사이·칸 사이 간격 8px, 줄 높이 --rowh 하나로 */
+  .controls, #shop, #itemsBar { gap: 8px; }
+  .controls .btn, #shop .tcard, #shop .apchip, #itemsBar .icard, #itemsBar .affbox, #itemsBar .scrapbox, #itemsBar .rctl button {
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: none; }
+  .controls .btn.primary { background: var(--brass); border-color: var(--brass); }
+  .controls .btn { font-size: var(--fs-md); }
+  #itemsBar .rctl { gap: 8px; }
+  #itemsBar .rctl button { height: 100%; min-height: 0; }
+  #itemsBar .icard.on, #itemsBar .rctl button.on, #shop .tcard[aria-pressed="true"] { border-color: var(--brass); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--brass); }
 }
 /* 가로가 짧은 화면: 맵은 왼쪽에 화면 높이만큼 크게(확대는 맵만), 버튼·무기·정보는 오른쪽 열, 타워 정보는 오른쪽에 떠서 맵을 가리지 않음 */
 @media (orientation: landscape) and (max-height: 560px) {
