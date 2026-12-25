@@ -14,6 +14,9 @@ const CODE_LEN = 8;
 const LOG_MAX_ROWS = 50000;               // 이용 기록 시트 상한(넘으면 더 쌓지 않음)                       // 코드 길이(31^8 ≈ 8.5천억 가지)
 const FAIL_LIMIT = 40, FAIL_WINDOW_S = 600;   // 10분 동안 틀린 코드가 40번 넘으면 잠시 막음(무작위 대입 방지)
 
+// ---- 자동 백업: 복구 코드(12자리, 게임이 무작위로 만듦) 하나에 최신 기록 한 줄. 마지막으로 올린 뒤 1년이 지나면 지웁니다.
+const BK_LEN = 12, BK_MAX_ROWS = 3000, BK_TTL_MS = 365 * 24 * 60 * 60 * 1000, BK_FAIL_LIMIT = 200;
+
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName('xfer');
@@ -45,6 +48,48 @@ function logUse_(req, what) {
     sh.appendRow([new Date(), what, c(req.platform), c(req.ver), c(req.lang), aid]);
   } catch (err) { /* 기록 실패가 옮기기를 막지 않게 */ }
 }
+function bkSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('backup');
+  if (!sh) { sh = ss.insertSheet('backup'); sh.getRange('A:B').setNumberFormat('@'); sh.getRange('D:D').setNumberFormat('@'); sh.appendRow(['code', 'data', 'rev', 'dev', 'updatedAt']); }
+  return sh;
+}
+function bkFind_(sh, code) {   // 줄 번호(없으면 0)
+  const n = sh.getLastRow(); if (n < 2) return 0;
+  const v = sh.getRange(2, 1, n - 1, 1).getValues();
+  for (let i = 0; i < v.length; i++) if (String(v[i][0]) === code) return i + 2;
+  return 0;
+}
+function bkPurge_(sh) {
+  const n = sh.getLastRow(); if (n < 2) return;
+  const t = sh.getRange(2, 5, n - 1, 1).getValues(), now = Date.now();
+  for (let i = t.length - 1; i >= 0; i--) if (now - Number(t[i][0]) > BK_TTL_MS) sh.deleteRow(i + 2);
+}
+// bput: 올리기 · bget: 되찾기 · bdel: 지우기.
+// rev 는 올릴 때마다 1씩 늘어납니다. 다른 기기가 그 사이에 올렸으면(rev 도 dev 도 다르면) 덮어쓰지 않고 conflict 를 돌려줍니다.
+function backup_(req) {
+  const code = String(req.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== BK_LEN || code.split('').some(c => ALPHA.indexOf(c) < 0)) return { ok: false, err: 'notfound' };
+  const sh = bkSheet_(), dev = String(req.dev || '').replace(/[^0-9a-f]/g, '').slice(0, 16);
+  if (req.kind === 'bget') {
+    const cache = CacheService.getScriptCache(), fails = Number(cache.get('bfails') || 0);
+    if (fails >= BK_FAIL_LIMIT) return { ok: false, err: 'locked' };
+    const row = bkFind_(sh, code);
+    if (!row) { cache.put('bfails', String(fails + 1), FAIL_WINDOW_S); return { ok: false, err: 'notfound' }; }
+    const v = sh.getRange(row, 1, 1, 5).getValues()[0];
+    return { ok: true, data: String(v[1]), rev: Number(v[2]), at: Number(v[4]) };
+  }
+  const row = bkFind_(sh, code), cur = row ? sh.getRange(row, 1, 1, 5).getValues()[0] : null;
+  const mine = !cur || (dev && String(cur[3]) === dev) || Number(cur[2]) === Number(req.rev);
+  if (req.kind === 'bdel') { if (row && mine) sh.deleteRow(row); return { ok: true }; }
+  const data = String(req.data || '');
+  if (!dev || data.indexOf('CH1:') !== 0 || data.length > MAX_LEN) return { ok: false, err: 'bad' };
+  if (!mine) return { ok: false, err: 'conflict' };
+  if (!row && sh.getLastRow() - 1 >= BK_MAX_ROWS) return { ok: false, err: 'full' };
+  const rev = (cur ? Number(cur[2]) : 0) + 1, line = [code, data, rev, dev, Date.now()];
+  if (row) sh.getRange(row, 1, 1, 5).setValues([line]); else sh.appendRow(line);
+  return { ok: true, rev: rev };
+}
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function doPost(e) {
@@ -52,6 +97,7 @@ function doPost(e) {
   try { lock.waitLock(8000); } catch (err) { return out_({ ok: false, err: 'busy' }); }
   try {
     let req; try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, err: 'bad' }); }
+    if (req.kind === 'bput' || req.kind === 'bget' || req.kind === 'bdel') return out_(backup_(req));
     const sh = sheet_(); purge_(sh);
     if (req.kind === 'xput') {
       const data = String(req.data || '');
@@ -78,7 +124,7 @@ function doPost(e) {
     return out_({ ok: false, err: 'bad' });
   } finally { lock.releaseLock(); }
 }
-function doGet() { return out_({ ok: true, what: 'canyonhold-xfer' }); }
+function doGet() { return out_({ ok: true, what: 'canyonhold-xfer', backup: 1 }); }
 
 // 한 번만 실행: 1시간마다 오래된 기록을 지우는 정리 작업을 만듭니다.
 function setup() {
@@ -86,4 +132,4 @@ function setup() {
   ScriptApp.newTrigger('cleanup').timeBased().everyHours(1).create();
   sheet_();
 }
-function cleanup() { const lock = LockService.getScriptLock(); lock.waitLock(8000); try { purge_(sheet_()); } finally { lock.releaseLock(); } }
+function cleanup() { const lock = LockService.getScriptLock(); lock.waitLock(8000); try { purge_(sheet_()); bkPurge_(bkSheet_()); } finally { lock.releaseLock(); } }
