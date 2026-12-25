@@ -60,11 +60,53 @@ function bkFind_(sh, code) {   // 줄 번호(없으면 0)
   for (let i = 0; i < v.length; i++) if (String(v[i][0]) === code) return i + 2;
   return 0;
 }
-function bkPurge_(sh) {
+function bkPurge_(sh, ttl) {
   const n = sh.getLastRow(); if (n < 2) return;
   const t = sh.getRange(2, 5, n - 1, 1).getValues(), now = Date.now();
-  for (let i = t.length - 1; i >= 0; i--) if (now - Number(t[i][0]) > BK_TTL_MS) sh.deleteRow(i + 2);
+  for (let i = t.length - 1; i >= 0; i--) if (now - Number(t[i][0]) > (ttl || BK_TTL_MS)) sh.deleteRow(i + 2);
 }
+// ---- 자동 백업 v2(암호화): 게임이 복구 코드로 기록을 잠가서(AES-GCM) 올립니다. 서버에는 코드가 오지 않고,
+// 코드로 계산한 확인용 번호도 한 번 더 해시해서 저장하므로 시트만 봐서는 내용을 읽거나 기록을 받을 수 없습니다.
+// backup2: 최신 한 벌 · history2: 이전 기록(하루에 한 벌, 최대 7벌, 30일)
+const B2_MAX_LEN = 45000, H2_KEEP = 7, H2_GAP_MS = 24 * 60 * 60 * 1000, H2_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+function b2Sheet_(name, head) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.getRange('A:B').setNumberFormat('@'); sh.getRange('D:D').setNumberFormat(name === 'backup2' ? '@' : '0'); sh.appendRow(head); }
+  return sh;
+}
+const b2Main_ = () => b2Sheet_('backup2', ['idHash', 'data', 'rev', 'dev', 'updatedAt']);
+const b2Hist_ = () => b2Sheet_('history2', ['idHash', 'data', 'rev', 'at', 'savedAt']);
+function b2Hash_(id) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, id).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
+function h2Rows_(sh, key) {   // 이 사람의 이전 기록이 있는 줄 번호들(오래된 것부터)
+  const n = sh.getLastRow(); if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, 1).getValues().map((v, i) => String(v[0]) === key ? i + 2 : 0).filter(Boolean);
+}
+function backup2_(req) {
+  if (!/^[0-9a-f]{32}$/.test(String(req.id || ''))) return { ok: false, err: 'bad' };
+  const key = b2Hash_(req.id), sh = b2Main_(), row = bkFind_(sh, key), cur = row ? sh.getRange(row, 1, 1, 5).getValues()[0] : null;
+  if (req.kind === 'b2get') return cur ? { ok: true, data: String(cur[1]), rev: Number(cur[2]), at: Number(cur[4]) } : { ok: false, err: 'notfound' };
+  const hs = b2Hist_();
+  if (req.kind === 'b2hist') return { ok: true, list: h2Rows_(hs, key).map(i => hs.getRange(i, 1, 1, 5).getValues()[0]).map(v => ({ data: String(v[1]), rev: Number(v[2]), at: Number(v[3]) })) };
+  const dev = String(req.dev || '').replace(/[^0-9a-f]/g, '').slice(0, 16), now = Date.now();
+  const mine = !cur || (dev && String(cur[3]) === dev) || Number(cur[2]) === Number(req.rev);
+  if (req.kind === 'b2del') { if (mine) { if (row) sh.deleteRow(row); for (const i of h2Rows_(hs, key).reverse()) hs.deleteRow(i); } return { ok: true }; }
+  const data = String(req.data || '');
+  if (!dev || data.length > B2_MAX_LEN || !/^CH2:[A-Za-z0-9+\/=]+$/.test(data)) return { ok: false, err: 'bad' };
+  if (!mine) return { ok: false, err: 'conflict' };
+  if (!row && sh.getLastRow() - 1 >= BK_MAX_ROWS) return { ok: false, err: 'full' };
+  if (cur) {   // 덮어쓰기 전에 이전 기록 남기기: 하루에 한 번, 또는 다른 기기의 기록을 덮거나 게임이 요청(snap)할 때
+    const h = h2Rows_(hs, key), last = h.length ? Number(hs.getRange(h[h.length - 1], 5, 1, 1).getValues()[0][0]) : 0;
+    if (!last || now - last >= H2_GAP_MS || String(cur[3]) !== dev || req.snap) {
+      hs.appendRow([key, String(cur[1]), Number(cur[2]), Number(cur[4]), now]);
+      for (const i of h.slice(0, Math.max(0, h.length + 1 - H2_KEEP)).reverse()) hs.deleteRow(i);
+    }
+  }
+  const rev = (cur ? Number(cur[2]) : Math.max(0, Math.floor(Number(req.rev)) || 0)) + 1, line = [key, data, rev, dev, now];
+  if (row) sh.getRange(row, 1, 1, 5).setValues([line]); else sh.appendRow(line);
+  return { ok: true, rev: rev };
+}
+// ---- 자동 백업 v1(1.1.36~1.1.38, 암호화 전): 새 게임이 v2 로 옮기면서 지웁니다.
 // bput: 올리기 · bget: 되찾기 · bdel: 지우기.
 // rev 는 올릴 때마다 1씩 늘어납니다. 다른 기기가 그 사이에 올렸으면(rev 도 dev 도 다르면) 덮어쓰지 않고 conflict 를 돌려줍니다.
 function backup_(req) {
@@ -97,6 +139,7 @@ function doPost(e) {
   try { lock.waitLock(8000); } catch (err) { return out_({ ok: false, err: 'busy' }); }
   try {
     let req; try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, err: 'bad' }); }
+    if (/^b2(put|get|del|hist)$/.test(req.kind)) return out_(backup2_(req));
     if (req.kind === 'bput' || req.kind === 'bget' || req.kind === 'bdel') return out_(backup_(req));
     const sh = sheet_(); purge_(sh);
     if (req.kind === 'xput') {
@@ -124,7 +167,7 @@ function doPost(e) {
     return out_({ ok: false, err: 'bad' });
   } finally { lock.releaseLock(); }
 }
-function doGet() { return out_({ ok: true, what: 'canyonhold-xfer', backup: 1 }); }
+function doGet() { return out_({ ok: true, what: 'canyonhold-xfer', backup: 2 }); }
 
 // 한 번만 실행: 1시간마다 오래된 기록을 지우는 정리 작업을 만듭니다.
 function setup() {
@@ -132,4 +175,4 @@ function setup() {
   ScriptApp.newTrigger('cleanup').timeBased().everyHours(1).create();
   sheet_();
 }
-function cleanup() { const lock = LockService.getScriptLock(); lock.waitLock(8000); try { purge_(sheet_()); bkPurge_(bkSheet_()); } finally { lock.releaseLock(); } }
+function cleanup() { const lock = LockService.getScriptLock(); lock.waitLock(8000); try { purge_(sheet_()); bkPurge_(bkSheet_()); bkPurge_(b2Main_()); bkPurge_(b2Hist_(), H2_TTL_MS); } finally { lock.releaseLock(); } }
