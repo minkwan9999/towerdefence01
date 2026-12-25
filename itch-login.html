@@ -1,23 +1,34 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>협곡 방어전 로그인 시험</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1714;color:#efe9d8;font:17px/1.6 system-ui,sans-serif}main{max-width:340px;padding:24px;text-align:center}button{font:inherit;font-weight:700;padding:12px 24px;border:0;border-radius:8px;background:#e4b44a;color:#1a1a12}small{color:#9fb0a6}</style></head>
-<body><main><h2 id="t">잠시만요…</h2><p id="m"></p><button id="b" hidden>이 창 닫기</button><p><small id="d"></small></p></main>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>협곡 방어전 · Canyon Hold</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1714;color:#efe9d8;font:17px/1.6 system-ui,sans-serif}main{max-width:340px;padding:24px;text-align:center}button{font:inherit;font-weight:700;padding:12px 24px;border:0;border-radius:8px;background:#e4b44a;color:#1a1a12}</style></head>
+<body><main><h2 id="t">…</h2><p id="m"></p><button id="b" hidden></button></main>
 <script>
-// 1단계 시험: itch.io 로그인 창을 다녀오는지만 봅니다. 받은 확인 번호(code)는 쓰지도 저장하지도 보내지도 않으며 10분 뒤 만료됩니다.
+// 게임이 여는 itch.io 로그인 창. ?go=1 로 열리면 itch.io 로 보내고, 돌아온 확인 번호를 게임 서버에 넘겨 로그인 표를 받은 뒤 게임 창에만 전달합니다.
 const CLIENT_ID = 'ea39c0b88b8ea7fb1353389048db7bc7', AUTH = 'https://itch.io/user/oauth', GAME = 'https://html-classic.itch.zone', KEY = 'canyonhold.ilogin';
+const SERVER = 'https://script.google.com/macros/s/AKfycbyMxb5UfZRtqL7FsQtJLR8i15vogfDuMQ1nK2FaRcBALZoM3ezWEUCmmoL36YdsyAH0cw/exec';
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), here = location.origin + location.pathname;
+let s = null; try { s = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* 처음 열림 */ }
+const en = (q.get('lang') || (s && s.lang)) === 'en', L = (k, e) => en ? e : k; document.documentElement.lang = en ? 'en' : 'ko';
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), rnd = () => b64(crypto.getRandomValues(new Uint8Array(32)));
-const show = (t, m, d) => { $('t').textContent = t; $('m').textContent = m; $('d').textContent = d || ''; };
-$('b').onclick = () => { window.close(); setTimeout(() => { $('m').textContent = '창이 닫히지 않으면 이 탭을 직접 닫고 게임 탭으로 돌아가 주세요.'; }, 400); };
+const show = (t, m, btn) => { $('t').textContent = t; $('m').textContent = m || ''; $('b').hidden = !btn; };
+const tell = o => { try { if (window.opener) { window.opener.postMessage(Object.assign({ canyonLogin: 1 }, o), GAME); return true; } } catch (e) { /* 연결 끊김 */ } return false; };
+$('b').textContent = L('이 창 닫기', 'Close this window');
+$('b').onclick = () => { window.close(); setTimeout(() => { $('m').textContent = L('창이 닫히지 않으면 이 탭을 직접 닫고 게임 탭으로 돌아가 주세요.', 'If it stays open, close this tab yourself and go back to the game tab.'); }, 400); };
+const fail = (err, t, m) => { tell({ err }); show(t, m || L('게임으로 돌아가 다시 시도해 주세요.', 'Go back to the game and try again.'), true); };
 (async () => {
   if (q.has('go')) {
-    const state = rnd(), verifier = rnd(); sessionStorage.setItem(KEY, JSON.stringify({ state, verifier }));
+    const state = rnd(), verifier = rnd(); show(L('itch.io로 이동 중…', 'Opening itch.io…')); sessionStorage.setItem(KEY, JSON.stringify({ state, verifier, lang: en ? 'en' : 'ko' }));
     const ch = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
     location.replace(AUTH + '?' + new URLSearchParams({ client_id: CLIENT_ID, scope: 'profile:me', response_type: 'code', redirect_uri: here, state, code_challenge: ch, code_challenge_method: 'S256' })); return;
   }
-  let s = null; try { s = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* 아래에서 처리 */ } sessionStorage.removeItem(KEY);
-  const code = q.get('code'), same = !!s && s.state === q.get('state'), err = q.get('error'); history.replaceState(null, '', here); $('b').hidden = false;
-  const ok = !!code && same; let link = false; try { if (window.opener) { window.opener.postMessage({ canyonLogin: ok }, GAME); link = true; } } catch (e) { /* 연결 끊김 */ }
-  show(ok ? '로그인 확인 성공!' : err ? '로그인을 취소했어요' : '로그인을 확인하지 못했어요', '게임 창으로 돌아가 주세요.', '확인 번호 ' + (code ? '받음' : '없음') + ' · 짝 확인 ' + (same ? '맞음' : '안 맞음') + ' · 게임 창 연결 ' + (link ? '있음' : '끊김'));
-})().catch(e => show('오류', String(e.message || e)));
+  sessionStorage.removeItem(KEY); const code = q.get('code'), err = q.get('error'), same = !!s && !!s.state && s.state === q.get('state'); history.replaceState(null, '', here);
+  if (err && same) { fail('cancel', L('로그인을 취소했어요', 'Sign-in cancelled')); return; }
+  if (!code || !same) { fail('login', L('로그인을 확인하지 못했어요', 'Could not confirm the sign-in')); return; }
+  if (!window.opener) { show(L('한 번만 더 눌러 주세요', 'One more tap needed'), L('itch.io 로그인은 됐지만 게임 창과 연결이 끊겼어요. 게임으로 돌아가 로그인 버튼을 한 번 더 눌러 주세요.', 'You are signed in to itch.io, but this window lost the game. Go back and tap the sign-in button once more.'), true); return; }
+  show(L('확인하는 중…', 'Checking…'), L('이 창을 닫지 말고 잠시만 기다려 주세요.', 'Please keep this window open for a moment.'));
+  let r = null; try { r = await (await fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'alogin', code, verifier: s.verifier }) })).json(); } catch (e) { /* 아래에서 처리 */ }
+  if (!r || !r.ok || !r.tok) { fail(r && r.err || 'net', L('서버와 연결하지 못했어요', 'Could not reach the server')); return; }
+  if (!tell({ tok: r.tok })) { fail('lost', L('게임 창을 찾지 못했어요', 'Could not find the game window')); return; }
+  show(L('로그인했어요!', 'Signed in!'), L('게임으로 돌아가 주세요.', 'You can go back to the game.'), true); setTimeout(() => window.close(), 1200);
+})().catch(() => fail('login', L('로그인을 확인하지 못했어요', 'Could not confirm the sign-in')));
 </script></body></html>
