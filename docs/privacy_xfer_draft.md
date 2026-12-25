@@ -26,3 +26,6 @@ Each time you use this feature, one row is added to a separate sheet with the ti
 
 - 함께 고칠 곳: 2항(보관 기간), 3항(저장 위치), 4항("기기 안에만 저장" 예외에 라.를 추가), 변경 이력.
 - 스토어: 구글 플레이 「데이터 보안」 답변을 다시 확인해야 합니다.
+
+---
+2026-12-26: 자동 백업 암호화·이전 기록 문구는 승인받아 privacy.html 에 바로 반영했습니다(위 라. 초안은 이전 방식).
