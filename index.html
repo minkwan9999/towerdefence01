@@ -5957,7 +5957,7 @@ function update(dt) {
     if (MAP.fort && S.wave >= MAX_WAVE) { S.wave--; S.fortLoop = true; }   // 본성을 부술 때까지 마지막 웨이브가 반복
     S.waveActive = false;
     const bonus = 20 + S.wave * 3; S.gold += bonus; S.goldEarned += bonus;
-    if (!S.chal && !S.rush) scrapDrop(clearedW);   // 폐부품
+    if (!S.chal) scrapDrop(clearedW);   // 폐부품
     if (S.wave < MAX_WAVE) S.banner = { txt: tr('✅ 웨이브 {w} 방어 성공! 보너스 +{b}', { w: clearedW, b: bonus }), col: '#7fe08a', t: 2.6 };   // 클리어 알림 띠(마지막 웨이브는 승리 화면이 대신함)
     SND.clear();
     onWaveCleared();
@@ -6009,7 +6009,7 @@ function endGame(won) {
 // 🔩 폐부품: 웨이브를 막을 때마다 얻고(보스 웨이브 5개), 로비 상점의 상자를 여는 데 씁니다. 도전 모드는 제외.
 const DICE = { cost: 5, faces: [['ap', 1], ['aff', 2], ['scrap', 3], ['ap', 3], ['aff', 4], ['ap', 8, 'again']] };   // 눈 1~6의 보상 [종류, 양, 보너스]
 function scrapDrop(w) {
-  const n = isBossWave(w, S.diff) ? 5 : (Math.random() < .3 ? 2 : 1);
+  const n = (S.rush ? w >= MAX_WAVE : isBossWave(w, S.diff)) ? 5 : (Math.random() < .3 ? 2 : 1);
   prog.scrap += n; S.scrapGot = (S.scrapGot | 0) + n; saveProg();
   const g = PTS[PTS.length - 1] || PTS[0]; floatText(g.x, g.y - 34, '🔩 +' + n, '#c9d3dc');
 }
@@ -7090,7 +7090,7 @@ function lockToast(msg) {
   let t = document.getElementById('lockToast'); if (!t) { t = document.createElement('div'); t.id = 'lockToast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.textContent = '🔒 ' + msg; t.classList.add('on'); clearTimeout(lockToast.h); lockToast.h = setTimeout(() => t.classList.remove('on'), 2600);
 }
-function renderLobby() {
+function renderLobby() { rushTopUp();
   $('verTag').textContent = 'v ' + (FEEDBACK.vname ? FEEDBACK.vname + ' · ' : '') + FEEDBACK.ver;   // 빌드가 vname(예: 1.1.9)을 찍어 주면 번호도 함께 보입니다
   lobbyBg();
   advRenderStash();
@@ -13466,12 +13466,13 @@ const RUSH = {
   leak: 2, leakMax: 8, need: 25, combo: 2.6, cut: 1.15, fall: .26, sweep: 1.25,
   bomb: { r: 82, dmg: 1, wait: .13 }, intro: 2.3,   // 폭탄차: 반경 안의 적에게 자기 체력만큼 피해. 잠깐 뒤에 터져서 차례로 이어짐
 };
+// ap: 첫 클리어 전공 · again: 다시 클리어 · old: 1.1.47까지의 첫 클리어 전공(차액 지급용). 1분에 4 남짓으로 맞춤(기본 하드 정도)
 // 손타워까지 쓰는 것을 기준으로 맞춘 난이도. spd: 적 속도 · brute/bw: 덤프트럭이 몇 대마다·몇 웨이브부터 · tough: 종류별 체력 추가 배수
 // 단계별 설정. n: 웨이브마다 적 수 · hp/grow: 적 체력 배수와 웨이브마다 늘어나는 배수 · min: 메뉴에 적는 시간(분)
 const RUSH_ST = [
-  { n: [26, 38, 50, 62, 74], hp: 6, grow: 1.48, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, min: 5, bomb: 12, ap: 15, again: 5, night: '#5a68ac' },
-  { n: [27, 36, 45, 54, 62, 56], hp: 10, grow: 1.4, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, bomb: 12, min: 8, ap: 30, again: 8, night: '#7358b4', boss: 'rchief' },
-  { n: [26, 34, 42, 49, 56, 62, 54], hp: 15, grow: 1.4, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, bomb: 12, min: 12, ap: 50, again: 12, night: '#9c5278', boss: 'rloco' },
+  { n: [26, 38, 50, 62, 74], hp: 6, grow: 1.48, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, min: 5, bomb: 12, ap: 40, again: 20, old: 15, night: '#5a68ac' },
+  { n: [27, 36, 45, 54, 62, 56], hp: 10, grow: 1.4, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, bomb: 12, min: 8, ap: 70, again: 35, old: 30, night: '#7358b4', boss: 'rchief' },
+  { n: [26, 34, 42, 49, 56, 62, 54], hp: 15, grow: 1.4, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, bomb: 12, min: 12, ap: 100, again: 50, old: 50, night: '#9c5278', boss: 'rloco' },
 ];
 const rushSt = () => RUSH_ST[(S.rush || 1) - 1];
 // 폭주 전용 적: 폭탄차(2단계부터) · 황금 수송차(3단계) · 단계 보스 둘
@@ -13753,17 +13754,22 @@ $('lmSpecial').addEventListener('click', e => {
   const go = e.target.closest('[data-rush]'); if (go) startGame(0, 'special', false, { rush: +go.dataset.rush + 1 });
 });
 $('itemsBar').addEventListener('click', e => { if (e.target.closest('[data-ult]')) rushUlt(); });
-function rushEnd(won) {   // 결과: 전공은 첫 클리어 15·30·50, 다시 5·8·12(특수 모드 배율·남은 금화 보너스 없음)
+// 보상이 오르기 전에 깬 단계는 첫 클리어 차액을 한 번만 줌(p2: 새 보상으로 받았거나 차액을 받음)
+function rushTopUp() {
+  let n = 0; RUSH_ST.forEach((c, i) => { const r = prog.rec['rush' + (i + 1)]; if (r && r.clears > 0 && !r.p2) { r.p2 = 1; n += c.ap - c.old; } }); if (!n) return;
+  prog.ap += n; saveProg();
+}
+function rushEnd(won) {   // 결과: 전공은 RUSH_ST의 ap·again(특수 모드 배율·남은 금화 보너스 없음)
   const rk = 'rush' + S.rush, first = !((prog.rec[rk] || {}).clears), rec = prog.rec[rk] = prog.rec[rk] || { plays: 0, clears: 0, best: null, hit: 0 }; rec.plays++; rec.hit = Math.max(rec.hit | 0, RX.best);
   const cf = rushSt(), nx = won && first && S.rush < RUSH_ST.length, full = first ? cf.ap : cf.again, part = Math.max(0, S.wave - (S.waveActive ? 1 : 0)) / MAX_WAVE, ap = won ? full : Math.floor(cf.again * part * LOSE_AP); prog.ap += ap;
-  rushIntroOff(); if (won) { rec.clears++; if (nx) rushSel = S.rush; if (rec.best == null || S.time < rec.best) rec.best = S.time; }
+  rushIntroOff(); if (won) { rec.clears++; if (first) rec.p2 = 1; if (nx) rushSel = S.rush; if (rec.best == null || S.time < rec.best) rec.best = S.time; }
   { const P = curP(), ga = won ? AFF_CLEAR : AFF_LOSE; S.affGain = P ? { name: P.name, amt: ga } : null; if (P) prog.aff[P.id] = Math.round((affOf(P) + ga) * 10) / 10; }
   saveProg(); if (window.__bkEnd) window.__bkEnd(ap);
   $('ovEyebrow').textContent = '🎆 ' + tr('폭주') + ' · ' + tr('{n}단계', { n: S.rush }) + tr(won ? ' · 클리어' : ' · 전투 종료');
   $('ovTitle').textContent = won ? tr('전공 +{n}', { n: ap }) : tr('성문이 무너졌습니다');
   $('ovText').textContent = won ? tr('클리어 시간 {t}', { t: mmss(S.time) }) : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (ap ? ' ' + tr('버틴 보상: 전공 +{n}', { n: ap }) : '');
   $('ovNote').textContent = tr('보유 전공 {n}', { n: prog.ap }); $('ovApTip').hidden = true;
-  const box = $('ovReward'); box.hidden = false; box.innerHTML = `<div class="rw" style="animation-delay:.1s,.6s"><span>${tr('한 방 최고')}</span><span class="gold">${RX.best ? tr('{n}대', { n: RX.best }) : '—'}</span></div>` + (nx ? `<div class="rw sub solo" style="animation-delay:.3s,.8s"><span>🎆 ${tr('폭주 {n}가 열렸어요!', { n: tr('{n}단계', { n: S.rush + 1 }) })}</span></div>` : '') + (S.affGain ? `<div class="rw sub solo" style="animation-delay:.35s,.9s"><span>💗 ${tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name })}</span></div>` : '');
+  const box = $('ovReward'); box.hidden = false; box.innerHTML = `<div class="rw" style="animation-delay:.1s,.6s"><span>${tr('한 방 최고')}</span><span class="gold">${RX.best ? tr('{n}대', { n: RX.best }) : '—'}</span></div>` + (S.scrapGot ? `<div class="rw sub solo" style="animation-delay:.2s,.7s"><span>${ico('scrap')} ${tr('폐부품 +{n} (로비 상점 → 주사위)', { n: S.scrapGot })}</span></div>` : '') + (nx ? `<div class="rw sub solo" style="animation-delay:.3s,.8s"><span>🎆 ${tr('폭주 {n}가 열렸어요!', { n: tr('{n}단계', { n: S.rush + 1 }) })}</span></div>` : '') + (S.affGain ? `<div class="rw sub solo" style="animation-delay:.35s,.9s"><span>💗 ${tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name })}</span></div>` : '');
   $('overlay').hidden = false;
   if (won) { const vc = viewCenter(); for (let i = 0; i < 2 + rushLvl(); i++) rushBoom(vc.x + (Math.random() - .5) * 260, vc.y + (Math.random() - .5) * 260, 120, 40); }
 }
