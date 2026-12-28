@@ -1179,9 +1179,10 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .lv3 .df-rays, .lv4 .df-rays { animation: dfRays 3s linear both; } @keyframes dfRays { 0% { opacity: 0; transform: scale(1); } 10% { opacity: 1; transform: scale(3) rotate(4deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(3) rotate(40deg); } }
 #diceFx::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; } #diceFx.lv2::after { animation: dfFlash .3s ease-out; } #diceFx.lv3::after, #diceFx.lv4::after { animation: dfFlash .5s ease-out; } @keyframes dfFlash { 0% { opacity: .55; } 100% { opacity: 0; } }
 .df-foot { position: absolute; left: 12px; right: 12px; bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 14px)); display: grid; justify-items: center; gap: 4px; text-align: center; } .df-foot small { color: var(--muted); font-size: var(--fs-md); } .df-hint { font-weight: 800; font-size: var(--fs-xl); color: #fff; }
-.df-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(360px, 100%); } .df-btns .btn { min-height: 48px; }
+.df-foot .btn { min-height: 40px; padding: 6px 18px; margin-top: 8px; } .df-tap { display: grid; justify-items: center; gap: 3px; border: 0; background: none; color: #ffe08a; font: inherit; cursor: pointer; padding: 4px 12px; animation: dfPulse .8s ease-in-out infinite alternate; } .df-tap b { font-size: var(--fs-xl); font-weight: 800; } [data-df="again"], [data-box="open"] { touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.df-hint.tip { color: #ffe08a; animation: bxPop .3s cubic-bezier(.2, 1.6, .4, 1) both; }
 .df-loot { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; display: grid; place-items: center; font-size: 22px; line-height: 1; color: #c2a6ff; pointer-events: none; } .df-loot .ico { width: 22px; height: 22px; }
-@media (max-height: 480px) { #diceFx.fly .df-goal { opacity: 0; } .df-goal { top: 14px; left: 230px; right: 80px; } #diceFx.hot .df-goal, .df-goal { font-size: var(--fs-md); } .df-out { gap: 0; } .df-rew { font-size: 28px; } .lv3 .df-rew, .lv4 .df-rew { font-size: 32px; } .df-tier { font-size: 28px; } .legend .df-tier { font-size: 38px; } .df-foot { bottom: max(12px, env(safe-area-inset-bottom, 0px)); } }
+@media (max-height: 480px) { #diceFx.fly .df-goal { opacity: 0; } .df-foot .btn { position: absolute; right: 4px; bottom: 0; margin: 0; } .df-tap { padding: 0 12px; gap: 0; line-height: 1.2; } .df-goal { top: 14px; left: 230px; right: 80px; } #diceFx.hot .df-goal, .df-goal { font-size: var(--fs-md); } .df-out { gap: 0; } .df-rew { font-size: 28px; } .lv3 .df-rew, .lv4 .df-rew { font-size: 32px; } .df-tier { font-size: 28px; } .legend .df-tier { font-size: 38px; } .df-foot { bottom: max(12px, env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { #diceFx, #diceFx *, #diceFx::after { animation: none !important; } .lv3 .df-rays, .lv4 .df-rays { opacity: .6; transform: scale(3); } }
 .bx-stage { --ch: 32px; min-height: 128px; padding: 6px 0 22px; } .bx-stage .cf { padding: 13%; border-radius: 16%; } .bx-stage .cf b { width: 62%; height: 62%; } .bx-stage .bx-shadow { bottom: 6px; width: 74px; height: 12px; z-index: -1; }
 /* 무기 해금 연출: 지도 가운데 큰 문구 + 무기 그림 + 반짝이, 카드 번쩍임, 전공 −N */
@@ -1948,7 +1949,7 @@ function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dheld: p.dheld ? 1 : 0, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -6038,7 +6039,7 @@ function renderBoxShop(res) {
   const el = $('boxShop'); if (!el) return;
   const free = !!prog.dfree, can = diceCan() && !boxBusy;
   const msg = !res && !diceCan() ? tr('웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.', { n: DICE.cost }) : '';
-  el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && res.again && free ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
+  el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && res.again && free ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('꾹 누르면 더 세게 던져요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
     <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
     <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>
     ${(prog.dhist && prog.dhist.length) ? `<div class="bx-hist">${prog.dhist.map((f, i) => `<span class="${prog.dhist.length > 1 && prog.dhist[0] === prog.dhist[1] ? 'same' : ''}"><small>${tr(i ? '그 전' : '직전')}</small><b>${DIE_CH[f]}</b></span>`).join('')}</div>` : ''}
@@ -6049,9 +6050,9 @@ const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5
 const CUBE_ROT = [[90, 0], [0, 0], [0, -90], [0, 90], [180, 0], [-90, 0]];   // 눈 i+1이 위에 오도록 돌리는 각도(x, z)
 function cubeRot(face, ax, ay) { const r = CUBE_ROT[face]; return 'rotateX(' + (r[0] + (ax || 0)) + 'deg) rotateY(' + (ay || 0) + 'deg) rotateZ(' + r[1] + 'deg)'; }
 // 🎲 화면 전체를 쓰는 주사위 던지기: 누르고 있으면 힘이 모이고, 놓으면 날아가 튕긴 뒤 모서리에서 버티다 넘어짐. 결과는 놓는 순간 rollDice()가 정하고, 힘·방향은 보이는 모습만 바꿈.
-if (IS_EN) Object.assign(EN, { '누르고 있다가 놓으면 던져요': 'Hold, then let go to throw', '세게 던져도 확률은 같아요': 'Throwing harder does not change the odds', '직전 {d} · 또 나오면 희귀! 보상 ×2': 'Last {d} · Same again = Rare! ×2', '{d} 2번 연속! 또 나오면 전설! 보상 ×5': '{d} twice! Same again = Legendary! ×5', '무료로 한 번 더!': 'Free extra roll!', '연속이 끊겼어요': 'Streak broken', '눌러서 건너뛰기': 'Tap to skip', '폐부품이 모자라요': 'Not enough scrap', '폐부품 {n}개를 써요': 'Costs {n} scrap', '그만하기': 'Done' });
+if (IS_EN) Object.assign(EN, { '꾹 누르면 더 세게 던져요': 'Hold to throw harder', '누르고 있다가 놓으면 던져요': 'Hold, then let go to throw', '세게 던져도 확률은 같아요': 'Throwing harder does not change the odds', '직전 {d} · 또 나오면 희귀! 보상 ×2': 'Last {d} · Same again = Rare! ×2', '{d} 2번 연속! 또 나오면 전설! 보상 ×5': '{d} twice! Same again = Legendary! ×5', '무료로 한 번 더!': 'Free extra roll!', '연속이 끊겼어요': 'Streak broken', '꾹 누르고 있으면 더 세게 던져요!': 'Press and hold to throw harder!', '꾹 누르면 세게': 'Hold = harder', '화면을 누르면 또 던져요': 'Tap anywhere to roll again', '눌러서 건너뛰기': 'Tap to skip', '폐부품이 모자라요': 'Not enough scrap', '폐부품 {n}개를 써요': 'Costs {n} scrap', '그만하기': 'Done' });
 let dfx = null;
-function diceOpen() {
+function diceOpen(ev) {   // ev: 굴리기 버튼을 누른 그 손가락. 이어서 힘을 모으고 놓으면 던짐(한 번 터치). 없으면(키보드) 바로 던짐
   if (dfx || boxBusy || !diceCan()) return;
   const el = document.createElement('div'), D = dfx = { el, st: '', parts: [], raf: 0, last: 0, shake: 0, pw: 0, r: null, tm: 0, face: prog.dhist && prog.dhist.length ? prog.dhist[0] : 5, ax: 0, ay: 0 };
   el.id = 'diceFx'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tr('주사위'));
@@ -6072,7 +6073,7 @@ function diceOpen() {
   }
   function put(x, y, h, sc) {   // 바닥 위치 (x, y), 높이 h. 기울어진 만큼 중심이 들려 바닥에 박히지 않게 함
     const S = D.S, a = D.ax * Math.PI / 180, lift = S / 2 * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)) - 1);
-    D.x = x; D.y = y; const hh = h + lift;
+    D.x = x; D.y = y; const hh = D.hh = h + lift;
     die.style.transform = `translate(${x - S / 2}px, ${y - S / 2 - hh}px) scale(${sc * (1 + hh / 700)})`;
     sh.style.transform = `translate(${x - S * .6}px, ${y + S * .5}px) scale(${Math.max(.45, 1 - hh / 320)})`; sh.style.opacity = Math.max(.25, 1 - hh / 260);
     cube.style.transform = cubeRot(D.face, D.ax, D.ay);
@@ -6083,20 +6084,27 @@ function diceOpen() {
   function ember(dt) { D.em = (D.em || 0) + dt * 46 * few; while (D.em > 1) { D.em--; D.parts.push({ x: D.x + (Math.random() - .5) * D.S * 1.3, y: D.y + D.S * .45, vx: (Math.random() - .5) * 40, vy: -90 - Math.random() * 130, g: -60, t: 0, l: .5 + Math.random() * .5, s: 4 + Math.random() * 7, c: ['#ff5a2a', '#ff8a3c', '#ffd25a'][Math.random() * 3 | 0] }); } }
   function wake() { if (!D.raf && live()) { D.last = performance.now(); D.raf = requestAnimationFrame(frame); } }
   function frame(now) {
-    D.raf = 0; if (!live()) return; const dt = Math.min(.05, Math.max(0, (now - D.last) / 1000)); D.last = now;
-    const fire = D.hot && !reduceMotion && (D.st === 'ready' || D.st === 'hold' || D.st === 'fly');
+    D.raf = 0; if (!live()) return; const dt = Math.min(.12, Math.max(0, (now - D.last) / 1000)); D.last = Math.max(D.last, now);
+    const fire = D.hot && !reduceMotion && (D.st === 'ready' || D.st === 'hold' || D.st === 'wind' || D.st === 'fly');
     if (D.st === 'hold') {
       D.pw = Math.min(1, D.pw + dt / .9); const j = reduceMotion ? 0 : 2 + D.pw * 9; D.ax = (Math.random() - .5) * j * 2.4; D.ay = (Math.random() - .5) * j * 2.4;
       put(D.cx + (Math.random() - .5) * j, D.cy + (Math.random() - .5) * j, 0, 1 + D.pw * .14); aura.style.opacity = D.pw;
-      if ((D.rt = (D.rt || 0) - dt) <= 0) { D.rt = .1 - D.pw * .05; snd('dtick', D.pw); if (D.pw >= 1 && !D.full) { D.full = true; buzz(20); } }
+      if ((D.rt = (D.rt || 0) - dt) <= 0) { D.rt = .1 - D.pw * .05; snd('dtick', D.pw); }
+      if (D.pw >= 1 && !D.full) { D.full = true; buzz(30); snd('ding'); burst(D.cx, D.cy, 24, ['#ffd25a', '#fff1b8'], 330, 0, .5, 7); }
+    } else if (D.st === 'wind') {   // 톡 눌렀을 때: 빛이 번쩍 모였다가 바로 날아감
+      D.pw = Math.min(.5, D.pw + dt * 1.8); const j = 4 + D.pw * 12; D.ax = (Math.random() - .5) * j * 2.4; D.ay = (Math.random() - .5) * j * 2.4; put(D.cx, D.cy, 0, 1 - D.pw * .24); aura.style.opacity = D.pw * 2; if (D.pw >= .5) toss();
     } else if (D.st === 'fly') fly(dt);
     if (fire) ember(dt);
     if (D.shake > 0) { D.shake = Math.max(0, D.shake - dt * 34); el.style.setProperty('--sx', (Math.random() - .5) * D.shake + 'px'); el.style.setProperty('--sy', (Math.random() - .5) * D.shake + 'px'); }
     g.clearRect(0, 0, D.W, D.H);
+    if (D.st === 'hold') {   // 힘 게이지: 주사위 둘레가 차오르고 가득 차면 밝게 맥박침
+      const R = D.S * 1.15, a = -Math.PI / 2; g.lineCap = 'round'; g.lineWidth = Math.max(6, D.S * .08); g.strokeStyle = 'rgba(255, 255, 255, .16)'; g.beginPath(); g.arc(D.cx, D.cy, R, 0, 6.2832); g.stroke();
+      g.strokeStyle = D.full ? (now % 240 < 120 ? '#fff6d0' : '#ffd25a') : D.pw > .5 ? '#ffb13c' : '#e2b54a'; g.beginPath(); g.arc(D.cx, D.cy, R, a, a + 6.2832 * D.pw); g.stroke();
+    }
     D.parts = D.parts.filter(p => (p.t += dt) < p.l);
     for (const p of D.parts) { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; const k = 1 - p.t / p.l, s = p.s * k; g.globalAlpha = k; g.fillStyle = p.c; g.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
     g.globalAlpha = 1;
-    if (D.st === 'hold' || D.st === 'fly' || fire || D.shake > 0 || D.parts.length) wake();
+    if (!D.raf && (D.st === 'hold' || D.st === 'wind' || D.st === 'fly' || fire || D.shake > 0 || D.parts.length)) D.raf = requestAnimationFrame(frame);   // D.last는 그대로 둬야 그리는 데 걸린 시간까지 흐름(느린 폰에서 슬로모션 방지)
   }
   // ---- 단계: 준비 → 힘 모으기 → 날아감 → 결과 ----
   function ready() {
@@ -6109,10 +6117,14 @@ function diceOpen() {
   function hold() { if (D.st !== 'ready') return; D.st = 'hold'; el.classList.remove('ready'); wake(); }
   function cancel() { if (D.st === 'hold') ready(); }   // 전화·알림 등으로 끊기면 던지지 않음(폐부품을 쓰지 않음)
   function launch(dir) {
-    if (D.st !== 'hold') return;
+    if (D.st !== 'hold') return; D.dir = dir; D.tap = D.pw < .45;
+    if (D.tap && !reduceMotion) { D.st = 'wind'; D.last = performance.now(); snd('dtick', 1); wake(); } else toss();
+  }
+  function toss() {
+    const dir = D.dir; if (!D.tap) prog.dheld = 1;   // 꾹 눌러 던져 봤으면 안내는 그만
     const r = D.r = rollDice(); if (!r) { close(); return; }
     boxBusy = true; D.st = 'fly'; D.face = r.face; el.classList.add('fly'); cnt('scrap').textContent = (prog.scrap || 0) - (r.kind === 'scrap' ? r.amt : 0);
-    q('.df-foot').innerHTML = `<small>${tr('눌러서 건너뛰기')}</small>`;
+    q('.df-foot').innerHTML = (D.tap && !prog.dheld ? `<div class="df-hint tip">${tr('꾹 누르고 있으면 더 세게 던져요!')}</div>` : '') + `<small>${tr('눌러서 건너뛰기')}</small>`;
     if (reduceMotion) { land(); return; }
     const S = D.S, W = D.W, H = D.H, k = dir || (Math.random() < .5 ? -1 : 1), edge = Math.min(W / 2 - S * .8, 330), p = D.pw, hk = Math.min(1, H / 760), yT = Math.max(S * 1.2, D.cy - H * .2), yB = Math.min(H - S * 1.1, D.cy + H * .16), P = [[D.cx, D.cy, 0, 0]];
     P.push([D.cx + k * edge, yT, .3, 40 + 60 * p, 'w']);
@@ -6123,6 +6135,7 @@ function diceOpen() {
   }
   function fly(dt) {
     if (D.i < D.P.length) {
+      if (D.pw >= .8) { D.tl = (D.tl || 0) + dt * 90 * few; while (D.tl > 1) { D.tl--; D.parts.push({ x: D.x + (Math.random() - .5) * D.S * .7, y: D.y - D.hh + (Math.random() - .5) * D.S * .7, vx: 0, vy: 0, g: 60, t: 0, l: .45, s: D.S * (.12 + Math.random() * .16), c: ['#ffd25a', '#fff1b8', '#ff9d3c'][Math.random() * 3 | 0] }); } }   // 꾹 눌러 던지면 빛 꼬리
       D.t += dt; D.T = Math.min(D.dur, D.T + dt); const A = D.P[D.i - 1], B = D.P[D.i], u = Math.min(1, D.t / B[2]), q1 = Math.pow(1 - D.T / D.dur, 1.6);
       D.ax = -50 - 360 * D.turn * q1; D.ay = 360 * D.k * Math.ceil(D.turn / 2) * q1;
       put(A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, 4 * B[3] * u * (1 - u), 1);
@@ -6136,11 +6149,11 @@ function diceOpen() {
   }
   function land() {
     const r = D.r, L = r.tier === 'legend', six = r.again, lv = L ? 4 : six || r.tier ? 3 : r.face >= 3 ? 2 : 1; D.st = 'show'; D.ax = D.ay = 0; put(D.cx, D.cy, 0, 1); boxBusy = false;
-    el.className = 'show lv' + lv + (r.tier ? ' ' + r.tier : ''); q('.df-goal').innerHTML = ''; q('.df-foot').innerHTML = '';
+    el.className = 'show lv' + lv + (r.tier ? ' ' + r.tier : ''); q('.df-goal').innerHTML = ''; const tip = q('.df-hint.tip'); q('.df-foot').innerHTML = tip ? tip.outerHTML : '';
     const icon = r.kind === 'ap' ? AP_N : ico(r.kind === 'scrap' ? 'scrap' : 'heart');
     q('.df-out').innerHTML = `${r.tier ? `<div class="df-tier">${tr(L ? '전설!' : '희귀!')} ×${L ? 5 : 2}</div>` : ''}<div class="df-rew">${DIE_CH[r.face]} ${icon} +${r.amt}</div>${six ? `<div class="df-more">${tr('무료로 한 번 더!')}</div>` : D.hot && !L ? `<div class="df-more off">${tr('연속이 끊겼어요')}</div>` : ''}`;
     const gold = r.tier === 'rare' ? ['#8fd8ff', '#4db8ff', '#fff'] : ['#ffd25a', '#fff1b8', '#ff9d3c'];
-    dust(D.cx, D.cy, 1); if (lv >= 2) burst(D.cx, D.cy, [0, 0, 26, 60, 110][lv], gold, [0, 0, 260, 400, 560][lv], 90, 1, 9); D.shake = [0, 5, 9, 16, 26][lv];
+    dust(D.cx, D.cy, 1); if (lv < 3) burst(D.cx, D.cy, 60, { ap: ['#c2a6ff', '#8f6bff', '#fff'], aff: ['#ff8fb4', '#ffc2d6', '#fff'], scrap: ['#c9d3dc', '#8fa3b5', '#fff'] }[r.kind], 400, 130, 1.1, 14); if (lv >= 2) burst(D.cx, D.cy, [0, 0, 26, 60, 110][lv], gold, [0, 0, 260, 400, 560][lv], 90, 1, 9); D.shake = [0, 5, 9, 16, 26][lv];
     snd('dhit', 1); if (L) { snd('win'); snd('crash'); buzz([40, 40, 90]); } else if (lv === 3) { snd('up'); buzz([25, 30, 40]); } else { snd(lv === 2 ? 'ding' : 'item'); buzz(20); }
     wake(); loot(r); D.t0 = performance.now(); D.tm = setTimeout(next, reduceMotion ? 900 : L ? 2600 : six ? 1700 : 1100);
   }
@@ -6158,7 +6171,8 @@ function diceOpen() {
     clearTimeout(D.tm); if (!live() || D.st !== 'show') return; counts();
     if (prog.dfree) { ready(); return; }
     D.st = 'after'; const can = diceCan();
-    q('.df-foot').innerHTML = `<div class="df-btns"><button class="btn" type="button" data-df="x">${tr('그만하기')}</button><button class="btn primary" type="button" data-df="again"${can ? '' : ' disabled'}>${can ? ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기') : tr('폐부품이 모자라요')}</button></div>`;
+    D.t0 = performance.now(); el.className = 'after';
+    q('.df-foot').innerHTML = (can ? `<button class="df-tap" type="button" data-df="again"><b>${tr('화면을 누르면 또 던져요')}</b><small>${ico('scrap')} ${DICE.cost} · ${tr('꾹 누르면 세게')}</small></button>` : `<div class="df-hint">${tr('폐부품이 모자라요')}</div>`) + `<button class="btn sm" type="button" data-df="x">${tr('그만하기')}</button>`;
   }
   function skip() { if (D.st === 'fly') { D.i = 99; land(); } else if (D.st === 'show' && performance.now() - D.t0 > 350) next(); }
   function close() {
@@ -6169,17 +6183,27 @@ function diceOpen() {
     if (e.key === 'Tab') return; e.stopImmediatePropagation(); const go = e.key === ' ' || e.key === 'Enter';
     if (e.type === 'keydown' && e.key === 'Escape') { if (D.st === 'fly') skip(); else close(); return; }
     if (!go || (e.target.closest && e.target.closest('#diceFx button'))) return; e.preventDefault();
-    if (e.type === 'keyup') launch(); else if (!e.repeat) { if (D.st === 'ready') hold(); else skip(); }
+    if (e.type === 'keyup') launch(); else if (!e.repeat) { if (again()) hold(); else skip(); }
   }
-  el.addEventListener('pointerdown', e => { if (e.target.closest('button') || D.pid != null) return; e.preventDefault(); if (D.st === 'ready') { D.pid = e.pointerId; D.px = e.clientX; try { el.setPointerCapture(e.pointerId); } catch (x) { /* 무시 */ } hold(); } else skip(); });
+  // 결과 뒤에는 화면 아무 곳이나 눌러 또 던짐. 건너뛰려고 연달아 누른 손가락이 폐부품을 쓰지 않게 잠깐 기다림
+  const again = () => { if (D.st === 'after' && diceCan() && performance.now() - D.t0 > 300) ready(); return D.st === 'ready'; };
+  const grab = e => { D.pid = e.pointerId; D.px = e.clientX; try { el.setPointerCapture(e.pointerId); } catch (x) { /* 무시 */ } hold(); };
+  el.addEventListener('pointerdown', e => {
+    if (D.pid != null || e.button) return; const b = e.target.closest('button');
+    if (b && b.dataset.df !== 'again') return; e.preventDefault();
+    if (D.st === 'show' && prog.dfree) skip();   // 무료 한 번 더: 넘기는 터치로 바로 던짐
+    if (again()) grab(e); else skip();
+  });
   el.addEventListener('pointerup', e => { if (e.pointerId !== D.pid) return; D.pid = null; const dx = e.clientX - D.px; launch(Math.abs(dx) > 14 ? Math.sign(dx) : 0); });
   el.addEventListener('pointercancel', e => { if (e.pointerId === D.pid) { D.pid = null; cancel(); } });
   el.addEventListener('contextmenu', e => e.preventDefault());
-  el.addEventListener('click', e => { const b = e.target.closest('[data-df]'); if (!b) return; if (b.dataset.df === 'x') close(); else if (D.st === 'after') { ready(); el.focus({ preventScroll: true }); } });
+  el.addEventListener('click', e => { const b = e.target.closest('[data-df]'); if (!b) return; if (b.dataset.df === 'x') close(); else if (D.st === 'after' && !e.detail) { el.focus({ preventScroll: true }); ready(); hold(); launch(); } });
   window.addEventListener('resize', layout); window.addEventListener('keydown', key, true); window.addEventListener('keyup', key, true);
   $('lmShop').inert = true; layout(); ready(); el.focus({ preventScroll: true });
+  if (ev) grab(ev); else { hold(); launch(); }
 }
-document.addEventListener('click', e => { if (e.target.closest('#boxShop [data-box="open"]')) diceOpen(); });
+document.addEventListener('pointerdown', e => { if (!e.button && e.target.closest('#boxShop [data-box="open"]:not(:disabled)')) { e.preventDefault(); diceOpen(e); } });
+document.addEventListener('click', e => { if (!e.detail && e.target.closest('#boxShop [data-box="open"]')) diceOpen(); });   // 키보드·화면 낭독기
 function unlockHint() {
   const locked = ORDER.filter(k => !isUnlocked(k)).sort((a, b) => TOWERS[a].ap - TOWERS[b].ap); if (!locked.length) return '';
   const k = locked[0], d = TOWERS[k];
