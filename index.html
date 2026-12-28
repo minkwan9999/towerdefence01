@@ -1087,6 +1087,24 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
   .app.in-lobby .mode-go.locked .mi img { opacity: .8; }
 }
 .app.in-lobby .lobby-menu .menu-btn { background: linear-gradient(180deg, rgba(255, 255, 255, .04), transparent), var(--panel); border-radius: 12px; }
+@media not all and (orientation: portrait) and (max-width: 700px) {   /* 카드 안 그림이 남는 높이에 맞춰 줄어들고 글자는 항상 다 보이게 */
+  .mode-go > .mi { flex: 0 1 176px; min-height: 0; max-width: 100%; display: flex; align-items: center; justify-content: center; } .mode-go > .mi img { width: auto; max-width: 100%; height: 100%; } .mode-go > .mt { flex: none; max-width: 100%; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .mode-go { padding: 6px 10px; } .app.in-lobby .mode .mt { gap: 1px; } .app.in-lobby .mode .mt small { font-size: var(--fs-sm); line-height: 1.25; } .app.in-lobby .mode .mode-badge { position: absolute; left: 8px; top: 12px; background: var(--panel); }
+  .app.in-lobby .ver-tag { margin: 0; }
+  html:not(.ait) .app.in-lobby header .eyebrow { display: none; } html:not(.ait) .app.in-lobby header { min-height: 44px; } html:not(.ait) .app.in-lobby header h1 { margin: 0; font-size: 32px; line-height: 1.2; white-space: nowrap; }
+  html:not(.ait) .app.in-lobby > .lobby { position: static; grid-template-rows: minmax(0, 1fr) auto auto; } html:not(.ait) .app.in-lobby .lang-row { position: absolute; top: calc(6px + env(safe-area-inset-top, 0px)); right: calc(136px + max(10px, env(safe-area-inset-right, 0px))); left: calc(204px + max(10px, env(safe-area-inset-left, 0px))); height: 44px; flex-wrap: nowrap; align-items: center; justify-content: flex-end; z-index: 2; pointer-events: none; } html:not(.ait) .app.in-lobby .lang-row > * { pointer-events: auto; margin: 0; } html:not(.ait) .app.in-lobby .lang-row .bk-chip { min-width: 0; margin-right: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (orientation: portrait) and (max-width: 700px) {   /* 긴 부제가 전공 칸을 화면 밖으로 밀어내지 않게 */
+  html:not(.ait) .app.in-lobby header > div:first-child { flex: 1 1 0; min-width: 0; } html:not(.ait) .app.in-lobby header .stats { flex: none; } html:not(.ait) .app.in-lobby header .eyebrow { white-space: normal; letter-spacing: 0; font-size: clamp(9px, 2.75vw, 12px); line-height: 1.25; word-break: keep-all; text-wrap: balance; } .app.in-lobby .stat.ap { padding: 8px 13px; } html[lang="en"] .app.in-lobby .mode:not(.basic) .mt b { font-size: var(--fs-xl); }
+  @media (max-width: 350px) { html[lang="en"] .app.in-lobby header h1 { font-size: 24px; } .menu-btn { font-size: 11.5px; padding: 6px 1px; } } html[lang="en"] .app.in-lobby .mode:not(.basic) .mode-badge { top: 4px; } html[lang="en"] .app.in-lobby .mode.chal .mode-badge { right: 12px; }
+}
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 700px) { html:not(.ait) .app.in-lobby header h1 { font-size: 24px; } html[lang="en"]:not(.ait) .app.in-lobby header h1 { font-size: 20px; } html:not(.ait) .app.in-lobby .lang-row { gap: 5px; } html:not(.ait) .app.in-lobby .lang-row .btn.sm { width: 38px; height: 38px; min-width: 0; min-height: 0; } html:not(.ait) .app.in-lobby .lang-row .bk-chip { font-size: 11px; padding: 4px 8px; margin-right: 0; } html:not(.ait) .app.in-lobby .lang-row { left: calc(160px + max(10px, env(safe-area-inset-left, 0px))); } .app.in-lobby .mode .mt b { font-size: var(--fs-lg); } }
+@media (orientation: portrait) and (max-width: 700px) and (max-height: 620px) {
+  html[lang="en"] .app.in-lobby .mode:not(.basic) .mt b { font-size: var(--fs-lg); } html[lang="en"] .app.in-lobby .mode:not(.basic) .mode-badge { display: none; }
+  .app.in-lobby .mode .mi { width: 46px; height: 46px; } .app.in-lobby .mode.basic .mi { width: 88px; height: 88px; } .app.in-lobby .mode .mt { gap: 1px; } .app.in-lobby .mode .mt b { font-size: var(--fs-xl); } .app.in-lobby .mode .mt small { font-size: var(--fs-xs); line-height: 1.2; } .app.in-lobby .mode.basic .mt { gap: 3px; } .app.in-lobby .mode-cta { padding: 6px 16px; font-size: var(--fs-md); margin-top: 2px; } .app.in-lobby .mode-go { padding-top: 2px; padding-bottom: 2px; }
+}
 @keyframes modeIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes ctaPulse { 0%, 100% { transform: scale(1); box-shadow: 0 4px 0 #9a7421, 0 8px 16px rgba(0, 0, 0, .4); } 50% { transform: scale(1.05); box-shadow: 0 4px 0 #9a7421, 0 10px 22px rgba(226, 178, 74, .45); } }
 @keyframes iconBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
@@ -1212,17 +1230,13 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .sp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
 .sp-seg button { position: relative; height: 56px; border-radius: 10px; border: 2px solid var(--line); background: rgba(255,255,255,.03); color: #9aa39d; font-family: var(--f-display); font-size: 24px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0; cursor: pointer; }
 .sp-seg button i { font-style: normal; font-size: 22px; }
-.sp-seg .o.on { border-color: #c2a6ff; background: linear-gradient(180deg, rgba(194,166,255,.3), rgba(194,166,255,.08)); color: #e9deff; }
-.sp-seg .r.on { border-color: #ff8a3c; background: linear-gradient(180deg, rgba(255,110,60,.42), rgba(255,60,140,.14)); color: #fff0dc; box-shadow: 0 0 16px rgba(255,120,50,.35); }
+.sp-seg .on { border-color: #c2a6ff; background: linear-gradient(180deg, rgba(194,166,255,.3), rgba(194,166,255,.08)); color: #e9deff; }
 html[lang="en"] .sp-seg button { font-size: 18px; gap: 6px; }
 @media (max-width: 350px) { html[lang="en"] .sp-seg button { font-size: 15px; gap: 4px; padding-left: 4px; padding-right: 4px; } }
-.rush-kv dd { font-family: var(--f-body); }
 .seg-new { position: absolute; top: -8px; right: -4px; background: #ff3d6e; color: #fff; font: 800 11px/1 var(--f-body); padding: 4px 7px; border-radius: 9px; }
 .sp-pane { display: flex; flex-direction: column; gap: inherit; min-height: 0; } .sp-pane[hidden] { display: none; }
-#spOpen { gap: 8px; } #spRush { overflow-y: auto; }
-.rush-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.rush-st button { background: none; cursor: pointer; font-family: inherit; min-height: 50px; border: 2px solid var(--line); border-radius: 10px; text-align: center; padding: 12px 2px; font-weight: 800; font-size: 17px; color: #8d968f; white-space: nowrap; }
-.rush-st button:not(.on):not(.lock) { color: #e8e2d2; border-color: #56705f; } .rush-st .on { border-color: #ffb347; color: #ffd24a; background: rgba(255,160,60,.13); }
+.sp-pane { gap: 8px; }
+.diff-tabs.rush-st { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rbi { position: fixed; inset: 0; z-index: 90000; overflow: hidden; background: rgba(6,4,18,.94); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; animation: rbiIn .12s both; } .rbi.out { opacity: 0; transition: opacity .22s; pointer-events: none; }
 .rbi > *, .rbi .ray { position: absolute; pointer-events: none; }
 .rbi .bd { left: -6%; right: -6%; top: 21%; bottom: 23%; overflow: hidden; transform: skewY(-6deg); background: radial-gradient(circle at 50% 50%, #ff9a3c, #ff3d8b 45%, #3a0f5e 100%); animation: rbiBand .28s cubic-bezier(.2,.9,.3,1) both; } .rbi.b3 .bd { background: radial-gradient(circle at 50% 50%, #ffc93c, #ff3a2a 48%, #4a0a18 100%); }
@@ -1236,8 +1250,6 @@ html[lang="en"] .sp-seg button { font-size: 18px; gap: 6px; }
 @keyframes rbiIn { from { opacity: 0; } } @keyframes rbiBand { from { transform: skewY(-6deg) scaleY(0); } } @keyframes rbiSpin { to { transform: rotate(360deg); } } @keyframes rbiSlam { from { transform: translate(-160%, -30%) scale(1.5); } } @keyframes rbiPop { from { transform: translateX(-50%) scale(2.2); opacity: 0; } } @keyframes rbiFw { from { transform: scale(.05); opacity: 1; } 60% { opacity: 1; } to { transform: scale(1); opacity: 0; } }
 @media (max-height: 560px) { .rbi .bi, .rbi.b3 .bi { width: min(60vw, 78vh); } .rbi .bd { top: 8%; bottom: 8%; } .rbi .hz.a { top: calc(8% - 18px); } .rbi .hz.b { bottom: calc(8% - 18px); } .rbi .t1 { top: 9%; width: 44vw; } .rbi .t2 { top: 62%; width: min(62vw, 80vh); } }
 @media (prefers-reduced-motion: reduce) { .rbi, .rbi * { animation: none !important; } }
-.rush-kv { margin: 10px 2px; font-size: 15px; row-gap: 5px; }
-.btn.rush-go { width: 100%; min-height: 52px; font-size: 18px; font-weight: 800; }
 .ultbtn { position: relative; flex: 4.2 1 0 !important; min-width: 0; min-height: 44px; overflow: hidden; border-radius: 10px; border: 2px solid #6d5a8c; background: linear-gradient(90deg, #7a3bb4 0, #c0447e var(--p, 0%), #1c1730 var(--p, 0%)); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; cursor: pointer; order: 5; grid-column: 1 / -1; }
 .ultbtn:disabled { cursor: default; opacity: 1; }
 .ultbtn canvas { width: 40px !important; height: 40px !important; flex: none; } .ultbtn > span { min-width: 0; text-align: left; line-height: 1.1; }
@@ -4086,7 +4098,7 @@ if (IS_EN) {
   for (const o of [...Object.values(OBST_TYPES), ...Object.values(ENEMIES)]) { o.name = tr(o.name); if (o.desc) o.desc = tr(o.desc); }
 }
 
-if (IS_EN) Object.assign(EN, { '보스 출현!': 'BOSS!', '눌러서 넘기기': 'Tap to skip', '폭주 {n}를 클리어하면 열려요': 'Clear Rampage {n} to unlock', '폭주 {n}가 열렸어요!': 'Rampage {n} unlocked!', '폭탄차를 터뜨리면 주변 적도 함께 터져요. 마지막에는 폭죽 대장차가 나와요.': 'Blow up bomb cars to take out everything nearby. The Rocket Boss waits at the end.', '황금 수송차를 잡으면 금화가 쏟아져요. 마지막에는 폭주 열차가 달려와요.': 'Gold haulers spill coins when destroyed. The Rampage Express arrives at the end.', '개전': 'First Strike', '폭주': 'Rampage', '폭주!': 'RAMPAGE!', '연속 격파!': 'COMBO!', '한 방에': 'ONE SHOT', '{n}대!': '{n} KOs!', '{n}대': '{n} KOs', '볼트': 'BOLT', '필살기!': 'ULTIMATE!', '볼트 필살기': 'Bolt Ultimate', '발사 중!': 'Firing!', '눌러서 발사!': 'Tap to fire!', '적이 오면 쏠 수 있어요': 'Ready when enemies come', '적을 잡으면 차요 {n}/{m}': 'Charge by KOs {n}/{m}', '몰려오는 적을 손으로 두드려 터뜨려요. 폭탄차를 치면 주변 적도 함께 터져요. 게이지가 차면 볼트가 필살기를 써요.': 'Tap the swarm to smash it. Hit a bomb car to blow up everything nearby. Fill the gauge and Bolt unleashes an ultimate.', '적을 두드려요!': 'Tap the enemies!', '큰 주먹!': 'Big punch!', '길이': 'Length', '{w}웨이브 · 약 {m}분': '{w} waves · about {m} min', '첫 클리어 보상': 'First clear', '한 방 최고 기록': 'Best one-shot', '한 방 최고': 'Best one-shot', '보유 전공 {n}': 'Valor: {n}', '기본 모드 노멀 클리어 후 열려요': 'Unlocks after clearing Classic Normal', '기본 모드 노멀을 클리어하면 열려요': 'Clear Classic Normal to unlock' });
+if (IS_EN) Object.assign(EN, { '보스 출현!': 'BOSS!', '눌러서 넘기기': 'Tap to skip', '폭주 {n}를 클리어하면 열려요': 'Clear Rampage {n} to unlock', '폭주 {n}가 열렸어요!': 'Rampage {n} unlocked!', '적을 손으로 두드려요. 폭탄차를 치면 크게 터져요.': 'Tap enemies to hit them. Bomb cars go off big.', '폭탄차로 한꺼번에 터뜨려요. 끝에 폭죽 대장차가 나와요.': 'Chain bomb cars. The Rocket Boss comes last.', '황금 수송차는 금화를 줘요. 끝에 폭주 열차가 달려와요.': 'Gold trucks drop coins. The Runaway Train comes last.', '다시 클리어': 'Repeat clear', '폭탄차를 터뜨리면 주변 적도 함께 터져요. 마지막에는 폭죽 대장차가 나와요.': 'Blow up bomb cars to take out everything nearby. The Rocket Boss waits at the end.', '황금 수송차를 잡으면 금화가 쏟아져요. 마지막에는 폭주 열차가 달려와요.': 'Gold haulers spill coins when destroyed. The Rampage Express arrives at the end.', '개전': 'First Strike', '폭주': 'Rampage', '폭주!': 'RAMPAGE!', '연속 격파!': 'COMBO!', '한 방에': 'ONE SHOT', '{n}대!': '{n} KOs!', '{n}대': '{n} KOs', '볼트': 'BOLT', '필살기!': 'ULTIMATE!', '볼트 필살기': 'Bolt Ultimate', '발사 중!': 'Firing!', '눌러서 발사!': 'Tap to fire!', '적이 오면 쏠 수 있어요': 'Ready when enemies come', '적을 잡으면 차요 {n}/{m}': 'Charge by KOs {n}/{m}', '몰려오는 적을 손으로 두드려 터뜨려요. 폭탄차를 치면 주변 적도 함께 터져요. 게이지가 차면 볼트가 필살기를 써요.': 'Tap the swarm to smash it. Hit a bomb car to blow up everything nearby. Fill the gauge and Bolt unleashes an ultimate.', '적을 두드려요!': 'Tap the enemies!', '큰 주먹!': 'Big punch!', '길이': 'Length', '{w}웨이브 · 약 {m}분': '{w} waves · about {m} min', '첫 클리어 보상': 'First clear', '한 방 최고 기록': 'Best one-shot', '한 방 최고': 'Best one-shot', '보유 전공 {n}': 'Valor: {n}', '기본 모드 노멀 클리어 후 열려요': 'Unlocks after clearing Classic Normal', '기본 모드 노멀을 클리어하면 열려요': 'Clear Classic Normal to unlock' });
 // 고정 화면(HTML)의 글자를 영어로 바꿉니다. data-t 가 붙은 덩어리는 EN[그 이름]으로 통째로, 나머지는 글자 하나하나를 바꿉니다.
 function i18nDom() {
   document.documentElement.lang = LANG;
@@ -13565,16 +13577,21 @@ function rushUi() {
 let spTab = null, rushSel = null;   // 특수 모드 창의 탭: open 개전 · rush 폭주 / rushSel: 고른 폭주 단계
 const rushBest = () => { let k = 0; while (k < RUSH_ST.length - 1 && rushStOpen(k + 1) && (rushRec(k).clears || !window.__devUnlock)) k++; return k; };   // 처음 열면 도전할 차례인 단계를 골라 둠
 function renderRushBox() {
-  rushIntroOff(); if (spTab == null || (spTab === 'open' && !crazyCleared())) spTab = crazyCleared() ? 'open' : 'rush'; if (rushSel == null || !rushStOpen(rushSel)) rushSel = rushBest();
+  rushIntroOff(); if (spTab == null || (spTab === 'open' && !crazyCleared())) spTab = crazyCleared() ? 'open' : 'rush'; if (rushSel == null) rushSel = rushBest();
   const on = spTab === 'open', k = rushSel, c = RUSH_ST[k], r = rushRec(k), row = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`, fresh = RUSH_ST.some((_, i) => rushStOpen(i) && !rushRec(i).plays), nm = i => tr('{n}단계', { n: i + 1 });
   $('spSeg').innerHTML = `<button type="button" class="o${on ? ' on' : ''}" data-sptab="open" aria-pressed="${on}"><i aria-hidden="true">${crazyCleared() ? '🚩' : '🔒'}</i>${tr('개전')}</button><button type="button" class="r${on ? '' : ' on'}" data-sptab="rush" aria-pressed="${!on}"><i aria-hidden="true">🎆</i>${tr('폭주')}${fresh ? '<span class="seg-new">NEW</span>' : ''}</button>`;
   $('spOpen').hidden = !on; $('spRush').hidden = on;
-  $('spRush').innerHTML = `<p class="sp-rule">${tr(['몰려오는 적을 손으로 두드려 터뜨려요. 폭탄차를 치면 주변 적도 함께 터져요. 게이지가 차면 볼트가 필살기를 써요.', '폭탄차를 터뜨리면 주변 적도 함께 터져요. 마지막에는 폭죽 대장차가 나와요.', '황금 수송차를 잡으면 금화가 쏟아져요. 마지막에는 폭주 열차가 달려와요.'][k])}</p><div class="rush-st">${RUSH_ST.map((_, i) => { const op = rushStOpen(i); return `<button type="button" data-rst="${i}" class="${i === k ? 'on' : op ? '' : 'lock'}" aria-pressed="${i === k}">${op ? '' : '🔒 '}${nm(i)}</button>`; }).join('')}</div>
-    <dl class="kv rush-kv">${row(tr('길이'), tr('{w}웨이브 · 약 {m}분', { w: c.n.length, m: c.min }))}${row(tr(r.clears ? '클리어 보상' : '첫 클리어 보상'), '+' + (r.clears ? c.again : c.ap) + ' ' + AP_N)}${row(tr('한 방 최고 기록'), r.hit ? tr('{n}대', { n: r.hit }) : '—')}</dl><button class="btn primary rush-go" type="button" data-rush="${k}">${tr('{n} 시작', { n: nm(k) })}</button>`;
+const op = rushStOpen(k), RC = [['💣', '#f2c230'], ['🧨', '#ff8a3c'], ['🚂', '#ff5a4a']];   // 개전과 같은 부품(chip-btn 탭 · dcard 카드)을 그대로 씀
+  $('spRush').innerHTML = `<div class="diff-tabs rush-st" role="tablist" aria-label="${tr('단계')}">${RUSH_ST.map((_, i) => `<button class="chip-btn${rushStOpen(i) ? '' : ' lock'}" type="button" role="tab" data-rst="${i}" style="--dc:${RC[i][1]}" aria-selected="${i === k}"><i aria-hidden="true">${RC[i][0]}</i><span>${nm(i)}</span></button>`).join('')}</div>
+    <div class="lm-body"><p class="sp-rule">${tr(['적을 손으로 두드려요. 폭탄차를 치면 크게 터져요.', '폭탄차로 한꺼번에 터뜨려요. 끝에 폭죽 대장차가 나와요.', '황금 수송차는 금화를 줘요. 끝에 폭주 열차가 달려와요.'][k])}</p><div class="diffs dpick"><div class="dcard sel${op ? '' : ' locked'}" style="--dc:${RC[k][1]}">
+      <div class="dtop"><span class="dhead"><span class="dico" aria-hidden="true">${RC[k][0]}</span><span class="dname">${nm(k)}</span></span><span class="dlv">${tr('{w}웨이브 · 약 {m}분', { w: c.n.length, m: c.min })}${op && !r.plays ? ' <b class="dnewtag">NEW</b>' : ''}</span></div>
+      <dl class="kv">${row(tr('첫 클리어 보상'), '+' + c.ap + ' ' + AP_N)}${row(tr('다시 클리어'), '+' + c.again + ' ' + AP_N)}${row(tr('한 방 최고 기록'), r.hit ? tr('{n}대', { n: r.hit }) : '—')}${row(tr('클리어 / 플레이'), (r.clears | 0) + ' / ' + (r.plays | 0))}</dl>
+      ${op ? `<button class="btn primary" type="button" data-rush="${k}">${tr('{n} 시작', { n: nm(k) })}</button>` : `<button class="btn" type="button" disabled>🔒 ${tr('{n} 클리어 후 열려요', { n: nm(k - 1) })}</button>`}
+    </div></div></div>`;
 }
 $('lmSpecial').addEventListener('click', e => {
   const t = e.target.closest('[data-sptab]'); if (t) { if (t.dataset.sptab === 'open' && !crazyCleared()) { lockToast(tr('기본 모드 크레이지를 클리어하면 열려요')); return; } spTab = t.dataset.sptab; renderRushBox(); return; }
-  const q = e.target.closest('[data-rst]'); if (q) { const k = +q.dataset.rst; if (!rushStOpen(k)) { lockToast(tr('폭주 {n}를 클리어하면 열려요', { n: tr('{n}단계', { n: k }) })); return; } rushSel = k; renderRushBox(); const f = document.querySelector('[data-rst="' + k + '"]'); if (f) f.focus({ preventScroll: true }); return; }
+  const q = e.target.closest('[data-rst]'); if (q) { const k = +q.dataset.rst; rushSel = k; renderRushBox(); const f = document.querySelector('[data-rst="' + k + '"]'); if (f) f.focus({ preventScroll: true }); return; }
   const go = e.target.closest('[data-rush]'); if (go) startGame(0, 'special', false, { rush: +go.dataset.rush + 1 });
 });
 $('itemsBar').addEventListener('click', e => { if (e.target.closest('[data-ult]')) rushUlt(); });
