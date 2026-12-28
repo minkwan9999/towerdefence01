@@ -1133,26 +1133,15 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .bx-have { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.03); font-weight: 700; }
 .bx-have b { font-size: var(--fs-xl); color: #c9d3dc; }
 .bx-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: rgba(226,181,74,.06); }
-.die { font-size: 56px; line-height: 1; color: var(--brass); width: 64px; text-align: center; }
-.die.roll { animation: dieRoll .9s linear; }
-@keyframes dieRoll { 0% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-14px) rotate(120deg); } 40% { transform: translateY(0) rotate(240deg); } 60% { transform: translateY(-8px) rotate(360deg); } 80% { transform: translateY(0) rotate(450deg); } 100% { transform: translateY(0) rotate(540deg); } }
 .bx-res:empty { display: none; }
 .bx-stage { position: relative; display: grid; place-items: center; min-height: 190px; margin-top: 0; padding-top: 22px; box-sizing: border-box; perspective: 700px; }
 .bx-tilt { transform-style: preserve-3d; transform: rotateX(-38deg) rotateY(-22deg); }
-.bx-hop { transform-style: preserve-3d; }
-.bx-hop.go { animation: bxHop 1.15s cubic-bezier(.3, .1, .6, 1); }
-@keyframes bxHop { 0% { transform: translateY(0); } 22% { transform: translateY(-70px); } 45% { transform: translateY(0); } 62% { transform: translateY(-26px); } 80% { transform: translateY(0); } 90% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
-.bx-cube { position: relative; width: 88px; height: 88px; transform-style: preserve-3d; }
+.bx-cube { position: relative; width: calc(var(--ch, 44px) * 2); height: calc(var(--ch, 44px) * 2); transform-style: preserve-3d; }
 .cf { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 12px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(145deg, #2e3d34, #1b2620); border: 2px solid var(--brass); backface-visibility: hidden; }
 .cf b { place-self: center; width: 13px; height: 13px; border-radius: 50%; }
 .cf b.on { background: radial-gradient(circle at 35% 30%, #fff1b8, var(--brass)); box-shadow: 0 0 6px rgba(255, 210, 90, .7); }
-.cf0 { transform: translateZ(44px); } .cf5 { transform: rotateY(180deg) translateZ(44px); } .cf2 { transform: rotateY(90deg) translateZ(44px); } .cf3 { transform: rotateY(-90deg) translateZ(44px); } .cf1 { transform: rotateX(90deg) translateZ(44px); } .cf4 { transform: rotateX(-90deg) translateZ(44px); }
+.cf0 { transform: translateZ(var(--ch, 44px)); } .cf5 { transform: rotateY(180deg) translateZ(var(--ch, 44px)); } .cf2 { transform: rotateY(90deg) translateZ(var(--ch, 44px)); } .cf3 { transform: rotateY(-90deg) translateZ(var(--ch, 44px)); } .cf1 { transform: rotateX(90deg) translateZ(var(--ch, 44px)); } .cf4 { transform: rotateX(-90deg) translateZ(var(--ch, 44px)); }
 .bx-shadow { position: absolute; bottom: 16px; width: 96px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(5px); }
-.ap-spend.gain { color: #9be28b; font-size: var(--fs-xl); }
-.ap-spend.gain.rare { color: #7fd0ff; font-size: var(--fs-2xl); } .ap-spend.gain.legend { color: #ffd25a; font-size: var(--fs-3xl); text-shadow: 0 0 10px #ffb300, 0 0 3px #000; }
-.unlock-fx.tier-rare .u-t { color: #8fd8ff; text-shadow: 0 2px 0 #1b4b66, 0 0 18px rgba(90, 190, 255, .85), 0 0 2px #000; }
-.unlock-fx.tier-rare i { background: #8fd8ff; box-shadow: 0 0 8px #4db8ff; }
-.unlock-fx.tier-legend .u-t { font-size: 44px; }
 .bx-hist { display: flex; justify-content: center; gap: 22px; margin-top: 8px; }
 .bx-hist span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); } .bx-hist small { font-size: var(--fs-sm); } .bx-hist b { font-size: 34px; line-height: 1; font-weight: 400; color: #9fb0a6; }
 .bx-hist span.same b { color: var(--brass); text-shadow: 0 0 8px rgba(255, 210, 90, .6); }
@@ -1163,6 +1152,38 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .bx-body { flex: 1; display: grid; gap: 2px; min-width: 0; } .bx-body small { color: var(--muted); }
 .bx-res { min-height: 54px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: var(--fs-md); }
 .bx-res .pop { font-size: var(--fs-2xl); font-weight: 800; color: var(--brass); animation: bxPop .45s cubic-bezier(.2,1.6,.4,1); }
+/* 🎲 화면 전체 주사위 던지기 */
+#diceFx { position: fixed; inset: 0; z-index: 58; overflow: hidden; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; background: radial-gradient(90% 60% at 50% 44%, #24382f 0%, #0d1613 68%, #070c0a 100%); animation: unFade .2s; }
+#diceFx.hot { background: radial-gradient(90% 60% at 50% 44%, #6b1f14 0%, #2a0d0a 62%, #0e0505 100%); }
+#diceFx.rare { background: radial-gradient(90% 60% at 50% 44%, #1f4f70 0%, #0b1c2a 68%, #060d14 100%); } #diceFx.lv3:not(.rare), #diceFx.legend { background: radial-gradient(90% 60% at 50% 44%, #6e5215 0%, #241a08 68%, #0c0803 100%); }
+#diceFx canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#diceFx canvas, #diceFx .df-out { transform: translate(var(--sx, 0), var(--sy, 0)); }
+.df-die, .df-sh { position: absolute; left: 0; top: 0; pointer-events: none; }
+.df-die { width: calc(var(--ch) * 2); height: calc(var(--ch) * 2); perspective: 900px; will-change: transform; }
+.df-die .bx-tilt { width: 100%; height: 100%; } #diceFx.ready .df-die .bx-tilt { animation: dfBob 1.5s ease-in-out infinite; }
+@keyframes dfBob { 0%, 100% { transform: rotateX(-38deg) rotateY(-22deg); } 50% { transform: translateY(-9px) rotateX(-34deg) rotateY(-14deg); } }
+.df-die .cf { padding: 14%; border-radius: 16%; } .df-die .cf b { width: 62%; height: 62%; }
+.df-sh { width: calc(var(--ch) * 2.4); height: calc(var(--ch) * .42); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0)); }
+.df-aura { position: absolute; inset: -75%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(255, 220, 120, .75), rgba(255, 170, 60, .25) 55%, rgba(255, 170, 60, 0)); }
+.df-top { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; padding: max(10px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); } html.ait .df-top { padding-top: calc(max(10px, env(safe-area-inset-top, 0px)) + 44px); }
+.df-top .lm-ap { margin-left: 0; font-weight: 700; } .df-top .lm-x { margin-left: auto; } .df-top .aff { color: #f2a0bd; } .df-top .scrap { color: #c9d3dc; } .df-top b { display: inline-block; } .df-top b.bump { animation: dfBump .22s ease-out; }
+@keyframes dfBump { 40% { transform: scale(1.5); color: #fff; } }
+.df-goal { position: absolute; left: 12px; right: 12px; top: calc(max(10px, env(safe-area-inset-top, 0px)) + 46px); text-align: center; color: #e8d9a8; font-weight: 700; font-size: var(--fs-lg); line-height: 1.3; pointer-events: none; } html.ait .df-goal { top: calc(max(10px, env(safe-area-inset-top, 0px)) + 90px); }
+.df-goal b { font-size: 1.7em; line-height: 1; vertical-align: -.12em; font-weight: 400; color: #ffe08a; } #diceFx.hot .df-goal { color: #ffd25a; font-size: var(--fs-xl); animation: dfPulse .6s ease-in-out infinite alternate; }
+@keyframes dfPulse { to { transform: scale(1.06); } }
+.df-out { position: absolute; left: 8px; right: 8px; top: calc(var(--cy) + var(--ch) * 1.75); display: grid; justify-items: center; gap: 4px; text-align: center; pointer-events: none; }
+.df-rew { font: 400 36px/1.15 "Black Han Sans", sans-serif; color: #fff; text-shadow: 0 2px 8px #000; animation: bxPop .35s cubic-bezier(.2, 1.6, .4, 1) both; } .df-rew .ico { width: 1em; height: 1em; vertical-align: -.12em; }
+.lv3 .df-rew, .lv4 .df-rew { font-size: 46px; color: #ffe08a; } .df-tier { font: 400 40px/1.1 "Black Han Sans", sans-serif; color: #8fd8ff; text-shadow: 0 2px 0 #1b4b66, 0 0 18px rgba(90, 190, 255, .85); animation: bxPop .45s cubic-bezier(.2, 1.6, .4, 1) both; } .legend .df-tier { font-size: min(58px, 12vw); color: #ffe08a; text-shadow: 0 3px 0 #7a5a12, 0 0 24px rgba(255, 210, 90, .9); }
+.df-more { font-weight: 800; font-size: var(--fs-xl); color: #ffd25a; animation: bxPop .4s .35s cubic-bezier(.2, 1.6, .4, 1) both; } .df-more.off { color: var(--muted); font-size: var(--fs-md); }
+.df-rays { position: absolute; left: 50%; top: var(--cy); width: 50vmax; height: 50vmax; margin: -25vmax 0 0 -25vmax; opacity: 0; will-change: transform; pointer-events: none; background: repeating-conic-gradient(rgba(255, 220, 120, .22) 0 9deg, rgba(255, 220, 120, 0) 9deg 24deg); } .rare .df-rays { background: repeating-conic-gradient(rgba(130, 210, 255, .2) 0 9deg, rgba(130, 210, 255, 0) 9deg 24deg); }
+.lv3 .df-rays, .lv4 .df-rays { animation: dfRays 3s linear both; } @keyframes dfRays { 0% { opacity: 0; transform: scale(1); } 10% { opacity: 1; transform: scale(3) rotate(4deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(3) rotate(40deg); } }
+#diceFx::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; } #diceFx.lv2::after { animation: dfFlash .3s ease-out; } #diceFx.lv3::after, #diceFx.lv4::after { animation: dfFlash .5s ease-out; } @keyframes dfFlash { 0% { opacity: .55; } 100% { opacity: 0; } }
+.df-foot { position: absolute; left: 12px; right: 12px; bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 14px)); display: grid; justify-items: center; gap: 4px; text-align: center; } .df-foot small { color: var(--muted); font-size: var(--fs-md); } .df-hint { font-weight: 800; font-size: var(--fs-xl); color: #fff; }
+.df-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(360px, 100%); } .df-btns .btn { min-height: 48px; }
+.df-loot { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; display: grid; place-items: center; font-size: 22px; line-height: 1; color: #c2a6ff; pointer-events: none; } .df-loot .ico { width: 22px; height: 22px; }
+@media (max-height: 480px) { #diceFx.fly .df-goal { opacity: 0; } .df-goal { top: 14px; left: 230px; right: 80px; } #diceFx.hot .df-goal, .df-goal { font-size: var(--fs-md); } .df-out { gap: 0; } .df-rew { font-size: 28px; } .lv3 .df-rew, .lv4 .df-rew { font-size: 32px; } .df-tier { font-size: 28px; } .legend .df-tier { font-size: 38px; } .df-foot { bottom: max(12px, env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { #diceFx, #diceFx *, #diceFx::after { animation: none !important; } .lv3 .df-rays, .lv4 .df-rays { opacity: .6; transform: scale(3); } }
+.bx-stage { --ch: 32px; min-height: 128px; padding: 6px 0 22px; } .bx-stage .cf { padding: 13%; border-radius: 16%; } .bx-stage .cf b { width: 62%; height: 62%; } .bx-stage .bx-shadow { bottom: 6px; width: 74px; height: 12px; z-index: -1; }
 /* 무기 해금 연출: 지도 가운데 큰 문구 + 무기 그림 + 반짝이, 카드 번쩍임, 전공 −N */
 .unlock-fx { position: fixed; z-index: 60; pointer-events: none; display: grid; justify-items: center; gap: 4px; transform: translate(-50%, -50%); animation: ufxIn 1.9s cubic-bezier(.2, 1.4, .4, 1) both; }
 .unlock-fx .u-t { font: 400 var(--fs-3xl) "Black Han Sans", sans-serif; color: #ffe08a; text-shadow: 0 2px 0 #7a5a12, 0 0 18px rgba(255, 210, 90, .8), 0 0 2px #000; white-space: nowrap; }
@@ -2214,6 +2235,11 @@ const SND = (() => {
   me.pop = () => play('pop', 45, boomPlay('small', .14));   // 작은 차량: 같은 소리를 짧고 작게
   me.crash = () => play('crash', 90, boomPlay('big', .52));   // 큰 차량(덤프트럭·장갑차·해골차)
   me.item = () => play('item', 100, t => { tone(sfx, t, 660, 990, .12, 'sine', .25); tone(sfx, t + .08, 990, 1320, .14, 'sine', .2); });
+  // 주사위: 덜그럭(힘 모으기) · 던지는 바람 · 나무판에 부딪힘 · 보상 짤랑
+  me.dtick = v => play('dtick', 40, t => { noise(sfx, t, .03, .12 + .1 * v, 'bandpass', 1500 + 900 * Math.random(), 3); tone(sfx, t, 300 + 260 * v, 220, .03, 'square', .05); });
+  me.dthrow = () => play('dthrow', 100, t => noise(sfx, t, .3, .22, 'bandpass', 600, 1.2, 2600));
+  me.dhit = v => play('dhit', 40, t => { tone(sfx, t, 260 + 120 * Math.random(), 90, .11, 'triangle', .5 * v); noise(sfx, t, .06, .3 * v, 'lowpass', 1600); tone(sfx, t, 1250, 700, .03, 'square', .07 * v); });
+  me.dcoin = () => play('dcoin', 38, t => { const f = 1180 + Math.random() * 260; tone(sfx, t, f, f, .07, 'sine', .13); tone(sfx, t + .03, f * 1.5, f * 1.5, .09, 'sine', .08); });
   me.ding = () => play('ding', 80, t => { tone(sfx, t, 880, 880, .22, 'sine', .2); tone(sfx, t + .09, 1320, 1320, .22, 'sine', .2); });
 
   // 배경음악: 웅장하고 긴장감 있는 시네마틱 곡. A단조 8마디(Am–F–C–E | Am–F–Dm–E)를 돌리고, 마지막 E(장3화음)가 긴장을 만들어 처음으로 풀립니다.
@@ -6006,54 +6032,154 @@ function rollDice() {
 let boxBusy = false;
 const DIE_CH = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const diceText = f => f[0] === 'ap' ? AP_N + ' +' + f[1] : f[0] === 'scrap' ? ico('scrap') + ' +' + f[1] : ico('heart') + ' +' + f[1];
-function renderBoxShop(res, rolling) {
+const diceCan = () => !!prog.dfree || prog.scrap >= DICE.cost;
+const cubeHtml = face => `<div class="bx-cube" style="transform: ${cubeRot(face)}">${[0, 1, 2, 3, 4, 5].map(i => `<div class="cf cf${i}">${Array.from({ length: 9 }, (_, k) => `<b${PIPS[i].includes(k) ? ' class="on"' : ''}></b>`).join('')}</div>`).join('')}</div>`;
+function renderBoxShop(res) {
   const el = $('boxShop'); if (!el) return;
-  const free = !!prog.dfree, can = (free || prog.scrap >= DICE.cost) && !boxBusy;
-  const shown = rolling ? Math.floor(Math.random() * 6) : res ? res.face : 5;
-  const msg = rolling ? '' : res ? '' : (!free && prog.scrap < DICE.cost ? tr('웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.', { n: DICE.cost }) : '');
-  el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && !rolling && res.again ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
+  const free = !!prog.dfree, can = diceCan() && !boxBusy;
+  const msg = !res && !diceCan() ? tr('웨이브를 막을 때마다 폐부품을 얻어요. {n}개 모으면 굴릴 수 있어요.', { n: DICE.cost }) : '';
+  el.innerHTML = `<div class="bx-card"><div class="bx-body"><b>${tr('주사위')}</b><small>${res && res.again && free ? tr('6이 나왔어요! 한 번 더 굴릴 수 있어요') : tr('눈에 따라 보상이 달라요')}</small></div><button class="btn primary" type="button" data-box="open"${can ? '' : ' disabled'}>${free ? '🎲 ' + tr('한 번 더 (무료)') : ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기')}</button></div>
     <div class="bx-res" id="boxRes" aria-live="polite">${msg}</div>
-    <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && !rolling && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>
+    <ul class="bx-faces">${DICE.faces.map((f, i) => `<li${res && res.face === i ? ' class="hit"' : ''}><span class="n">${DIE_CH[i]}</span><span>${diceText(f)}${f[2] ? ' · ' + tr('한 번 더') : ''}</span></li>`).join('')}</ul>
     ${(prog.dhist && prog.dhist.length) ? `<div class="bx-hist">${prog.dhist.map((f, i) => `<span class="${prog.dhist.length > 1 && prog.dhist[0] === prog.dhist[1] ? 'same' : ''}"><small>${tr(i ? '그 전' : '직전')}</small><b>${DIE_CH[f]}</b></span>`).join('')}</div>` : ''}
     ${(prog.dstk && prog.dstk.n >= 1) ? `<div class="bx-streak">${tr('같은 눈 ×{n}', { n: prog.dstk.n })} · ${tr(prog.dstk.n === 1 ? '한 번 더 같으면 희귀!' : '한 번 더 같으면 전설!')}</div>` : ''}
-    <div class="bx-stage" aria-hidden="true"><div class="bx-hop"><div class="bx-tilt"><div class="bx-cube" style="transform: ${cubeRot(res && !rolling ? res.face : 0, 0)}">${[0, 1, 2, 3, 4, 5].map(i => `<div class="cf cf${i}">${Array.from({ length: 9 }, (_, k) => `<b${PIPS[i].includes(k) ? ' class="on"' : ''}></b>`).join('')}</div>`).join('')}</div></div></div><div class="bx-shadow"></div></div>`;
-}
-// 희귀·전설 연출: 지도 해금 연출과 같은 문구+반짝이(희귀는 파랑, 전설은 금색으로 더 크게)
-function tierFx(tier) {
-  const st = document.querySelector('#boxShop .bx-stage'); if (!st) return;
-  const r = st.getBoundingClientRect(), L = tier === 'legend', el = document.createElement('div'); el.className = 'unlock-fx tier-' + tier;
-  el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.top + r.height * .45) + 'px';
-  const t = document.createElement('div'); t.className = 'u-t'; t.textContent = tr(L ? '전설!' : '희귀!'); el.appendChild(t);
-  const n = L ? 24 : 12;
-  for (let i = 0; i < n; i++) { const sp = document.createElement('i'), a = i / n * Math.PI * 2 + Math.random() * .4, rr = (L ? 110 : 80) + Math.random() * 80; sp.style.setProperty('--dx', Math.cos(a) * rr + 'px'); sp.style.setProperty('--dy', Math.sin(a) * rr + 'px'); sp.style.animationDelay = (Math.random() * .25) + 's'; el.appendChild(sp); }
-  document.body.appendChild(el); setTimeout(() => el.remove(), 2000);
-  try { SND.up(); if (L) setTimeout(() => { try { SND.up(); } catch (e) { /* 소리 없음 */ } }, 220); } catch (e) { /* 소리 없음 */ }
-  try { navigator.vibrate && navigator.vibrate(L ? [40, 40, 80] : 30); } catch (e) { /* 진동 없음 */ }
+    <div class="bx-stage" aria-hidden="true"><div class="bx-tilt">${cubeHtml(res ? res.face : prog.dhist && prog.dhist.length ? prog.dhist[0] : 5)}</div><div class="bx-shadow"></div></div>`;
 }
 const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
 const CUBE_ROT = [[90, 0], [0, 0], [0, -90], [0, 90], [180, 0], [-90, 0]];   // 눈 i+1이 위에 오도록 돌리는 각도(x, z)
-function cubeRot(face, spins) { const r = CUBE_ROT[face]; return 'rotateX(' + (r[0] + 360 * spins) + 'deg) rotateY(' + (360 * (spins + 1)) + 'deg) rotateZ(' + r[1] + 'deg)'; }
-// 헤더 숫자 옆에 '+3'이 떠올랐다 사라짐
-function shopGain(kind, amt, conv, tier) {
-  const el = $(kind === 'ap' || conv ? 'lmShopAp' : kind === 'scrap' ? 'lmShopScrap' : 'lmShopAff'); if (!el) return;
-  const r = el.getBoundingClientRect(); if (!r.width) return;
-  const m = document.createElement('div'); m.className = 'ap-spend gain' + (tier ? ' ' + tier : ''); m.textContent = '+' + amt; m.style.left = (r.left + r.width / 2) + 'px'; m.style.top = (r.top - 4) + 'px';
-  document.body.appendChild(m); setTimeout(() => m.remove(), 1500);
-}
-document.addEventListener('click', e => {
-  if (!e.target.closest('#boxShop [data-box="open"]') || boxBusy) return;
-  if (!prog.dfree && prog.scrap < DICE.cost) return;
-  boxBusy = true; renderBoxShop(null, true);
-  const r = rollDice(); if (!r) { boxBusy = false; renderBoxShop(); return; }   // 결과는 바로 정해지고, 화면은 주사위가 다 굴러간 뒤에 바뀜
-  const cube = document.querySelector('#boxShop .bx-cube'), hop = document.querySelector('#boxShop .bx-hop');
-  if (cube && !reduceMotion) {
-    cube.style.transition = 'none'; cube.style.transform = cubeRot(Math.floor(Math.random() * 6), 0); void cube.offsetWidth;
-    cube.style.transition = 'transform 1.15s cubic-bezier(.15,.7,.2,1)'; cube.style.transform = cubeRot(r.face, 3);
-    if (hop) hop.classList.add('go');
+function cubeRot(face, ax, ay) { const r = CUBE_ROT[face]; return 'rotateX(' + (r[0] + (ax || 0)) + 'deg) rotateY(' + (ay || 0) + 'deg) rotateZ(' + r[1] + 'deg)'; }
+// 🎲 화면 전체를 쓰는 주사위 던지기: 누르고 있으면 힘이 모이고, 놓으면 날아가 튕긴 뒤 모서리에서 버티다 넘어짐. 결과는 놓는 순간 rollDice()가 정하고, 힘·방향은 보이는 모습만 바꿈.
+if (IS_EN) Object.assign(EN, { '누르고 있다가 놓으면 던져요': 'Hold, then let go to throw', '세게 던져도 확률은 같아요': 'Throwing harder does not change the odds', '직전 {d} · 또 나오면 희귀! 보상 ×2': 'Last {d} · Same again = Rare! ×2', '{d} 2번 연속! 또 나오면 전설! 보상 ×5': '{d} twice! Same again = Legendary! ×5', '무료로 한 번 더!': 'Free extra roll!', '연속이 끊겼어요': 'Streak broken', '눌러서 건너뛰기': 'Tap to skip', '폐부품이 모자라요': 'Not enough scrap', '폐부품 {n}개를 써요': 'Costs {n} scrap', '그만하기': 'Done' });
+let dfx = null;
+function diceOpen() {
+  if (dfx || boxBusy || !diceCan()) return;
+  const el = document.createElement('div'), D = dfx = { el, st: '', parts: [], raf: 0, last: 0, shake: 0, pw: 0, r: null, tm: 0, face: prog.dhist && prog.dhist.length ? prog.dhist[0] : 5, ax: 0, ay: 0 };
+  el.id = 'diceFx'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tr('주사위'));
+  el.innerHTML = `<div class="df-rays"></div><canvas></canvas><div class="df-sh"></div><div class="df-die"><div class="df-aura"></div><div class="bx-tilt">${cubeHtml(D.face)}</div></div>
+    <div class="df-top"><span class="lm-ap">${AP_N} <b data-c="ap"></b></span><span class="lm-res"><span class="aff">${ico('heart')}<b data-c="aff"></b></span><span class="scrap">${ico('scrap')}<b data-c="scrap"></b></span></span><button class="btn sm lm-x" type="button" data-df="x" aria-label="${tr('닫기')}">✕</button></div>
+    <div class="df-goal"></div><div class="df-out" aria-live="polite"></div><div class="df-foot"></div>`;
+  document.body.appendChild(el);
+  const q = s => el.querySelector(s), die = q('.df-die'), cube = q('.bx-cube'), sh = q('.df-sh'), aura = q('.df-aura'), cv2 = q('canvas'), g = cv2.getContext('2d');
+  const few = perfLevel() >= 1 ? .5 : 1, live = () => dfx === D, buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* 진동 없음 */ } }, snd = (n, v) => { try { SND[n](v); } catch (e) { /* 소리 없음 */ } };
+  const cnt = k => q('[data-c="' + k + '"]'), have = () => { const P = curP(); return { ap: prog.ap, scrap: prog.scrap || 0, aff: P ? affOf(P) : 0 }; };
+  const counts = () => { const h = have(); for (const k in h) cnt(k).textContent = h[k]; };
+  const hot = () => !!prog.dstk && prog.dstk.n === 2;
+  function layout() {
+    const W = D.W = el.clientWidth, H = D.H = el.clientHeight, S = D.S = Math.round(Math.max(68, Math.min(132, H * .19, W * .32)) / 2) * 2;
+    D.cx = W / 2; D.cy = Math.round(H * (H < 480 ? .43 : .44)); el.style.setProperty('--ch', S / 2 + 'px'); el.style.setProperty('--cy', D.cy + 'px');
+    const k = Math.min(window.devicePixelRatio || 1, few < 1 ? 1 : 1.5); cv2.width = W * k; cv2.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+    if (D.st !== 'fly') put(D.cx, D.cy, 0, 1);
   }
-  try { SND.item(); } catch (x) { /* 소리 없이도 계속 */ }
-  setTimeout(() => { boxBusy = false; renderLobby(); renderBoxShop(r); $('lmShopAp').textContent = prog.ap; shopRes(); shopGain(r.kind, r.amt, r.conv, r.tier); if (r.tier) tierFx(r.tier); }, reduceMotion ? 0 : 1250);
-});
+  function put(x, y, h, sc) {   // 바닥 위치 (x, y), 높이 h. 기울어진 만큼 중심이 들려 바닥에 박히지 않게 함
+    const S = D.S, a = D.ax * Math.PI / 180, lift = S / 2 * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)) - 1);
+    D.x = x; D.y = y; const hh = h + lift;
+    die.style.transform = `translate(${x - S / 2}px, ${y - S / 2 - hh}px) scale(${sc * (1 + hh / 700)})`;
+    sh.style.transform = `translate(${x - S * .6}px, ${y + S * .5}px) scale(${Math.max(.45, 1 - hh / 320)})`; sh.style.opacity = Math.max(.25, 1 - hh / 260);
+    cube.style.transform = cubeRot(D.face, D.ax, D.ay);
+  }
+  // ---- 알갱이(먼지·불티·폭발) ----
+  function burst(x, y, n, col, sp, up, life, size) { if (reduceMotion) return; for (let i = 0; i < n * few; i++) { const a = Math.random() * 6.283, v = sp * (.3 + Math.random() * .7); D.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .8 - up, g: 520, t: 0, l: life * (.6 + Math.random() * .6), s: size * (.6 + Math.random() * .8), c: col[i % col.length] }); } wake(); }
+  const dust = (x, y, v) => burst(x, y + D.S * .5, 10 * v, ['#b9a988', '#8d8169', '#d8caa8'], 150 * v, 20, .5, 5);
+  function ember(dt) { D.em = (D.em || 0) + dt * 46 * few; while (D.em > 1) { D.em--; D.parts.push({ x: D.x + (Math.random() - .5) * D.S * 1.3, y: D.y + D.S * .45, vx: (Math.random() - .5) * 40, vy: -90 - Math.random() * 130, g: -60, t: 0, l: .5 + Math.random() * .5, s: 4 + Math.random() * 7, c: ['#ff5a2a', '#ff8a3c', '#ffd25a'][Math.random() * 3 | 0] }); } }
+  function wake() { if (!D.raf && live()) { D.last = performance.now(); D.raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    D.raf = 0; if (!live()) return; const dt = Math.min(.05, Math.max(0, (now - D.last) / 1000)); D.last = now;
+    const fire = D.hot && !reduceMotion && (D.st === 'ready' || D.st === 'hold' || D.st === 'fly');
+    if (D.st === 'hold') {
+      D.pw = Math.min(1, D.pw + dt / .9); const j = reduceMotion ? 0 : 2 + D.pw * 9; D.ax = (Math.random() - .5) * j * 2.4; D.ay = (Math.random() - .5) * j * 2.4;
+      put(D.cx + (Math.random() - .5) * j, D.cy + (Math.random() - .5) * j, 0, 1 + D.pw * .14); aura.style.opacity = D.pw;
+      if ((D.rt = (D.rt || 0) - dt) <= 0) { D.rt = .1 - D.pw * .05; snd('dtick', D.pw); if (D.pw >= 1 && !D.full) { D.full = true; buzz(20); } }
+    } else if (D.st === 'fly') fly(dt);
+    if (fire) ember(dt);
+    if (D.shake > 0) { D.shake = Math.max(0, D.shake - dt * 34); el.style.setProperty('--sx', (Math.random() - .5) * D.shake + 'px'); el.style.setProperty('--sy', (Math.random() - .5) * D.shake + 'px'); }
+    g.clearRect(0, 0, D.W, D.H);
+    D.parts = D.parts.filter(p => (p.t += dt) < p.l);
+    for (const p of D.parts) { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; const k = 1 - p.t / p.l, s = p.s * k; g.globalAlpha = k; g.fillStyle = p.c; g.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
+    g.globalAlpha = 1;
+    if (D.st === 'hold' || D.st === 'fly' || fire || D.shake > 0 || D.parts.length) wake();
+  }
+  // ---- 단계: 준비 → 힘 모으기 → 날아감 → 결과 ----
+  function ready() {
+    D.st = 'ready'; D.pw = 0; D.full = false; D.ax = D.ay = 0; D.hot = hot(); el.className = 'ready' + (D.hot ? ' hot' : ''); aura.style.opacity = 0; put(D.cx, D.cy, 0, 1); counts();
+    const k = prog.dstk, d = k && k.f >= 0 ? '<b>' + DIE_CH[k.f] + '</b>' : '';
+    q('.df-goal').innerHTML = !d ? '' : k.n === 2 ? tr('{d} 2번 연속! 또 나오면 전설! 보상 ×5', { d }) : k.n === 1 ? tr('직전 {d} · 또 나오면 희귀! 보상 ×2', { d }) : '';
+    q('.df-out').innerHTML = ''; q('.df-foot').innerHTML = `<div class="df-hint">${tr('누르고 있다가 놓으면 던져요')}</div><small>${prog.dfree ? tr('무료로 한 번 더!') : tr('폐부품 {n}개를 써요', { n: DICE.cost })} · ${tr('세게 던져도 확률은 같아요')}</small>`;
+    if (D.hot) wake();
+  }
+  function hold() { if (D.st !== 'ready') return; D.st = 'hold'; el.classList.remove('ready'); wake(); }
+  function cancel() { if (D.st === 'hold') ready(); }   // 전화·알림 등으로 끊기면 던지지 않음(폐부품을 쓰지 않음)
+  function launch(dir) {
+    if (D.st !== 'hold') return;
+    const r = D.r = rollDice(); if (!r) { close(); return; }
+    boxBusy = true; D.st = 'fly'; D.face = r.face; el.classList.add('fly'); cnt('scrap').textContent = (prog.scrap || 0) - (r.kind === 'scrap' ? r.amt : 0);
+    q('.df-foot').innerHTML = `<small>${tr('눌러서 건너뛰기')}</small>`;
+    if (reduceMotion) { land(); return; }
+    const S = D.S, W = D.W, H = D.H, k = dir || (Math.random() < .5 ? -1 : 1), edge = Math.min(W / 2 - S * .8, 330), p = D.pw, hk = Math.min(1, H / 760), yT = Math.max(S * 1.2, D.cy - H * .2), yB = Math.min(H - S * 1.1, D.cy + H * .16), P = [[D.cx, D.cy, 0, 0]];
+    P.push([D.cx + k * edge, yT, .3, 40 + 60 * p, 'w']);
+    if (p > .3) P.push([D.cx - k * edge, yB, .4, 60 + 90 * p, 'w']);
+    if (p > .8) P.push([D.cx + k * edge * .8, D.cy, .36, 90, 'f']);
+    P.push([D.cx + k * S * .7, D.cy + S * .15, .34, 70, 'f'], [D.cx, D.cy, .24, 24, 'f']);
+    D.P = P; for (const b of P) b[3] *= hk; D.i = 1; D.t = 0; D.T = 0; D.dur = P.reduce((a, b) => a + b[2], 0); D.turn = 2 + Math.round(p * 2); D.k = k; D.tip = 0; aura.style.opacity = 0; snd('dthrow'); buzz(15);
+  }
+  function fly(dt) {
+    if (D.i < D.P.length) {
+      D.t += dt; D.T = Math.min(D.dur, D.T + dt); const A = D.P[D.i - 1], B = D.P[D.i], u = Math.min(1, D.t / B[2]), q1 = Math.pow(1 - D.T / D.dur, 1.6);
+      D.ax = -50 - 360 * D.turn * q1; D.ay = 360 * D.k * Math.ceil(D.turn / 2) * q1;
+      put(A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, 4 * B[3] * u * (1 - u), 1);
+      if (u >= 1) { const v = Math.max(.35, 1.1 - D.i * .17); snd('dhit', v); dust(B[0], B[1], v); if (B[4] === 'w') { D.shake = 12 * v; buzz(14); } else D.shake = 6 * v; D.t = 0; D.i++; }
+      return;
+    }
+    // 모서리로 서서 버티다가 넘어감(전설 도전 때는 더 오래)
+    D.tip += dt; const wait = D.hot ? .75 : .28;
+    if (D.tip < wait) D.ax = -50 + 5 * Math.sin(D.tip * 16) * (1 - D.tip / wait * .5); else { const u = Math.min(1, (D.tip - wait) / .16); D.ax = -50 * (1 - u * u); if (u >= 1) { land(); return; } }
+    put(D.cx, D.cy, 0, 1);
+  }
+  function land() {
+    const r = D.r, L = r.tier === 'legend', six = r.again, lv = L ? 4 : six || r.tier ? 3 : r.face >= 3 ? 2 : 1; D.st = 'show'; D.ax = D.ay = 0; put(D.cx, D.cy, 0, 1); boxBusy = false;
+    el.className = 'show lv' + lv + (r.tier ? ' ' + r.tier : ''); q('.df-goal').innerHTML = ''; q('.df-foot').innerHTML = '';
+    const icon = r.kind === 'ap' ? AP_N : ico(r.kind === 'scrap' ? 'scrap' : 'heart');
+    q('.df-out').innerHTML = `${r.tier ? `<div class="df-tier">${tr(L ? '전설!' : '희귀!')} ×${L ? 5 : 2}</div>` : ''}<div class="df-rew">${DIE_CH[r.face]} ${icon} +${r.amt}</div>${six ? `<div class="df-more">${tr('무료로 한 번 더!')}</div>` : D.hot && !L ? `<div class="df-more off">${tr('연속이 끊겼어요')}</div>` : ''}`;
+    const gold = r.tier === 'rare' ? ['#8fd8ff', '#4db8ff', '#fff'] : ['#ffd25a', '#fff1b8', '#ff9d3c'];
+    dust(D.cx, D.cy, 1); if (lv >= 2) burst(D.cx, D.cy, [0, 0, 26, 60, 110][lv], gold, [0, 0, 260, 400, 560][lv], 90, 1, 9); D.shake = [0, 5, 9, 16, 26][lv];
+    snd('dhit', 1); if (L) { snd('win'); snd('crash'); buzz([40, 40, 90]); } else if (lv === 3) { snd('up'); buzz([25, 30, 40]); } else { snd(lv === 2 ? 'ding' : 'item'); buzz(20); }
+    wake(); loot(r); D.t0 = performance.now(); D.tm = setTimeout(next, reduceMotion ? 900 : L ? 2600 : six ? 1700 : 1100);
+  }
+  function loot(r) {   // 보상이 주사위에서 튀어나와 위쪽 숫자로 날아감
+    const to = cnt(r.kind), a = el.getBoundingClientRect(), b = to.getBoundingClientRect(), n = Math.min(r.amt, few < 1 ? 8 : 16), end = have()[r.kind], from = Math.round((end - r.amt) * 10) / 10; to.textContent = from;
+    if (reduceMotion || !el.animate) { counts(); return; }
+    let got = 0; const tx = b.left + b.width / 2 - a.left, ty = b.top + b.height / 2 - a.top;
+    for (let i = 0; i < n; i++) {
+      const m = document.createElement('span'), an = Math.random() * 6.283, rr = D.S * (.8 + Math.random() * 1.1), x = D.cx + Math.cos(an) * rr, y = D.cy + Math.sin(an) * rr * .8; m.className = 'df-loot ' + r.kind; m.innerHTML = r.kind === 'ap' ? '★' : ico(r.kind === 'scrap' ? 'scrap' : 'heart'); el.appendChild(m);
+      m.animate([{ transform: `translate(${D.cx}px, ${D.cy}px) scale(.2)`, opacity: 1 }, { transform: `translate(${x}px, ${y}px) scale(1.25)`, opacity: 1, offset: .35, easing: 'ease-in' }, { transform: `translate(${x}px, ${y}px) scale(1.1)`, opacity: 1, offset: .5, easing: 'ease-in' }, { transform: `translate(${tx}px, ${ty}px) scale(.6)`, opacity: .9 }], { duration: 760, delay: i * 28, fill: 'both', easing: 'ease-out' })
+        .onfinish = () => { m.remove(); if (!live() || D.r !== r || D.st !== 'show') return; got++; to.textContent = got === n ? end : Math.round(from + r.amt * got / n); to.classList.remove('bump'); void to.offsetWidth; to.classList.add('bump'); snd('dcoin'); };
+    }
+  }
+  function next() {
+    clearTimeout(D.tm); if (!live() || D.st !== 'show') return; counts();
+    if (prog.dfree) { ready(); return; }
+    D.st = 'after'; const can = diceCan();
+    q('.df-foot').innerHTML = `<div class="df-btns"><button class="btn" type="button" data-df="x">${tr('그만하기')}</button><button class="btn primary" type="button" data-df="again"${can ? '' : ' disabled'}>${can ? ico('scrap') + ' ' + DICE.cost + ' ' + tr('굴리기') : tr('폐부품이 모자라요')}</button></div>`;
+  }
+  function skip() { if (D.st === 'fly') { D.i = 99; land(); } else if (D.st === 'show' && performance.now() - D.t0 > 350) next(); }
+  function close() {
+    if (!live()) return; dfx = null; boxBusy = false; clearTimeout(D.tm); cancelAnimationFrame(D.raf); window.removeEventListener('resize', layout); window.removeEventListener('keydown', key, true); window.removeEventListener('keyup', key, true); el.remove(); $('lmShop').inert = false;
+    renderLobby(); renderBoxShop(D.r); $('lmShopAp').textContent = prog.ap; shopRes(); const b = document.querySelector('#boxShop [data-box="open"]'); if (b) b.focus({ preventScroll: true });
+  }
+  function key(e) {
+    if (e.key === 'Tab') return; e.stopImmediatePropagation(); const go = e.key === ' ' || e.key === 'Enter';
+    if (e.type === 'keydown' && e.key === 'Escape') { if (D.st === 'fly') skip(); else close(); return; }
+    if (!go || (e.target.closest && e.target.closest('#diceFx button'))) return; e.preventDefault();
+    if (e.type === 'keyup') launch(); else if (!e.repeat) { if (D.st === 'ready') hold(); else skip(); }
+  }
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button') || D.pid != null) return; e.preventDefault(); if (D.st === 'ready') { D.pid = e.pointerId; D.px = e.clientX; try { el.setPointerCapture(e.pointerId); } catch (x) { /* 무시 */ } hold(); } else skip(); });
+  el.addEventListener('pointerup', e => { if (e.pointerId !== D.pid) return; D.pid = null; const dx = e.clientX - D.px; launch(Math.abs(dx) > 14 ? Math.sign(dx) : 0); });
+  el.addEventListener('pointercancel', e => { if (e.pointerId === D.pid) { D.pid = null; cancel(); } });
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('click', e => { const b = e.target.closest('[data-df]'); if (!b) return; if (b.dataset.df === 'x') close(); else if (D.st === 'after') { ready(); el.focus({ preventScroll: true }); } });
+  window.addEventListener('resize', layout); window.addEventListener('keydown', key, true); window.addEventListener('keyup', key, true);
+  $('lmShop').inert = true; layout(); ready(); el.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { if (e.target.closest('#boxShop [data-box="open"]')) diceOpen(); });
 function unlockHint() {
   const locked = ORDER.filter(k => !isUnlocked(k)).sort((a, b) => TOWERS[a].ap - TOWERS[b].ap); if (!locked.length) return '';
   const k = locked[0], d = TOWERS[k];
