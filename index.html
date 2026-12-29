@@ -40,6 +40,9 @@ img { max-width: 100%; }
 html, body { background: var(--ink); color: var(--text); }
 /* 버튼을 빠르게 두 번 눌러도(강화 연타 등) 화면이 확대되지 않게 합니다. */
 html, button, canvas, input, a, label { touch-action: manipulation; }
+/* 전투 중 연타·길게 누르기로 글자가 파랗게 선택되거나 복사 창이 뜨지 않게(입력 칸은 예외) */
+body.playing, body.playing *:not(input):not(textarea) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+body.playing input, body.playing textarea { -webkit-user-select: text; user-select: text; }
 body { font-family: var(--f-body); font-size: var(--fs-md); line-height: 1.5; }
 .app {
   max-width: 1280px; margin: 0 auto;
@@ -2821,6 +2824,7 @@ document.addEventListener('gesturestart', e => { if (inBattle()) e.preventDefaul
 }
 document.addEventListener('touchmove', e => { if (inBattle() && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => { if (inBattle()) e.preventDefault(); });
+document.addEventListener('selectstart', e => { const t = e.target, el = t && (t.nodeType === 1 ? t : t.parentElement); if (inBattle() && !(el && el.closest('input, textarea'))) e.preventDefault(); });
 function onResize() { applyOrientation(); fitMap(); syncCanvasSize(); }
 window.addEventListener('resize', onResize);
 if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
@@ -6967,7 +6971,7 @@ function startGame(i, mode = 'basic', chal = false, opt = null) {
   if (!diffOpen(i, mode)) return;
   if (!chal && !(opt && opt.rush) && (prog.dnew || []).includes(mode + ':' + i)) { prog.dnew = prog.dnew.filter(x => x !== mode + ':' + i); saveProg(); }
   lmClose(false); lobbyDiff = i;
-  document.body.classList.add('playing');
+  document.body.classList.add('playing'); try { const q = getSelection(); if (q && !q.isCollapsed) q.removeAllRanges(); } catch (e) { /* 선택 없음 */ }
   for (const b of $('shop').children) if (b.dataset.type) drawShopIcon(b, b.dataset.type);
   reset(i, mode, chal, opt); panelKey = ''; inLobby = false;
   document.querySelector('.app').classList.remove('in-lobby');
@@ -13810,6 +13814,7 @@ function rushHandHit(x, y, f = 1) {   // f: 세기(0~1). 맞힌 적이 없으면
   return true;
 }
 let handHold = null, handLast = 0;
+cv.addEventListener('touchstart', e => { if (handHold && e.cancelable) e.preventDefault(); }, { passive: false });   // 적을 치는 손가락은 브라우저의 길게 누르기(글자 선택·돋보기)로 넘기지 않음
 function handTap(ev) {   // 지도를 누른 순간: 적이 닿으면 때리고, 아니면 평소처럼(타워 고르기·지도 끌기)
   if (!handOn() || build || itemPlace || moveFrom) return false; const h = tileAt(ev); if (!h) return false;
   const tw = occ.get(h.c + ',' + h.r); if (tw && !S.enemies.some(e => e.alive && Math.hypot(e.x - h.x, e.y - h.y) < 24)) return false;   // 타워를 누르면 타워가 먼저
@@ -13851,7 +13856,7 @@ function coinArt(i) {
   return coinSpr[i] = c;
 }
 const coinAt = l => { const p = Math.abs(((l * 2.2) % 2) - 1); return coinArt(Math.min(6, p * 7 | 0)); };
-let goldFist = null; function goldFistImg() { if (goldFist || !HAND_IMG.complete || !HAND_IMG.naturalWidth) return goldFist; const c = document.createElement('canvas'); c.width = HAND_IMG.naturalWidth; c.height = HAND_IMG.naturalHeight; const g = c.getContext('2d'); g.filter = 'grayscale(1) brightness(1.12) contrast(1.15)'; g.drawImage(HAND_IMG, 0, 0); g.filter = 'none'; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ffc62e'; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(HAND_IMG, 0, 0); return goldFist = c; }
+let goldFist = null; function goldFistImg() { if (goldFist || !HAND_IMG.complete || !HAND_IMG.naturalWidth) return goldFist; const c = document.createElement('canvas'); c.width = HAND_IMG.naturalWidth; c.height = HAND_IMG.naturalHeight; const g = c.getContext('2d'); g.drawImage(HAND_IMG, 0, 0); for (const [op, col] of [['color', '#ffb800'], ['color-dodge', '#6b5200'], ['multiply', '#ffdc7a']]) { g.globalCompositeOperation = op; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); } g.globalCompositeOperation = 'destination-in'; g.drawImage(HAND_IMG, 0, 0); return goldFist = c; }
 function goldTap(x, y, f, big) {   // 손으로 맞힐 때마다
   const R = RX, C = HAND.gold;
   if (R.gt > 0) {
