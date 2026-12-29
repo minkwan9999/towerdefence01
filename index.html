@@ -6004,7 +6004,7 @@ function endGame(won) {
   }
   saveProg();
   if (window.__bkEnd) window.__bkEnd(earned + goldAp + spAp);
-  if (won) statsFlush(); else statsFail({ diff: D.id, mode: isSpecial() ? 'special' : 'basic', map: MAP.id, wave: S.wave | 0, time: Math.round(S.time) });
+  if (won) statsFlush(); else statsFail({ ...statsKey(rk), map: MAP.id, wave: S.wave | 0, time: Math.round(S.time) });
   $('ovEyebrow').textContent = (S.chal ? '🏔 ' + tr('도전 모드') + ' · ' + chalLabel() : (isSpecial() ? '⚡ ' + tr('특수 모드') + ' · ' : '') + D.name + ' · ' + MAP.name) + (won ? tr(' · 클리어') : tr(' · 전투 종료')) + (won && MAP.fort ? ' · 🏰 ' + tr('검은 요새 함락!') : '');
   $('ovTitle').textContent = won ? (earned + goldAp + spAp ? tr('전공 +{n}', { n: earned + goldAp + spAp }) : tr('클리어! 하지만 시간 초과')) : tr('성문이 무너졌습니다');
   $('ovText').textContent = won
@@ -6921,10 +6921,13 @@ function statsFail(info) {   // 실패(성문 내구도 0) 한 판: 난이도·�
   statsSave(st); statsFlush();
 }
 let statsBusy = false;
+const statsSkip = new Set();   // 서버가 모르는 기록: 이번 접속 동안만 건너뜀(뒤의 기록까지 막지 않게)
+// 기록 이름 → 보낼 난이도·모드. 도전(ch:…)과 폭주(rush…)는 단계 이름을 그대로 보냅니다
+const statsKey = k => k.startsWith('sp:') ? { diff: k.slice(3), mode: 'special' } : k.startsWith('ch:') ? { diff: k, mode: 'chal' } : k.startsWith('rush') ? { diff: k, mode: 'rush' } : { diff: k, mode: 'basic' };
 async function statsFlush() {
   if (statsBusy || !FEEDBACK.url) return;
   const st = statsLoad(); if (st.off) return;
-  const todo = Object.keys(prog.rec).filter(k => prog.rec[k] && prog.rec[k].clears > 0 && !st.sent[k] && !k.startsWith('rush'));
+  const todo = Object.keys(prog.rec).filter(k => prog.rec[k] && prog.rec[k].clears > 0 && !st.sent[k] && !statsSkip.has(k));
   if (!todo.length && !st.pend.length) return;
   statsBusy = true;
   try {
@@ -6940,10 +6943,9 @@ async function statsFlush() {
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
       try {
         const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).slice(0, 40);
-        const special = k.startsWith('sp:');
-        const r = await fetch(FEEDBACK.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal, body: JSON.stringify({ kind: 'clear', id, aid: statsAid(), diff: special ? k.slice(3) : k, mode: special ? 'special' : 'basic', platform: fbPlatform(), ver: FEEDBACK.ver, lang: LANG }) });
+        const r = await fetch(FEEDBACK.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal, body: JSON.stringify({ kind: 'clear', id, aid: statsAid(), ...statsKey(k), platform: fbPlatform(), ver: FEEDBACK.ver, lang: LANG }) });
         const j = await r.json();
-        if (j && j.ok) { const cur = statsLoad(); cur.sent[k] = 1; statsSave(cur); } else break;
+        if (j && j.ok) { const cur = statsLoad(); cur.sent[k] = 1; statsSave(cur); } else if (j && j.reason === 'type') statsSkip.add(k); else break;
       } catch (e) { break; } finally { clearTimeout(timer); }
     }
   } finally { statsBusy = false; }
@@ -13805,6 +13807,7 @@ function rushEnd(won) {   // 결과: 전공은 RUSH_ST의 ap·again(특수 모�
   rushIntroOff(); if (won) { rec.clears++; if (first) rec.p2 = 1; if (nx) rushSel = S.rush; if (rec.best == null || S.time < rec.best) rec.best = S.time; }
   { const P = curP(), ga = won ? AFF_CLEAR : AFF_LOSE; S.affGain = P ? { name: P.name, amt: ga } : null; if (P) prog.aff[P.id] = Math.round((affOf(P) + ga) * 10) / 10; }
   saveProg(); if (window.__bkEnd) window.__bkEnd(ap);
+  if (won) statsFlush(); else statsFail({ ...statsKey(rk), map: MAP.id, wave: S.wave | 0, time: Math.round(S.time) });
   $('ovEyebrow').textContent = '🎆 ' + tr('폭주') + ' · ' + tr('{n}단계', { n: S.rush }) + tr(won ? ' · 클리어' : ' · 전투 종료');
   $('ovTitle').textContent = won ? tr('전공 +{n}', { n: ap }) : tr('성문이 무너졌습니다');
   $('ovText').textContent = won ? tr('클리어 시간 {t}', { t: mmss(S.time) }) : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (ap ? ' ' + tr('버틴 보상: 전공 +{n}', { n: ap }) : '');
