@@ -1008,6 +1008,8 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .mode .mt small { font-size: var(--fs-md); color: var(--muted); }
 .mode-badge { font-style: normal; font-size: var(--fs-xs); border: 1px solid var(--mc); color: var(--mc); border-radius: 999px; padding: 0 8px; }
 .mode.soon .mode-go { opacity: .78; }
+.mode-try { position: absolute; right: 60px; top: 5px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #ffe08a, #e2b54a); color: #2a1e06; font: 700 var(--fs-md)/1 var(--f-body); box-shadow: 0 3px 0 #8a6516; cursor: pointer; touch-action: manipulation; z-index: 1; }
+.mode-go.has-try .mode-badge { display: none; } .mode-try[hidden] { display: none; } .mode-try:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a6516; } .mode-try:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .mode-info { position: absolute; top: 10px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: var(--fs-xl); line-height: 1; cursor: pointer; }
 .ver-tag { margin: 6px 0 0; text-align: center; font-size: var(--fs-xs); color: var(--muted); opacity: .75; letter-spacing: .02em; user-select: text; }
 .lobby-menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -1458,6 +1460,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
       </div>
       <div class="mode special">
         <button class="mode-go" type="button" id="modeSpecial" data-open="lmSpecial"><span class="mi" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" draggable="false"></span><span class="mt"><b>특수 모드</b><small>위험을 감수하고 전공을 더</small><em class="mode-badge"><span data-apn></span> ×2</em></span></button>
+        <button class="mode-try" type="button" id="rushTry" hidden aria-label="폭주 맛보기">🎆 맛보기</button>
         <button class="mode-info" type="button" data-open="lmSpecialInfo" aria-label="특수 모드 설명">ⓘ</button>
       </div>
       <div class="mode chal">
@@ -1488,7 +1491,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
           <div class="reward" id="ovReward" hidden aria-live="polite"></div>
           <p class="aptip" id="ovApTip" hidden></p>
           <p id="ovNote">금화는 사라지고 전공만 남습니다.</p>
-          <div class="row"><button class="btn primary" id="restartBtn" type="button">같은 난이도 다시</button><button class="btn" id="ovLobbyBtn" type="button">로비로</button></div>
+          <div class="row"><button class="btn primary" id="ovDemoBtn" type="button" hidden>기본 모드 시작</button><button class="btn primary" id="restartBtn" type="button">같은 난이도 다시</button><button class="btn" id="ovLobbyBtn" type="button">로비로</button></div>
         </div>
       </div>
     </div>
@@ -1964,7 +1967,7 @@ try { localStorage.setItem(SAVE_KEY, JSON.stringify(prog)); } catch (e) { /* ign
 // 금광이 삭제되었으므로, 이미 해제한 사람에게는 해제 비용 20 전공을 돌려줍니다.
 if (prog.unlocked.includes('taxi')) { prog.unlocked = prog.unlocked.filter(x => x !== 'taxi'); prog.ap += 20; try { localStorage.setItem(SAVE_KEY, JSON.stringify(prog)); } catch (e) { /* ignore */ } }
 function saveProg() { if (window.__devWipe) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(prog)); } catch (e) { /* progress stays for this visit only */ } }
-const isUnlocked = type => prog.unlocked.includes(type);
+const isUnlocked = type => prog.unlocked.includes(type) || !inLobby && !!S && !!S.demo && ORDER.includes(type);   // 맛보기 동안만 모든 무기를 씀
 // 패시브 스킬: 전공으로 단계를 올리면 모든 판에 계속 적용됩니다. 단계 n으로 올리는 비용은 base × n (base 는 한 번 2배로 올린 값).
 const SKILLS = [
   { id: 'dmg',  icon: '💥', name: '공격력 증가',     per: 5,  max: 5, base: 12, fmt: v => `모든 무기 기본 공격력 +${v}%` },
@@ -4275,7 +4278,8 @@ function reset(diff, mode, chal, opt) {
   pend = null; moveFrom = null;
   S = { mode: mode || (S ? S.mode : 'basic'), goldEarned: 0, eproj: [], strikes: [], aim: null, prevMap: S ? S.map : -1, diff: diff ?? (S ? S.diff : 0), chal: !!chal, time: 0, gold: 180 + skillVal('gold'), lives: 20 + skillVal('def'), wave: 0, waveActive: false, queue: [], spawnT: 0, enemies: [], towers: [], proj: [], balls: [], walls: [], whirls: [], fx: [], over: false, won: false, autoT: FIRST_WAVE_DELAY, slowAll: 0, itemUsed: {}, hazards: [], planes: [] };
   S.rush = !chal && opt && opt.rush ? opt.rush : 0;
-  MAX_WAVE = S.rush ? RUSH_ST[S.rush - 1].n.length : S.chal ? 20 : (isSpecial() ? SP_WAVES : WAVES)[Math.min(4, S.diff | 0)];
+  S.demo = !!(S.rush && opt.demo); $('ovDemoBtn').hidden = !S.demo; $('ovDemoBtn').textContent = tr('기본 모드 시작'); $('restartBtn').textContent = tr(S.demo ? '한 번 더' : '같은 난이도 다시'); $('restartBtn').classList.toggle('primary', !S.demo);
+  MAX_WAVE = S.rush ? rushSt().n.length : S.chal ? 20 : (isSpecial() ? SP_WAVES : WAVES)[Math.min(4, S.diff | 0)];
   if (isSpecial()) S.gold += skillVal('spgold');
   if (S.chal) S.gold += 100;   // 도전 1·2 시작 금화(도전 3은 fortSetup 에서 FORT.gold 로 덮어씀)
   const pool = MAPS.map((m, k) => k).filter(k => !MAPS[k].chal);   // 도전 모드는 무작위에서 제외
@@ -4285,11 +4289,12 @@ function reset(diff, mode, chal, opt) {
   fortApplyStage(MAPS[mi].fort ? opt && opt.stage : 0);
   if (MAPS[mi].twin) applyTwin(MAPS[mi], opt); S.chalOpt = MAPS[mi].twin ? MAPS[mi].opt : MAPS[mi].maze ? { maze: true, stage: MAZE.stage } : MAPS[mi].fort ? { fort: true, stage: FORT_STAGE } : MAPS[mi].wall ? { wall: true, stage: 0 } : MAPS[mi].rad3 ? { sw: true, rad: true, rad3: true, stage: 2 } : MAPS[mi].rad ? { sw: true, rad: true, stage: 1 } : MAPS[mi].sw ? { sw: true, stage: 0 } : null;
   S.twinMul = MAPS[mi].twin ? twinMulOf(MAPS[mi].opt) : 1; if (chal && MAPS[mi].twin) { prog.chalLast = { t: MAPS[mi].opt.t, b: MAPS[mi].opt.b }; saveProg(); }
-  S.map = mi; setMap(mi); focusStart(); if (S.rush) S.chalOpt = { rush: S.rush };
+  S.map = mi; setMap(mi); focusStart(); if (S.rush) S.chalOpt = S.demo ? { rush: S.rush, demo: true } : { rush: S.rush };
   S.obst = buildObstacles(mi);
   occ = new Map(); build = null; sel = null; paused = false; obsView = null; if (MAP.maze) { S.obst = new Map(); mazeGrow(MAZE.thorns); mazeSync(true); } S.bot = null; S.gates = []; S.core = null; if (MAP.fort) fortSetup(); if (MAP.wall) wallSetup(); else { S.wgates = []; if (MAP.sw) swSetup(); } if (typeof itemPlace !== 'undefined') itemPlace = null;
   document.getElementById('overlay').hidden = true;
   if (S.rush) rushSetup();
+  if (S.demo) demoSetup();
   giveStartTowers();
   if (typeof onNewGame === 'function') onNewGame();
 }
@@ -5955,13 +5960,14 @@ function update(dt) {
   if (MAP.fort) fortStep(dt);
   robotUpdate(dt);
 
+  if (S.demo && S.lives < 1) S.lives = 1;   // 맛보기는 지지 않음
   if (S.lives <= 0) { S.lives = 0; endGame(false); return; }
   if (S.waveActive && !S.queue.length && !S.enemies.some(e => !e.fixed)) {
     const clearedW = S.wave;   // 알림 띠에 쓸 방금 막은 웨이브 번호(요새는 아래에서 번호를 되돌림)
     if (MAP.fort && S.wave >= MAX_WAVE) { S.wave--; S.fortLoop = true; }   // 본성을 부술 때까지 마지막 웨이브가 반복
     S.waveActive = false;
     const bonus = 20 + S.wave * 3; S.gold += bonus; S.goldEarned += bonus;
-    if (!S.chal) scrapDrop(clearedW);   // 폐부품
+    if (!S.chal && !S.demo) scrapDrop(clearedW);   // 폐부품
     if (S.wave < MAX_WAVE) S.banner = { txt: tr('✅ 웨이브 {w} 방어 성공! 보너스 +{b}', { w: clearedW, b: bonus }), col: '#7fe08a', t: 2.6 };   // 클리어 알림 띠(마지막 웨이브는 승리 화면이 대신함)
     SND.clear();
     onWaveCleared();
@@ -6681,7 +6687,7 @@ function refreshUI() {
   if (inLobby) return;
   const D = DIFFS[S.diff];
   if (S.rush) rushUi();
-  $('sDiff').textContent = S.rush ? '🎆 ' + tr('폭주') + ' ' + S.rush : S.chal ? chalShort() : (isSpecial() ? '⚡ ' : '') + D.name + ' · ' + MAP.name;
+  $('sDiff').textContent = S.demo ? '🎆 ' + tr('맛보기') : S.rush ? '🎆 ' + tr('폭주') + ' ' + S.rush : S.chal ? chalShort() : (isSpecial() ? '⚡ ' : '') + D.name + ' · ' + MAP.name;
   $('sTime').textContent = mmss(S.time);
   $('sWave').textContent = S.wave + (ROT ? '/' : ' / ') + MAX_WAVE; // 휴대폰에서는 두 자리 웨이브도 칸에 들어가게 띄어쓰기를 뺍니다
   renderItemsBar();
@@ -6821,6 +6827,8 @@ bindTips($('panel'), '.btn[aria-label][data-act]', el => el.getAttribute('aria-l
 bindTips($('tgtAllBtn'), '#tgtAllBtn', () => ico('dumbbell') + ' <b>' + tr('모든 타워: 센 적부터') + '</b><br>' + tr('누르면 모든 타워가 체력이 많은 적부터 쏘고, 다시 누르면 앞에 있는 적부터 쏴요.'), null, 0, true);
 $('restartBtn').addEventListener('click', () => startGame(S.diff, S.mode, S.chal, S.chalOpt));
 $('ovLobbyBtn').addEventListener('click', showLobby);
+$('rushTry').addEventListener('click', () => { speed = 1; startGame(0, 'special', false, { rush: 1, demo: true }); });
+$('ovDemoBtn').addEventListener('click', () => { speed = 1; startGame(diffOpen(1, 'basic') ? 1 : 0, 'basic'); });
 let leaveArmed = 0;
 const LEAVE_LABEL = { lobbyBtn: [tr('로비로 나가기'), tr('나가면 이번 판은 기록되지 않아요 · 한 번 더 누르기')], lobbyBtnM: [tr('로비'), tr('나가기?')] };
 function resetLeaveLabels() { for (const id in LEAVE_LABEL) $(id).textContent = LEAVE_LABEL[id][0]; }
@@ -6966,7 +6974,7 @@ function showLobby() {
   $('lobby').hidden = false; renderLobby(); setTimeout(showUnlockNews, 450);
 }
 function startGame(i, mode = 'basic', chal = false, opt = null) {
-  if (opt && opt.rush ? !rushStOpen(opt.rush - 1) : mode === 'special' && !crazyCleared()) return;
+  if (opt && opt.rush ? !opt.demo && !rushStOpen(opt.rush - 1) : mode === 'special' && !crazyCleared()) return;
   if (chal && (!spCrazyCleared() || i !== DIFFS.length - 1)) return;
   if (!diffOpen(i, mode)) return;
   if (!chal && !(opt && opt.rush) && (prog.dnew || []).includes(mode + ':' + i)) { prog.dnew = prog.dnew.filter(x => x !== mode + ':' + i); saveProg(); }
@@ -7099,7 +7107,7 @@ function renderLobby() { rushTopUp();
   lobbyBg();
   advRenderStash();
   renderRushBox();
-  { const ok = rushOpen(), ms = $('modeSpecial'), ab = $('advBtn'); ms.classList.toggle('locked', !ok); ab.classList.remove('locked'); ms.querySelector('small').textContent = ok ? tr('위험을 감수하고 전공을 더') : '🔒 ' + tr('기본 모드 노멀 클리어 후 열려요'); ab.querySelector('small').textContent = tr('로봇을 타고 사냥'); }
+  { const ok = rushOpen(), ms = $('modeSpecial'), ab = $('advBtn'); ms.classList.toggle('locked', !ok); { const b = $('rushTry'), show = !ok || !!window.__devUnlock; b.hidden = !show; b.textContent = '🎆 ' + tr('맛보기'); b.setAttribute('aria-label', tr('폭주 맛보기')); ms.classList.toggle('has-try', show); } ab.classList.remove('locked'); ms.querySelector('small').textContent = ok ? tr('위험을 감수하고 전공을 더') : '🔒 ' + (IS_EN ? 'Clear Normal' : tr('기본 모드 노멀 클리어 후 열려요')); ab.querySelector('small').textContent = tr('로봇을 타고 사냥'); }
   { const ok = spCrazyCleared(), mc = $('modeChal'); mc.classList.toggle('locked', !ok); mc.querySelector('small').textContent = ok ? tr('길과 규칙이 다른 특별 맵') : '🔒 ' + tr('특수 모드 크레이지 클리어 후 열려요'); }
   renderSkills(); renderMaps(); renderAffShop(); renderBoxShop();
   for (const [box, mode] of [['diffs', 'basic'], ['diffsSp', 'special']]) $(box).innerHTML = DIFFS.map((D, i) => {
@@ -13478,7 +13486,9 @@ const RUSH_ST = [
   { n: [27, 36, 45, 54, 62, 56], hp: 11, grow: 1.4, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, bomb: 12, min: 8, ap: 70, again: 35, old: 30, night: '#7358b4', boss: 'rchief' },
   { n: [26, 34, 42, 49, 56, 62, 54], hp: 17, grow: 1.4, spd: 1.5, brute: 5, bw: 2, tough: { brute: 2.5 }, bomb: 12, min: 12, ap: 100, again: 50, old: 50, night: '#9c5278', boss: 'rloco' },
 ];
-const rushSt = () => RUSH_ST[(S.rush || 1) - 1];
+// 맛보기: 폭주가 잠겨 있을 때 1분 남짓 해 보는 판. 무기가 이미 놓여 있고, 지지 않으며, 보상·기록이 남지 않음
+const RUSH_DEMO = { n: [44, 80], hp: 7, grow: 1.3, spd: 1.5, brute: 9, bw: 2, tough: { brute: 1.5, rchief: .4 }, gap: .1, rest: .3, bomb: 9, min: 1, ap: 0, again: 0, night: '#7358b4', boss: 'rchief', gold: 20 };
+const rushSt = () => S.demo ? RUSH_DEMO : RUSH_ST[(S.rush || 1) - 1];
 // 폭주 전용 적: 폭탄차(2단계부터) · 황금 수송차(3단계) · 단계 보스 둘
 Object.assign(ENEMIES, {
   rbomb: { name: IS_EN ? 'Bomb Car' : '폭탄차', car: 'taxi', art: 'rush', hp: 55, speed: 1.2, reward: 8, lives: 1, scale: 1, rush: 1 },
@@ -13505,6 +13515,21 @@ function rushSetup() {
   if (document.fonts && document.fonts.load) document.fonts.load('400 40px "Black Han Sans"', ['황금 손!', '금화 +0123456789', '적을 눌러 공격!', '약점을 눌러 공격!', '약점!', '큰 주먹!', '보스 출현!', '보스 격파!'].map(k => tr(k)).join('')).then(() => rushGlyphs.clear()).catch(() => { /* 글꼴 없이도 진행 */ });   // 큰 글자에 쓰는 글꼴을 미리 받아 한 글자만 얇게 나오지 않게
   S.obst = new Map(); S.gold += RUSH.gold - 180; rushGlyphs.clear(); rushIntroOff(); rushLoadCars();
 }
+function demoSetup() {   // 길이 사거리에 가장 많이 드는 칸에 무기 6대를 미리 놓음(다섯 가지를 모두 보여 줌)
+  const pts = []; for (let d = 0; d < 1900; d += T / 3) pts.push(posAt(d, 0));
+  for (const type of ['crane', 'police', 'flume', 'fire', 'bumper', 'crane']) {
+    const rng = (TOWERS[type].range + .4) * T; let best = null, bs = -1;
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) { if (!canPlace(c, r)) continue; const x = (c + .5) * T, y = (r + .5) * T; let n = 0; for (const p of pts) if (Math.hypot(p.x - x, p.y - y) <= rng) n++; for (const t of S.towers) if (Math.hypot(t.x - x, t.y - y) < 1.5 * T) n -= 9; if (n > bs) { bs = n; best = [c, r]; } }
+    if (!best) continue; const g = S.gold; S.gold += TOWERS[type].cost; if (place(type, best[0], best[1])) { const t = occ.get(best[0] + ',' + best[1]); t.lv = 3; t.hp = towerMax(t); t.pop = .3; } S.gold = g;
+  }
+  S.gold = 200; S.autoT = 2.4; RX.ch = 8;   // 필살기는 조금 채운 채로
+}
+function demoEnd() {
+  rushIntroOff(); $('ovEyebrow').textContent = '🎆 ' + tr('폭주 맛보기'); $('ovTitle').textContent = RX.best ? tr('한 방에') + ' ' + tr('{n}대!', { n: RX.best }) : tr('폭주 맛보기 끝!');
+  $('ovText').textContent = tr('기본 모드 노멀을 깨면 폭주 1~3단계가 열려요.'); $('ovNote').textContent = tr('맛보기는 보상과 기록이 남지 않아요.'); $('ovApTip').hidden = true; $('ovReward').hidden = true; $('overlay').hidden = false;
+  const vc = viewCenter(); for (let i = 0; i < 2 + rushLvl(); i++) rushBoom(vc.x + (Math.random() - .5) * 260, vc.y + (Math.random() - .5) * 260, 120, 40);
+}
+if (IS_EN) Object.assign(EN, { '맛보기': 'Try it', '폭주 맛보기': 'Rampage demo', '폭주 맛보기 끝!': 'Demo complete!', '한 번 더': 'Again', '기본 모드 시작': 'Play Classic', '기본 모드 노멀을 깨면 폭주 1~3단계가 열려요.': 'Clear Classic Normal to unlock Rampage Stages 1-3.', '맛보기는 보상과 기록이 남지 않아요.': 'The demo gives no rewards or records.' });
 function rushFit() {   // 폭주는 몰려오는 떼가 다 보이게 지도 전체 보기로 시작(다른 모드로 가면 원래 확대로)
   if (inLobby) return; if (S.rush) { cam.z = zMin(); cam.rushZ = true; focusStart(); } else if (cam.rushZ) { cam.z = ZOOM; cam.rushZ = false; focusStart(); }
 }
@@ -13517,7 +13542,7 @@ function rushWave(w) {
     if (st === 3 && w >= 4 && i % 14 === 9) type = 'armor';
     if (i % (c.bomb || 7) === 4 && (st > 1 || w >= 2)) type = 'rbomb';
     if (st === 3 && i % 16 === 11 || st === 2 && w >= 2 && (i === Math.floor(n * .3) || i === Math.floor(n * .75))) type = 'rgold';   // 2단계는 웨이브마다 두 대: 손으로 두드리면 금화가 쏟아짐
-    list.push({ type, gap: i % RUSH.pack === RUSH.pack - 1 ? RUSH.rest : RUSH.gap });   // 여러 대씩 떼 지어 몰려옴
+    list.push({ type, gap: i % RUSH.pack === RUSH.pack - 1 ? c.rest || RUSH.rest : c.gap || RUSH.gap });   // 여러 대씩 떼 지어 몰려옴
   }
   if (c.boss && w === c.n.length) list.splice(Math.floor(n * .4), 0, { type: c.boss, gap: 2.4 });   // 마지막 웨이브: 떼 한가운데에 보스
   return list;
@@ -13534,7 +13559,7 @@ const rushDown = () => ROT ? [1, 0] : [0, 1];   // 화면 아래쪽(세로 화�
 function rushBoom(x, y, sz, n, col) {
   const q = rushLvl(), cap = [90, 340, 720][q]; col = col || RUSH_FW[Math.random() * 6 | 0];
   if (RX.rings.length < 26) RX.rings.push({ x, y, r: sz * .2, R: sz * 1.2, l: 0, m: .4, c: col });
-  if (RX.stars.length < 26) RX.stars.push({ x, y, r: sz * (RX.ult ? .75 : 1.2), l: 0, m: .3, c: col });
+  if (RX.stars.length < 26) RX.stars.push({ x, y, r: sz * (RX.ult ? .95 : 1.2), l: 0, m: .3, c: col });
   n = Math.round(n * [.35, .6, 1][q]); if (RX.P.length + n > cap) n = Math.max(0, Math.min(n, 5, cap + 40 - RX.P.length));
   const c2 = RUSH_FW[(RUSH_FW.indexOf(col) + 1 + (Math.random() * 3 | 0)) % 6];
   for (let i = 0; i < n; i++) { const in_ = i % 5 > 2, a = i / n * 6.283 * 2.4 + Math.random() * .2, v = sz * (in_ ? .58 : 1) * (4.2 + Math.random()); RX.P.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0, m: (.7 + Math.random() * .4) * (.7 + sz / 190), c: in_ ? c2 : col, w: Math.max(1.3, sz * .035) }); }
@@ -13542,8 +13567,8 @@ function rushBoom(x, y, sz, n, col) {
 function rushKill(e) {
   const ult = RX.ult && RX.ult.hitting; RX.combo++; RX.comboT = RUSH.combo; RX.pop = 1;
   if (ult) RX.ult.n++; else if (!RX.ult && RX.ch < RUSH.need) { RX.ch = Math.min(RUSH.need, RX.ch + RX.gf); if (RX.ch >= RUSH.need) { SND.ding && SND.ding(); haptic(25); } }
-  rushBoom(e.x, e.y, (ult ? 62 : 44 + RX.heat * 14) * (e.type === 'brute' ? 1.45 : 1) * (.85 + Math.random() * .3), 24);
-  if (!reduceMotion) S.shake = Math.min(7, Math.max(S.shake || 0, ult ? 5 : 1.6));
+  rushBoom(e.x, e.y, (ult ? 96 : 44 + RX.heat * 14) * (e.type === 'brute' ? 1.45 : 1) * (.85 + Math.random() * .3), 24);
+  if (!reduceMotion) S.shake = Math.min(7, Math.max(S.shake || 0, ult ? 7 : 1.6));
   if (e.type === 'rbomb') RX.bq.push({ gf: RX.gf, x: e.x, y: e.y, t: RUSH.bomb.wait, dmg: e.maxHp * RUSH.bomb.dmg });
   if (e.type === 'rgold') rushCoins(e.x, e.y, 16, ENEMIES.rgold.reward);
   if (rushBoss(e)) {   // 보스 격파: 큰 폭발 뒤 하늘에 폭죽이 이어짐
@@ -13617,12 +13642,17 @@ function rushStep(dt) {   // 효과와 필살기 진행. 돌려주는 값은 전
         if (m.e.alive) { U.hitting = true; hurt(m.e, rushBoss(m.e) ? m.e.maxHp * .15 : m.e.type === 'brute' || m.e.type === 'armor' ? m.e.maxHp * .7 : m.e.hp + 1, null); U.hitting = false; }
         if (S.time - R.snd > .06) { R.snd = S.time; SND.boom && SND.boom(); }
       }
-      if (U.t >= U.end) { R.best = Math.max(R.best, U.n); if (U.n) R.msg = { n: U.n, t: 1.7 }; if (U.n >= 10) { const vc = viewCenter(); for (let i = 0; i < 1 + rushLvl(); i++) rushBoom(vc.x + (i - 1) * 130, vc.y + (Math.random() - .5) * 200, 130, 44); } haptic(60); R.ult = null; }
+      if (rushLvl() && U.t < U.end - .2 && (U.sk = (U.sk || 0) - dt) <= 0) { U.sk = rushLvl() > 1 ? .13 : .3; const c = viewCenter(), w = viewSpan(); rushSky(c.x + (Math.random() - .5) * w[0] * .7, c.y + (Math.random() - .5) * w[1] * .7); }   // 퍼붓는 동안 하늘에서도 연달아 터짐
+      if (U.t >= U.end) {   // 마무리: 번쩍 + 화면을 덮는 큰 폭죽
+        R.best = Math.max(R.best, U.n); if (U.n) R.msg = { n: U.n, t: 1.9 };
+        if (U.n >= 5) { const vc = viewCenter(), sp = viewSpan(), k = rushLvl(); R.flash = reduceMotion ? 0 : .32; R.P.length = Math.min(R.P.length, [10, 120, 260][k]); rushBoom(vc.x, vc.y, 230, 110, '#ffd23a'); rushBoom(vc.x, vc.y, 150, 60, '#ff5fa8'); for (let i = 0; i < [1, 3, 5][k]; i++) rushSky(vc.x + (i - 2) * 60, vc.y, i * .11); if (k) rushBoom(vc.x - sp[0] * .25, vc.y - sp[1] * .22, 130, 44); if (k) rushBoom(vc.x + sp[0] * .25, vc.y + sp[1] * .22, 130, 44); if (!reduceMotion) S.shake = 11; SND.crash && SND.crash(); }
+        haptic([40, 40, 90]); R.ult = null;
+      }
     }
   }
   if (R.comboT > 0 && !R.ult) { R.comboT -= out; if (R.comboT <= 0) R.combo = 0; }
   const h = Math.min(1, R.combo / 50); R.heat += (h - R.heat) * Math.min(1, dt * (h > R.heat ? 5 : .8)); R.pop *= Math.pow(.001, dt);
-  if (R.splash > 0) R.splash -= dt; if (R.msg && (R.msg.t -= dt) <= 0) R.msg = null;
+  if (R.flash > 0) R.flash -= dt; if (R.splash > 0) R.splash -= dt; if (R.msg && (R.msg.t -= dt) <= 0) R.msg = null;
   if (!S.over) rushChain(out); handStep(dt);
   const [gx, gy] = rushDown(), k = Math.pow(.035, dt);
   for (const c of R.coins) { c.l += dt; c.vx += gx * 420 * dt; c.vy += gy * 420 * dt; c.x += c.vx * dt; c.y += c.vy * dt; } if (R.coins.length) R.coins = R.coins.filter(c => c.l < c.m);
@@ -13682,7 +13712,12 @@ function rushProj(g, p) {
 }
 function rushTop(g) {   // 폭죽·별똥별(적과 타워 위)
   const R = RX; g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-  if (R.ult && R.ult.list) { const [dx, dy] = rushDown(), nx = dy, ny = -dx; for (const m of R.ult.list) if (m.l >= 0 && !m.done) { const v = 1 - m.l / RUSH.fall, x = m.e.x + nx * 150 * v - dx * 400 * v, y = m.e.y + ny * 150 * v - dy * 400 * v; g.globalAlpha = .55; g.strokeStyle = '#ff9ad0'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx * 42 - dx * 112, y + ny * 42 - dy * 112); g.stroke(); g.globalAlpha = .95; g.strokeStyle = '#fff3b8'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx * 27 - dx * 72, y + ny * 27 - dy * 72); g.stroke(); rushGlow(g, x, y, 26, '#ffe27a', 1); } }
+  if (R.ult && R.ult.list) {   // 하늘에서 비스듬히 떨어지는 로켓 폭죽: 굵은 색 꼬리 + 밝은 심 + 큰 머리
+    const [dx, dy] = rushDown(), nx = dy, ny = -dx, q = rushLvl(); for (let i = 0; i < R.ult.list.length; i++) {
+      const m = R.ult.list[i]; if (m.l < 0 || m.done) continue; const v = 1 - m.l / RUSH.fall, x = m.e.x + nx * 170 * v - dx * 460 * v, y = m.e.y + ny * 170 * v - dy * 460 * v, c = RUSH_FW[i % 6], tail = (a, w, k, col) => { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx * 74 * k - dx * 200 * k, y + ny * 74 * k - dy * 200 * k); g.stroke(); };
+      if (q) tail(.3, 26, 1, c); tail(.7, 13, .8, c); tail(1, 5, .5, '#fff8d8'); rushGlow(g, x, y, q ? 58 : 34, c, .9); rushGlow(g, x, y, 26, '#fffbe0', 1);
+    }
+  }
   for (const q of R.sky) if (q.l > 0) { const v = rushEase(q.l / q.m), x = q.x + (q.tx - q.x) * v, y = q.y + (q.ty - q.y) * v, v0 = Math.max(0, v - .16); g.globalAlpha = .9; g.strokeStyle = q.c; g.lineWidth = 5; g.beginPath(); g.moveTo(q.x + (q.tx - q.x) * v0, q.y + (q.ty - q.y) * v0); g.lineTo(x, y); g.stroke(); rushGlow(g, x, y, 22, '#fff3b8', 1); }
   for (const s of R.stars) { const v = s.l / s.m; rushGlow(g, s.x, s.y, s.r * (.6 + .5 * v), s.c, .5 * (1 - v)); }
   for (const r of R.rings) { const v = r.l / r.m; g.globalAlpha = (1 - v) * .8; g.strokeStyle = r.c; g.lineWidth = 4 * (1 - v) + .6; g.beginPath(); g.arc(r.x, r.y, r.r + (r.R - r.r) * (1 - Math.pow(1 - v, 3)), 0, 6.2832); g.stroke(); }
@@ -13714,13 +13749,14 @@ function rushHud(g, sw, sh, kk) {   // 화면 고정 표시: 폭주 게이지·�
   if (bo) { const p = Math.max(0, bo.hp / bo.maxHp), y = by_ + px(6), hh = px(9); g.save(); g.fillStyle = 'rgba(8,6,18,.88)'; g.fillRect(x0 - px(1.5), y - px(1.5), w + px(3), hh + px(3)); g.fillStyle = '#ff3d5e'; g.fillRect(x0, y, w * p, hh); g.fillStyle = 'rgba(255,255,255,.75)'; if (bo.wg != null) for (let i = 1; i <= WAGON.n; i++) g.fillRect(x0 + w * i / (WAGON.n + 1) - px(.7), y, px(1.4), hh);
     g.font = '800 ' + Math.round(px(11)) + 'px "IBM Plex Sans KR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineWidth = px(3); g.strokeStyle = 'rgba(8,6,18,.95)'; const nm = ENEMIES[bo.type].name; g.strokeText(nm, sw / 2, y + hh + px(12)); g.fillStyle = '#fff'; g.fillText(nm, sw / 2, y + hh + px(12)); g.restore(); }
   goldHud(g, sw, sh, px, x0, y0, w, h);
+  if (R.flash > 0) { g.save(); g.globalAlpha = Math.min(.62, R.flash / .32 * .62); g.fillStyle = '#fff1d6'; g.fillRect(0, 0, sw, sh); g.restore(); }
   const U = R.ult, cut = reduceMotion ? .7 : RUSH.cut, inCut = U && U.t < cut + .12, cs = Math.min(px(58), sw * .16);
   if (R.combo >= 5 && !(R.gt > 0) && !(R.gend > 0) && !inCut && !R.msg && !S.over) { const s = cs * (.8 + R.heat * .35) * (1 + (reduceMotion ? 0 : .22 * R.pop)); rushText(g, String(R.combo), sw / 2, y0 + h + bd + cs * .62, s, null, .95); rushText(g, tr('연속 격파!'), sw / 2, y0 + h + bd + cs * 1.3, cs * .33, '#ffffff', .95); }
   if (R.splash > 0 && !S.over) { const v = 1.5 - R.splash, a = R.splash < .3 ? R.splash / .3 : rushEase(v / .15); rushText(g, tr('폭주!'), sw / 2, sh * .42, Math.min(sw * .27, px(120)) * (reduceMotion ? 1 : 1.5 - .5 * rushEase(v / .3)), null, a, sw * .84); }
   const wkB = handOn() && S.rush === 3 && !R.wkHit && S.enemies.find(e => e.type === 'rloco' && weakPos(e));
   if (wkB) rushText(g, tr('약점을 눌러 공격!'), sw / 2, sh * .5, Math.min(sw * .11, px(46)) * (reduceMotion ? 1 : 1 + .06 * Math.sin(time * 8)), null, .95, sw * .9);
   else if (handOn() && !R.tapped && S.waveActive && R.splash <= 0) rushText(g, tr('적을 눌러 공격!'), sw / 2, sh * .5, Math.min(sw * .11, px(46)) * (reduceMotion ? 1 : 1 + .06 * Math.sin(time * 8)), null, .95, sw * .9);
-  if (R.msg && !S.over) { const v = 1.7 - R.msg.t, a = Math.min(1, R.msg.t / .3), b = Math.min(sw * .2, px(88)); rushText(g, tr('한 방에'), sw / 2, sh * .4 - b * .85, b * .5, '#ffffff', a); rushText(g, tr('{n}대!', { n: R.msg.n }), sw / 2, sh * .4, b * (reduceMotion ? 1 : 1.4 - .4 * rushEase(v / .28)), null, a); }
+  if (R.msg && !S.over) { const v = 1.9 - R.msg.t, a = Math.min(1, R.msg.t / .3), b = Math.min(sw * .25, px(108)) * (IS_EN ? .72 : 1); rushText(g, tr('한 방에'), sw / 2, sh * .4 - b * .85, b * .5, '#ffffff', a); rushText(g, tr('{n}대!', { n: R.msg.n }), sw / 2, sh * .4, b * (reduceMotion ? 1 : 1.4 - .4 * rushEase(v / .28)), null, a); }
   if (inCut) {
     const o = Math.min(1, (cut + .12 - U.t) / .16), i = rushEase(U.t / .22), hh = Math.min(sh * .3, sw * .42) * i, yy = sh * .42 - hh / 2, sk = sw * .06; g.save(); g.globalAlpha = .6 * i * o; g.fillStyle = '#0a0618'; g.fillRect(0, 0, sw, sh); g.globalAlpha = o; g.beginPath(); g.moveTo(0, yy + sk); g.lineTo(sw, yy - sk); g.lineTo(sw, yy + hh - sk); g.lineTo(0, yy + hh + sk); g.closePath(); g.clip();
     const c = g.createLinearGradient(0, 0, sw, 0); c.addColorStop(0, '#4b2390'); c.addColorStop(.55, '#ff3d8b'); c.addColorStop(1, '#ff9a3c'); g.fillStyle = c; g.fillRect(0, 0, sw, sh);
@@ -13763,6 +13799,7 @@ function rushTopUp() {
   prog.ap += n; saveProg();
 }
 function rushEnd(won) {   // 결과: 전공은 RUSH_ST의 ap·again(특수 모드 배율·남은 금화 보너스 없음)
+  if (S.demo) { demoEnd(); return; }
   const rk = 'rush' + S.rush, first = !((prog.rec[rk] || {}).clears), rec = prog.rec[rk] = prog.rec[rk] || { plays: 0, clears: 0, best: null, hit: 0 }; rec.plays++; rec.hit = Math.max(rec.hit | 0, RX.best);
   const cf = rushSt(), nx = won && first && S.rush < RUSH_ST.length, full = first ? cf.ap : cf.again, part = Math.max(0, S.wave - (S.waveActive ? 1 : 0)) / MAX_WAVE, ap = won ? full : Math.floor(cf.again * part * LOSE_AP); prog.ap += ap;
   rushIntroOff(); if (won) { rec.clears++; if (first) rec.p2 = 1; if (nx) rushSel = S.rush; if (rec.best == null || S.time < rec.best) rec.best = S.time; }
@@ -13847,6 +13884,7 @@ function handDraw(g) {   // 주먹은 늘 화면 기준으로 위에서 떨어�
 }
 // ---------- 황금 손: 손으로 맞힐 때마다 위쪽 막대가 차고(줄지 않음), 가득 차면 6초 동안 칠 때마다 금화가 쏟아짐 ----------
 if (IS_EN) Object.assign(EN, { '황금 손!': 'GOLDEN HAND!', '금화 +{n}': 'Gold +{n}', });
+const goldNeed = () => S && S.demo ? RUSH_DEMO.gold : HAND.gold.need;
 const coinSpr = [];   // 도는 금화 그림 7장(한 번만 그림)
 function coinArt(i) {
   if (coinSpr[i]) return coinSpr[i]; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), w = 27 * Math.max(.16, Math.cos(i / 7 * 1.571)); g.translate(32, 32);
@@ -13863,7 +13901,7 @@ function goldTap(x, y, f, big) {   // 손으로 맞힐 때마다
     const q = Math.min(C.cap - R.gsum, Math.max(1, Math.round(C.tip * f * (big ? 3 : 1)))); if (q > 0) { S.gold += q; S.goldEarned += q; R.gsum += q; R.gpop = 1; }
     goldSpill(x, y, Math.round((big ? 10 : 4) * (.4 + .6 * f))); SND.dcoin(); return;
   }
-  R.gh = Math.min(C.need, R.gh + f); if (R.gh >= C.need - .01) { R.gh = C.need; R.gt = C.t; R.gsum = 0; R.gin = 0; goldSpill(x, y, 12); SND.up && SND.up(); haptic([30, 30, 60]); }
+  R.gh = Math.min(goldNeed(), R.gh + f); if (R.gh >= goldNeed() - .01) { R.gh = goldNeed(); R.gt = C.t; R.gsum = 0; R.gin = 0; goldSpill(x, y, 12); SND.up && SND.up(); haptic([30, 30, 60]); }
 }
 function goldSpill(x, y, n) {   // 적에게서 터져 나와 위쪽 금화 칸으로 빨려 들어감(화면 좌표)
   if (reduceMotion || !sprM) return; n = Math.round(n * [.4, .7, 1][rushLvl()]); const m = sprM, X = (m.a * x + m.c * y + m.e) / cv.width, Y = (m.b * x + m.d * y + m.f) / cv.height;
@@ -13876,7 +13914,7 @@ function goldStep(rt) {
 }
 function goldHud(g, sw, sh, px, x0, y0, w, h) {   // 막대 · 금화 비 · 쏟아지는 금화 · 글자
   const R = RX, C = HAND.gold, on = R.gt > 0, cs = px(30), pulse = reduceMotion ? 0 : Math.sin(time * 9);
-  g.save(); g.fillStyle = 'rgba(5,8,18,.8)'; rr(g, x0, y0, w, h, h / 2); g.fill(); const p = Math.min(1, R.gh / C.need), q = g.createLinearGradient(0, y0, 0, y0 + h); q.addColorStop(0, '#fff0a0'); q.addColorStop(.5, '#ffc62e'); q.addColorStop(1, '#e28a00'); if (p > 0) { g.fillStyle = q; rr(g, x0, y0, Math.max(h, w * p), h, h / 2); g.fill(); }
+  g.save(); g.fillStyle = 'rgba(5,8,18,.8)'; rr(g, x0, y0, w, h, h / 2); g.fill(); const p = Math.min(1, R.gh / goldNeed()), q = g.createLinearGradient(0, y0, 0, y0 + h); q.addColorStop(0, '#fff0a0'); q.addColorStop(.5, '#ffc62e'); q.addColorStop(1, '#e28a00'); if (p > 0) { g.fillStyle = q; rr(g, x0, y0, Math.max(h, w * p), h, h / 2); g.fill(); }
   if (on && !reduceMotion) { g.save(); rr(g, x0, y0, w, h, h / 2); g.clip(); g.globalCompositeOperation = 'lighter'; const sx = x0 + ((time * .9) % 1.3 - .15) * w; const z = g.createLinearGradient(sx - w * .14, 0, sx + w * .14, 0); z.addColorStop(0, 'rgba(255,255,255,0)'); z.addColorStop(.5, 'rgba(255,255,255,.95)'); z.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = z; g.fillRect(x0, y0, w, h); g.restore(); }
   g.strokeStyle = on ? '#fff3b0' : 'rgba(255,255,255,.5)'; g.lineWidth = px(on ? 2 : 1.3); rr(g, x0, y0, w, h, h / 2); g.stroke();
   const fi = goldFistImg(), fs = px(30) * (on ? 1.12 + .08 * pulse : 1); if (fi) { const cx = x0 + w - px(6), cy = y0 + h / 2; g.fillStyle = on ? '#ffd23a' : '#2a2338'; g.beginPath(); g.arc(cx, cy, px(14), 0, 6.2832); g.fill(); g.strokeStyle = '#ffd23a'; g.lineWidth = px(1.8); g.stroke(); g.drawImage(fi, cx - fs / 2, cy - fs / 2, fs, fs); } g.restore();
