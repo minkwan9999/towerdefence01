@@ -941,7 +941,7 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 .lang-row { gap: 8px; }
 /* ---------- 로비: 스크롤 없이 한 화면(모드 카드 + 메뉴), 설명·상점은 모달 ---------- */
 .app.in-lobby { height: 100vh; height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); box-sizing: border-box; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; padding-block: 12px; gap: 10px; }
-.app.in-lobby > .lobby { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+.app.in-lobby > .lobby { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
 .app.in-lobby ~ .chat-fab { display: none !important; }
 .modes { min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); grid-template-rows: minmax(0, 340px); align-content: center; gap: 12px; }
 .mode { position: relative; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); --mc: var(--brass); }
@@ -1026,7 +1026,7 @@ html.cg { --fs-2xs: 11px; } html.cg #fbBtn { display: none; } @media (max-width:
 .lang-row .btn.sm { min-height: 46px; padding: 8px 18px; font-size: var(--fs-lg); }
 /* 넓고 충분히 높은 화면: 로비 요소를 한 덩어리로 모으고, 기본 모드 카드를 강조 */
 @media (min-width: 701px) and (min-height: 481px) {
-  .app.in-lobby > .lobby { grid-template-rows: auto auto auto auto; align-content: center; gap: 16px; }
+  .app.in-lobby > .lobby { grid-template-rows: auto auto auto auto auto; align-content: center; gap: 16px; }
   .modes { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-rows: clamp(230px, 44vh, 400px); align-content: start; }
   .mode.basic .mode-go { background: linear-gradient(180deg, rgba(226, 178, 74, .10), var(--panel)); box-shadow: 0 10px 28px rgba(0, 0, 0, .38); }
   .mode.basic .mi { font-size: 76px; } .mode.basic .mt b { font-size: 36px; } .mode.basic .mt small { font-size: var(--fs-lg); }
@@ -1103,7 +1103,7 @@ html.cg { --fs-2xs: 11px; } html.cg #fbBtn { display: none; } @media (max-width:
   .mode-go { padding: 6px 10px; } .app.in-lobby .mode .mt { gap: 1px; } .app.in-lobby .mode .mt small { font-size: var(--fs-sm); line-height: 1.25; } .app.in-lobby .mode .mode-badge { position: absolute; left: 8px; top: 12px; background: var(--panel); }
   .app.in-lobby .ver-tag { margin: 0; }
   html:not(.ait) .app.in-lobby header .eyebrow { display: none; } html:not(.ait) .app.in-lobby header { min-height: 44px; } html:not(.ait) .app.in-lobby header h1 { margin: 0; font-size: 32px; line-height: 1.2; white-space: nowrap; }
-  html:not(.ait) .app.in-lobby > .lobby { position: static; grid-template-rows: minmax(0, 1fr) auto auto; } html:not(.ait) .app.in-lobby .lang-row { position: absolute; top: calc(6px + env(safe-area-inset-top, 0px)); right: calc(136px + max(10px, env(safe-area-inset-right, 0px))); left: calc(204px + max(10px, env(safe-area-inset-left, 0px))); height: 44px; flex-wrap: nowrap; align-items: center; justify-content: flex-end; z-index: 2; pointer-events: none; } html:not(.ait) .app.in-lobby .lang-row > * { pointer-events: auto; margin: 0; } html:not(.ait) .app.in-lobby .lang-row .bk-chip { min-width: 0; margin-right: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app.in-lobby > .lobby { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; } .app.in-lobby > .lobby > * { grid-column: 1 / -1; } .app.in-lobby > .lobby > .lang-row { order: -1; } .app.in-lobby > .lobby > #lvBar { order: 1; grid-column: 1; padding: 3px 10px 3px 4px; } .app.in-lobby > .lobby > .lobby-menu { order: 2; grid-column: 2; } .app.in-lobby > .lobby > .ver-tag { order: 3; } html:not(.ait) .app.in-lobby > .lobby { position: static; grid-template-rows: minmax(0, 1fr) auto auto; } html:not(.ait) .app.in-lobby .lang-row { position: absolute; top: calc(6px + env(safe-area-inset-top, 0px)); right: calc(136px + max(10px, env(safe-area-inset-right, 0px))); left: calc(204px + max(10px, env(safe-area-inset-left, 0px))); height: 44px; flex-wrap: nowrap; align-items: center; justify-content: flex-end; z-index: 2; pointer-events: none; } html:not(.ait) .app.in-lobby .lang-row > * { pointer-events: auto; margin: 0; } html:not(.ait) .app.in-lobby .lang-row .bk-chip { min-width: 0; margin-right: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (orientation: portrait) and (max-width: 700px) {   /* 긴 부제가 전공 칸을 화면 밖으로 밀어내지 않게 */
   html:not(.ait) .app.in-lobby header > div:first-child { flex: 1 1 0; min-width: 0; } html:not(.ait) .app.in-lobby header .stats { flex: none; } html:not(.ait) .app.in-lobby header .eyebrow { white-space: normal; letter-spacing: 0; font-size: clamp(9px, 2.75vw, 12px); line-height: 1.25; word-break: keep-all; text-wrap: balance; } .app.in-lobby .stat.ap { padding: 8px 13px; } html[lang="en"] .app.in-lobby .mode:not(.basic) .mt b { font-size: var(--fs-xl); }
@@ -1129,6 +1129,26 @@ html.cg { --fs-2xs: 11px; } html.cg #fbBtn { display: none; } @media (max-width:
 .lm { position: fixed; inset: 0; z-index: 55; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(5, 10, 8, .74); padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); }
 .lm-box { width: min(520px, 100%); max-height: 100%; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
 .lm.wide .lm-box { width: min(860px, 100%); height: min(620px, 100%); }
+/* 레벨 막대(로비·결과), 레벨 업 카드, 내 부대 */
+.lvbar { display: flex; align-items: center; gap: 11px; box-sizing: border-box; width: 100%; margin: 0; padding: 8px 12px 8px 8px; border: 1px solid #35504c; border-radius: 14px; background: linear-gradient(180deg, #1d2b2a, #15201f); color: #eef3ea; font: inherit; text-align: left; position: relative; }
+.lvbar[hidden] { display: none; } .lvbar { min-width: 0; } .lv-r > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; } @media (max-width: 370px), (max-width: 700px) and (orientation: landscape) { #lvBar em + span, #lvBar .lv-r > span:has(em) + span { display: none; } #lvBar { gap: 8px; } } button.lvbar { cursor: pointer; } #ovXp { max-width: 340px; padding: 6px 12px 6px 6px; }
+.lv-tag { flex: none; min-width: 48px; box-sizing: border-box; padding: 7px 8px; border-radius: 10px; background: linear-gradient(#ffd96b, #dfa02f); color: #2c1a00; font-weight: 900; font-size: var(--fs-lg); text-align: center; line-height: 1.2; }
+.lv-m { flex: 1; min-width: 0; display: block; } .lv-r { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; } .lv-r > span:last-child { color: #b9c9c2; font-weight: 600; }
+.lvbar em { font-style: normal; font-weight: 800; color: #2c1a00; background: #ffd34d; border-radius: 8px; padding: 1px 7px; } .lvbar .xg { color: #ffd34d; }
+.lv-b { display: flex; height: 10px; border-radius: 9px; overflow: hidden; background: rgba(0, 0, 0, .5); } .lv-b i { height: 100%; background: linear-gradient(90deg, #39c8ff, #8ff7ff); } .lv-b i + i { background: linear-gradient(90deg, #ffd34d, #fff3b8); transform-origin: 0 50%; animation: lvGrow .7s .3s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes lvGrow { from { transform: scaleX(0); } }
+@media (orientation: portrait) and (max-width: 700px) and (max-height: 680px) { .app.in-lobby .modes { grid-template-rows: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)); gap: 6px; } .app.in-lobby > .lobby { gap: 6px; } .app.in-lobby header .eyebrow { display: none; } #lvBar { padding-top: 4px; padding-bottom: 4px; } .app.in-lobby .menu-btn { min-height: 50px; } .app.in-lobby .mode.basic .mt b { font-size: 25px; } .app.in-lobby .mode.basic .mode-cta { margin-top: 2px; } .app.in-lobby .mode:not(.basic) .mt b { font-size: var(--fs-xl); } .app.in-lobby .mode .mt { gap: 1px; } .app.in-lobby .mode .mt small { font-size: 11px; line-height: 1.2; } }
+.lv-go { flex: none; font-size: var(--fs-sm); font-weight: 700; color: #cfe6da; white-space: nowrap; } .lvbar.alert { border-color: #ffd34d; } .lvbar.alert .lv-go { padding: 6px 10px; border-radius: 9px; background: #ffd34d; color: #2c1a00; font-weight: 800; }
+#lvUp { position: fixed; inset: 0; z-index: 57; display: flex; overflow-y: auto; box-sizing: border-box; padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); background: radial-gradient(circle at 50% 38%, rgba(48, 74, 42, .97), rgba(11, 19, 17, .985) 65%); color: #eef3ea; text-align: center; }
+.lv-in { margin: auto; width: min(460px, 100%); } #lvUp h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 42px; line-height: 1.15; color: #ffe06b; text-shadow: 0 3px 0 rgba(0, 0, 0, .5); animation: bxPop .45s cubic-bezier(.2, 1.6, .4, 1); } .lv-to { font-size: 21px; font-weight: 900; margin-top: 6px; } #lvUp p { margin: 20px 0 14px; font-weight: 700; }
+.lv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 18px; }
+.lv-card { display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 12px 4px; border: 2px solid #57705f; border-radius: 14px; background: linear-gradient(#22332f, #162220); color: inherit; font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; } .lv-card:hover, .lv-card:focus-visible { border-color: #ffd34d; } .lv-card.on { border-color: #ffd34d; transform: scale(1.06); box-shadow: 0 0 24px rgba(255, 211, 77, .5); }
+.lv-ic { width: 58px; height: 58px; font-size: 38px; line-height: 58px; text-align: center; } .lv-card b { font-size: var(--fs-lg); line-height: 1.2; } .lv-card span:not(.lv-ic) { font-size: var(--fs-sm); min-height: 1.3em; } .lv-card strong { font-size: 24px; line-height: 1.2; color: #ffd34d; } .lv-card small { color: #b9c9c2; font-size: var(--fs-sm); }
+.lv-left { margin: 0; } .lv-left.on { color: #ffd34d; font-weight: 700; } #lmArmy .lm-x { margin-left: auto; } #lmArmy .lv-tag { padding: 4px 8px; }
+.lv-list { display: grid; gap: 6px; } .lv-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 5px 10px 5px 6px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, .18); } .lv-row.has { border-color: #4a6a63; } .lv-row .lv-ic { flex: none; width: 42px; height: 42px; font-size: 27px; line-height: 42px; }
+.lv-n { flex: 1; min-width: 0; } .lv-n b { display: block; font-size: var(--fs-md); } .lv-n small { color: var(--muted); font-size: var(--fs-sm); } .lv-dots { display: flex; gap: 3px; margin-top: 5px; } .lv-dots i { flex: 1; max-width: 14px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .13); } .lv-dots i.on { background: #ffd34d; }
+.lv-v { flex: none; text-align: right; } .lv-v small { display: block; color: var(--muted); font-size: var(--fs-sm); } .lv-v b { color: var(--muted); } .lv-row.has .lv-v b { color: #ffd34d; } .lv-row .btn { flex: none; min-width: 42px; min-height: 40px; font-size: 20px; padding: 0; }
+@media (max-height: 480px) and (orientation: landscape) { #overlay .card:has(#ovAd:not([hidden])) .rw.solo { display: none; } #overlay .card:has(#ovAd:not([hidden])) #ovXp { padding-top: 2px; padding-bottom: 2px; } #overlay .card:has(#ovAd:not([hidden])) { gap: 5px; } .lv-in { width: min(600px, 100%); } #lvUp h2 { display: inline-block; font-size: 28px; } .lv-to { display: inline-block; margin: 0 0 0 12px; font-size: 18px; } #lvUp p { margin: 4px 0 8px; } .lv-cards { margin-bottom: 8px; } .lv-card { padding: 6px 4px; gap: 1px; } .lv-card .lv-ic { width: 44px; height: 44px; font-size: 30px; line-height: 44px; } .lv-list { grid-template-columns: 1fr 1fr; } #lmArmy .lm-box { width: min(760px, 100%); } }
 .lm-head { display: flex; align-items: center; gap: 10px; flex: none; }
 .lm-head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-2xl); line-height: 1.2; }
 .lm-ap { margin-left: auto; font-family: var(--f-mono); font-size: var(--fs-md); color: #c2a6ff; }
@@ -1457,6 +1477,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
   <section class="lobby game-lobby" id="lobby" hidden>
     <div class="lobby-bg" id="lobbyBg" aria-hidden="true"></div>
     <div class="lang-row"><button class="bk-chip" id="bkChip" type="button" hidden></button><button class="btn sm" id="fbBtn" type="button" data-open="lmFeedback" aria-label="의견 보내기" title="의견 보내기">📮</button><button class="btn sm" id="soundBtnLobby" type="button"></button><button class="btn sm" id="langBtn" type="button" aria-label="언어 / Language">🌐 English</button></div>
+    <button class="lvbar" id="lvBar" type="button" data-open="lmArmy"></button>
     <div class="modes">
       <div class="mode basic">
         <button class="mode-go" type="button" id="modeBasic" data-open="lmBasic"><span class="mi" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" draggable="false"></span><span class="mt"><b>기본 모드</b><small>정통 타워 디펜스</small><span class="mode-cta" aria-hidden="true">▶ 시작</span></span></button>
@@ -1493,6 +1514,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
           <h2 id="ovTitle">성문이 무너졌습니다</h2>
           <p id="ovText">웨이브 7까지 버텼습니다.</p>
           <div class="reward" id="ovReward" hidden aria-live="polite"></div>
+          <div class="lvbar" id="ovXp" hidden></div>
           <div class="ov-ad" id="ovAd" hidden><button class="btn sm" id="ovAdBtn" type="button"></button></div>
           <p class="aptip" id="ovApTip" hidden></p>
           <p id="ovNote">금화는 사라지고 전공만 남습니다.</p>
@@ -1524,6 +1546,14 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
   </div>
 </div>
 
+<div class="lm " id="lmArmy" role="dialog" aria-modal="true" aria-labelledby="lmArmyTitle" hidden>
+  <div class="lm-box">
+    <div class="lm-head"><b class="lv-tag" id="lvTag"></b><h2 id="lmArmyTitle">내 부대</h2><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
+    <p class="fine lv-left" id="lvLeft"></p>
+    <div class="lm-body"><div class="lv-list" id="lvList"></div></div>
+    <button class="btn" id="lvReset" type="button"></button>
+  </div>
+</div>
 <div class="lm " id="lmBasic" role="dialog" aria-modal="true" aria-labelledby="lmBasicTitle" hidden>
   <div class="lm-box">
     <div class="lm-head"><h2 id="lmBasicTitle">기본 모드</h2><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
@@ -1962,7 +1992,7 @@ function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dheld: p.dheld ? 1 : 0, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { xp: p.xp == null ? null : p.xp | 0, lvp: p.lvp && typeof p.lvp === 'object' ? p.lvp : {}, xday: typeof p.xday === 'string' ? p.xday : '', morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dheld: p.dheld ? 1 : 0, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -1989,6 +2019,23 @@ const SKILLS = [
   { id: 'spgold', sp: 1, icon: '🪙', name: '특수 시작 금화', per: 30,  max: 5, base: 16, fmt: v => `특수 모드 전용 · 시작 금화 추가 +${v}` },
   // 모험 로봇 전공 강화(radmg·raspd·rahp)는 뺐습니다. 로봇 강화는 모험 안에서 재료로만 합니다.
 ];
+// 레벨: 판마다 경험치가 쌓이고(져도 받음), 레벨이 오를 때마다 하나를 골라 계속 세집니다. 상점 강화(모든 무기 공통)와 더해지고, 방어전 모든 모드에 똑같이 적용(모험 로봇은 제외).
+// 고른 수의 합은 항상 (레벨 - 1) 이하. 남은 만큼은 로비 「내 부대」에서 고를 수 있음
+const LV_MAX = 30, LV_CAP = 10;
+const LVUP = [
+  { id: 'police', per: 4 }, { id: 'fire', per: 6, what: '느려지는 시간' }, { id: 'bumper', per: 4 }, { id: 'crane', per: 4 }, { id: 'flume', per: 1.5, what: '어는 시간' },
+  { id: 'gold', per: 10, icon: '💰', name: '시작 금화', what: '금화', flat: 1 }, { id: 'gate', per: 1, icon: '🛡️', name: '성문', what: '내구도', flat: 1 },
+];
+const XP_WIN = { easy: 60, normal: 90, hard: 130, hell: 170, crazy: 220, rush1: 40, rush2: 55, rush3: 70 }, XP_SP = 1.5, XP_CH = 400, XP_LOSE = .6, XP_MIN = 20;   // 폭주는 한 판이 1~2분이라 적게
+const xpWin = rk => rk.startsWith('ch:') ? XP_CH : rk.startsWith('sp:') ? Math.round((XP_WIN[rk.slice(3)] || 60) * XP_SP) : XP_WIN[rk] || 60;
+const xpNeed = l => l <= 1 ? 20 : 20 + 20 * l;   // l → l+1. 첫 판은 져도 2레벨이 됨
+const lvInfo = xp => { let l = 1; while (l < LV_MAX && xp >= xpNeed(l)) { xp -= xpNeed(l); l++; } return { l, xp, need: l < LV_MAX ? xpNeed(l) : 0 }; };
+const lvNow = () => lvInfo(prog.xp).l, lvUp = id => Math.max(0, Math.min(LV_CAP, prog.lvp[id] | 0)), LV_PER = Object.fromEntries(LVUP.map(x => [x.id, x.per])), lvVal = id => lvUp(id) * LV_PER[id];
+const lvTower = type => prog.lvp[type] && LV_PER[type] ? 1 + lvVal(type) / 100 : 1;   // 매 프레임 불리므로 가볍게
+const lvLeft = () => Math.max(0, lvNow() - 1 - LVUP.reduce((a, x) => a + lvUp(x.id), 0));
+if (prog.xp == null) {   // 레벨이 생기기 전의 기록: 그동안의 클리어·플레이 수로 계산해 줌
+  prog.xp = Object.entries(prog.rec).reduce((a, [k, v]) => { const c = v && v.clears | 0, n = v && v.plays | 0; return a + xpWin(k) * (c + Math.max(0, n - c) * .3); }, 0) | 0; saveProg();
+}
 const skillCost = (k, lv) => Math.max(1, Math.round(k.base * (lv + 1) * (k.sp ? 1 : .7)));   // 상점 강화 가격: 일반 강화는 30% 할인(특수 전용은 그대로)
 const skillLv = id => Math.min(SKILLS.find(k => k.id === id).max, prog.skills[id] | 0);
 const skillVal = id => { const k = SKILLS.find(x => x.id === id); return (k.sp && !isSpecial()) || k.adv ? 0 : skillLv(id) * k.per; };   // 모험 로봇 항목(adv)은 방어전에선 0, 모험에서만 advApBonus 로 적용
@@ -2062,18 +2109,18 @@ const ATK = {
 const LV_DMG = .6;
 const towerMax = t => Math.round((100 + skillVal('tdef')) * (1 + .5 * (t.lv - 1)));
 
-const FRZ_RATIO = [.4, .6, .8];   // 빙결총(방어전): 적이 얼어 있을 수 있는 최대 시간 비율(Lv.1·2·3). 여러 대를 놓아도 이 비율을 넘지 않음
+const frzRatio = k => FRZ_RATIO[k] * lvTower('flume'), FRZ_RATIO = [.4, .6, .8];   // 빙결총(방어전): 적이 얼어 있을 수 있는 최대 시간 비율(Lv.1·2·3). 여러 대를 놓아도 이 비율을 넘지 않음
 function stats(t, raw) {
   const d = TOWERS[t.type], k = t.lv - 1;
   return {
-    dmg: (d.nodmg && !raw ? 0 : d.dmg) * (1 + LV_DMG * k) * (t.heal ? HEAL.dmg : 1) * (t.jelly ? JELLY.dmg : 1) * (t.how ? HOW.dmg : 1) * (t.bm ? 0 : 1) * (raw ? 1 : (t.buff || 1) * (1 + (skillVal('dmg') + skillVal('spdmg')) / 100) * ((S && S.quizBuff) || 1)),
+    dmg: (d.nodmg && !raw ? 0 : d.dmg) * (1 + LV_DMG * k) * (t.heal ? HEAL.dmg : 1) * (t.jelly ? JELLY.dmg : 1) * (t.how ? HOW.dmg : 1) * (t.bm ? 0 : 1) * (raw ? 1 : (d.slow || d.freeze ? 1 : lvTower(t.type)) * (t.buff || 1) * (1 + (skillVal('dmg') + skillVal('spdmg')) / 100) * ((S && S.quizBuff) || 1)),
     range: d.range ? (d.range + (raw ? 0 : d.defRange || 0) + .35 * k + (t.how ? .6 : 0) + (t.bm === 'ball' ? 2.2 : 0) + (t.bm === 'wall' ? 1.2 : 0) + (t.bm === 'hook' ? 1.5 : 0) + (t.bm === 'whirl' ? 1.6 : 0)) * T * (raw ? 1 : nightK()) : 0,   // 방어전 빙결총은 피해가 없고(nodmg) 사거리가 짧습니다(defRange). 모험 로봇은 raw 수치라 그대로
     rate: d.rate * (t.jelly ? JELLY.rate / d.rate : 1) * Math.pow(.88, k) / (raw ? 1 : 1 + (skillVal('aspd') + skillVal('spaspd')) / 100),
     slow: d.slow ? Math.min(.7, d.slow + .08 * k) : 0,
-    slowDur: d.slowDur || 0,
+    slowDur: (d.slowDur || 0) * (raw ? 1 : lvTower(t.type)),
     splash: d.splash ? (d.splash + .15 * k) * T : 0,
     knock: d.knock ? (d.knock + .15 * k) * T : 0,
-    freeze: !d.freeze ? 0 : raw ? d.freeze + .1 * k : FRZ_RATIO[k] * d.rate * Math.pow(.88, k) / (1 + (skillVal('aspd') + skillVal('spaspd')) / 100),
+    freeze: !d.freeze ? 0 : raw ? d.freeze + .1 * k : frzRatio(k) * d.rate * Math.pow(.88, k) / (1 + (skillVal('aspd') + skillVal('spaspd')) / 100),
     income: d.income ? Math.round(d.income * [1, 1.8, 2.8][k] * (raw ? 1 : t.buff || 1)) : 0,
   };
 }
@@ -4286,7 +4333,7 @@ let S, occ, build = null, hover = null, sel = null, speed = 1, paused = false, t
 const FIRST_WAVE_DELAY = 12, NEXT_WAVE_DELAY = 5;
 function reset(diff, mode, chal, opt) {
   pend = null; moveFrom = null;
-  S = { mode: mode || (S ? S.mode : 'basic'), goldEarned: 0, eproj: [], strikes: [], aim: null, prevMap: S ? S.map : -1, diff: diff ?? (S ? S.diff : 0), chal: !!chal, time: 0, gold: 180 + skillVal('gold'), lives: 20 + skillVal('def'), wave: 0, waveActive: false, queue: [], spawnT: 0, enemies: [], towers: [], proj: [], balls: [], walls: [], whirls: [], fx: [], over: false, won: false, autoT: FIRST_WAVE_DELAY, slowAll: 0, itemUsed: {}, hazards: [], planes: [] };
+  S = { mode: mode || (S ? S.mode : 'basic'), goldEarned: 0, eproj: [], strikes: [], aim: null, prevMap: S ? S.map : -1, diff: diff ?? (S ? S.diff : 0), chal: !!chal, time: 0, gold: 180 + skillVal('gold') + lvVal('gold'), lives: 20 + skillVal('def') + lvVal('gate'), wave: 0, waveActive: false, queue: [], spawnT: 0, enemies: [], towers: [], proj: [], balls: [], walls: [], whirls: [], fx: [], over: false, won: false, autoT: FIRST_WAVE_DELAY, slowAll: 0, itemUsed: {}, hazards: [], planes: [] };
   S.rush = !chal && opt && opt.rush ? opt.rush : 0;
   S.demo = !!(S.rush && opt.demo); $('ovDemoBtn').hidden = !S.demo; $('ovDemoBtn').textContent = tr('기본 모드 시작'); $('restartBtn').textContent = tr(S.demo ? '한 번 더' : '같은 난이도 다시'); $('restartBtn').classList.toggle('primary', !S.demo);
   MAX_WAVE = S.rush ? rushSt().n.length : S.chal ? 20 : (isSpecial() ? SP_WAVES : WAVES)[Math.min(4, S.diff | 0)];
@@ -4731,7 +4778,7 @@ function fortDistAt(x, y) {   // 길 위에서 (x, y)에 가장 가까운 지점
 }
 function fortSetup() {
   Object.assign(MAP, geomOf(fortWpFull(), fortCols())); setMap(S.map);
-  S.bot = fortNew(); S.go = true; S.started = false; S.gold = FORT.gold; S.ruins = []; S.siege = false; S.gateDown = false; S.stage = 0; S.bigT = 12; S.bigCombo = 0; S.alarm = false; S.fmax = FORT.max; S.fspd = 1; S.fwall = 1; S.fcd = FORT.skillCd; S.lava = []; S.lavaT = 6; S.fog = null; S.jail = null; S.lord = null; S.lordDead = false;
+  S.bot = fortNew(); S.go = true; S.started = false; S.gold = FORT.gold + lvVal('gold'); S.ruins = []; S.siege = false; S.gateDown = false; S.stage = 0; S.bigT = 12; S.bigCombo = 0; S.alarm = false; S.fmax = FORT.max; S.fspd = 1; S.fwall = 1; S.fcd = FORT.skillCd; S.lava = []; S.lavaT = 6; S.fog = null; S.jail = null; S.lord = null; S.lordDead = false;
   S.fortApMul = FORT_STAGES[FORT_STAGE].ap; S.gateD = fortDistAt(16 * T + 110, 8 * T + 30); S.baseD = 0; S.outpost = FORT_LEGACY && FORT_STAGE === 1 ? { x: OUTPOST.x * T, y: OUTPOST.y * T, r: OUTPOST.r * T, p: 0, cap: false, d: fortDistAt(41.5 * T, OUTPOST.y * T) } : null;
   S.enemies = FORT_SPOTS.map(([kind, c, r, o]) => { const G = FORT_GUN[kind], hp = Math.round(G.hp * (c >= 16 ? 1.6 : 2.3) * (kind === 'gun' || kind === 'mortar' || kind === 'flame' || kind === 'shock' ? FORT.gunHp * fortHpMul() : 1)); return { type: 'turret', kind, outer: o, fixed: true, lane: 0, d: 1000, x: c * T + (kind === 'keep' ? 60 : kind === 'gate' ? 24 : 30), y: r * T + (kind === 'keep' ? 46 : 30), hp, maxHp: hp, hpScale: 1, alive: true, slowT: 0, slowF: 0, flash: 0, cd: 1, stun: 0, ang: 0 }; });
   for (const e of S.enemies) if (e.outer) e.od = fortDistAt(e.x, e.y);
@@ -5772,7 +5819,7 @@ function bossAim(e, dt) {
   floatText(tg.x, tg.y - 30, tr('조준 포격!'), '#ff6a4d'); if (!reduceMotion) S.shake = Math.max(S.shake || 0, 6); haptic(35); SND.boom && SND.boom();
 }
 function freezeFoe(e, dur, lv) {   // 풀린 뒤에는 비율만큼 쉬어야 다시 얼릴 수 있음(여러 대가 이어 얼리지 못하게). 보스는 정지 시간이 절반
-  const p = FRZ_RATIO[lv - 1], cycle = dur / p, d = e.type === 'boss' || e.type === 'lord' || ENEMIES[e.type].rush && rushBoss(e) ? dur * .5 : dur;
+  const p = frzRatio(lv - 1), cycle = dur / p, d = e.type === 'boss' || e.type === 'lord' || ENEMIES[e.type].rush && rushBoss(e) ? dur * .5 : dur;
   if (e.rageT > 0 || (e.frzEnd != null && S.time - e.frzEnd < cycle - dur - .05)) return;
   e.frzEnd = S.time + d; slowDown(e, 1, d);
  
@@ -6040,6 +6087,48 @@ const Y8 = (() => {
   if (ids.app && ids.game) { addEventListener('y8sdk.ready', ready, { once: true }); if (window.y8 && y8.emitReadyEvent) y8.emitReadyEvent(); }
   return me;
 })();
+// ---------- 레벨: 결과 화면의 경험치, 레벨 업 카드, 로비 막대, 「내 부대」 창 ----------
+if (IS_EN) Object.assign(EN, { '레벨 업!': 'Level up!', '하나를 고르세요. 계속 쌓여요': 'Pick one. It lasts forever', '나중에 고르기': 'Choose later', '내 부대': 'My army', '경험치': 'XP', '오늘 첫 승 경험치 ×2': 'First win: XP ×2', '한 판 이기면 레벨 업!': 'One win to level up!', '최고 레벨': 'Max level', '공격력': 'Damage', '느려지는 시간': 'Slow time', '어는 시간': 'Freeze time', '시작 금화': 'Starting gold', '금화': 'Gold', '성문': 'Gate', '내구도': 'Durability', '지금 +{n}': 'Now +{n}', '{n}개 고를 수 있어요': '{n} to pick', '레벨이 오르면 하나씩 고를 수 있어요. 고른 만큼 계속 세져요.': 'Pick one each time you level up. Every pick is permanent.', '↺ 처음부터 다시 고르기': '↺ Reset and pick again', '한 번 더 누르면 모두 비워요': 'Tap again to reset', '해금하면 고를 수 있어요': 'Unlock it first', '고르기 {n}': 'Pick {n}', '{name} 키우기': 'Upgrade {name}' });
+const lvUnit = (x, n) => '+' + Math.round(x.per * n * 10) / 10 + (x.flat ? '' : '%'), lvName = x => x.flat ? tr(x.name) : TOWERS[x.id].name, lvWhat = x => tr(x.what || '공격력');
+const lvCan = x => lvUp(x.id) < LV_CAP && (x.flat || prog.unlocked.includes(x.id));
+const lvIcon = x => x.flat ? `<span class="lv-ic" aria-hidden="true">${x.icon}</span>` : `<canvas class="lv-ic" width="96" height="96" data-lvt="${x.id}" aria-hidden="true"></canvas>`;
+const lvDraw = box => { for (const c of box.querySelectorAll('canvas[data-lvt]')) { const g = c.getContext('2d'); g.setTransform(1.6, 0, 0, 1.6, 0, 0); drawTower(g, c.dataset.lvt, 30, 32, 1, -.7); } };
+const xpDay = () => new Date().toDateString(), xpFirst = () => prog.xday !== xpDay();
+const lvBarHtml = (lv, l, r, a, b, n) => `<b class="lv-tag">Lv.${lv}</b><span class="lv-m"><span class="lv-r"><span>${l}</span><span>${r}</span></span><span class="lv-b"><i style="width:${a}%"></i><i style="width:${b}%"></i></span></span>${n || ''}`;
+let lvTm = 0;
+function xpEnd(rk, won, part) {   // 판이 끝났을 때 한 번. rk: 기록 이름, part: 막아낸 비율
+  const w = xpWin(rk), was = lvInfo(prog.xp), dbl = won && xpFirst(), got = was.l >= LV_MAX ? 0 : won ? w * (dbl ? 2 : 1) : Math.max(XP_MIN, Math.round(w * Math.min(1, part) * XP_LOSE));
+  if (won) prog.xday = xpDay();
+  prog.xp += got; saveProg();
+  const now = lvInfo(prog.xp), up = now.l - was.l, box = $('ovXp'), pc = v => Math.round(v * 1000) / 10; box.hidden = false;
+  box.innerHTML = now.need ? lvBarHtml(now.l, tr('경험치') + ' <b class="xg">+' + got + '</b>' + (dbl ? ' <em>×2</em>' : ''), !up && now.need - now.xp <= w * (xpFirst() ? 2 : 1) ? '<b class="xg">' + tr('한 판 이기면 레벨 업!') + '</b>' : now.xp + ' / ' + now.need, up ? 0 : pc(was.xp / now.need), pc((up ? now.xp : got) / now.need)) : lvBarHtml(now.l, tr('최고 레벨'), '', 100, 0);
+  clearTimeout(lvTm); if (up > 0 && lvLeft()) lvTm = setTimeout(() => { if (S && S.over && !inLobby && !$('overlay').hidden) lvOpen(was.l, now.l, up); }, won ? 1500 : 1000);
+}
+function lvClose() { clearTimeout(lvTm); const e = document.getElementById('lvUp'); if (e) e.remove(); }
+function lvOpen(from, to, n) {   // 카드 세 장 중 하나. n: 이번에 고를 횟수
+  lvClose(); const pool = LVUP.filter(lvCan); if (!pool.length || !lvLeft()) return;
+  const tw = pool.filter(x => !x.flat).sort(() => Math.random() - .5), fl = pool.filter(x => x.flat).sort(() => Math.random() - .5), pick = [...tw.slice(0, 2), ...fl.slice(0, 1)];   // 무기 둘 + 금화·성문 중 하나, 모자라면 나머지로 채움
+  for (const x of [...tw, ...fl]) if (pick.length < 3 && !pick.includes(x)) pick.push(x);
+  const el = document.createElement('div'); el.id = 'lvUp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tr('레벨 업!'));
+  el.innerHTML = `<div class="lv-in"><h2>${tr('레벨 업!')}</h2><div class="lv-to">Lv.${from} → Lv.${to}</div><p>${tr('하나를 고르세요. 계속 쌓여요')}</p><div class="lv-cards">${pick.map(x => `<button type="button" class="lv-card" data-lvpick="${x.id}">${lvIcon(x)}<b>${lvName(x)}</b><span>${x.flat ? '' : lvWhat(x)}</span><strong>${lvUnit(x, 1)}</strong><small>${tr('지금 +{n}', { n: lvUnit(x, lvUp(x.id)).slice(1) })}</small></button>`).join('')}</div><button type="button" class="btn sm" data-lvlater>${tr('나중에 고르기')}</button></div>`;
+  document.body.appendChild(el); lvDraw(el); SND.unlock(); haptic(20); let done = performance.now() + 350;   // 막 뜬 순간의 잘못 누름 방지
+  el.addEventListener('click', e => {
+    if (performance.now() < done) return; if (e.target.closest('[data-lvlater]')) { lvClose(); return; }
+    const b = e.target.closest('[data-lvpick]'); if (!b) return; done = Infinity; lvPick(b.dataset.lvpick); b.classList.add('on'); SND.unlock();
+    setTimeout(() => { if (!el.isConnected) return; if (n > 1 && lvLeft()) lvOpen(from, to, n - 1); else lvClose(); }, reduceMotion ? 250 : 520);
+  });
+}
+function lvPick(id) { const x = LVUP.find(k => k.id === id); if (!x || !lvCan(x) || !lvLeft()) return false; prog.lvp[id] = lvUp(id) + 1; saveProg(); return true; }
+function renderLv() {
+  const v = lvInfo(prog.xp), left = LVUP.some(lvCan) ? lvLeft() : 0, bar = $('lvBar'); bar.classList.toggle('alert', left > 0);
+  bar.innerHTML = lvBarHtml(v.l, v.need ? xpFirst() ? '<em>' + tr('오늘 첫 승 경험치 ×2') + '</em>' : tr('경험치') : tr('최고 레벨'), v.need ? v.xp + ' / ' + v.need : '', v.need ? Math.round(v.xp / v.need * 100) : 100, 0, `<span class="lv-go">${left ? tr('고르기 {n}', { n: left }) : tr('내 부대') + ' ›'}</span>`);
+  $('lmArmyTitle').textContent = tr('내 부대'); $('lvTag').textContent = 'Lv.' + v.l; $('lvLeft').textContent = left ? tr('{n}개 고를 수 있어요', { n: left }) : tr('레벨이 오르면 하나씩 고를 수 있어요. 고른 만큼 계속 세져요.'); $('lvLeft').classList.toggle('on', left > 0);
+  $('lvList').innerHTML = LVUP.map(x => { const n = lvUp(x.id), own = x.flat || prog.unlocked.includes(x.id);
+    return `<div class="lv-row${n ? ' has' : ''}">${lvIcon(x)}<div class="lv-n"><b>${lvName(x)}</b>${own ? `<span class="lv-dots" aria-label="${n}/${LV_CAP}">${Array.from({ length: LV_CAP }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>` : `<small>🔒 ${tr('해금하면 고를 수 있어요')}</small>`}</div><div class="lv-v"><small>${lvWhat(x)}</small><b>${lvUnit(x, n)}</b></div>${left ? `<button type="button" class="btn sm primary" data-lvadd="${x.id}" aria-label="${tr('{name} 키우기', { name: lvName(x) })}"${lvCan(x) ? '' : ' disabled'}>+</button>` : ''}</div>`; }).join(''); lvDraw($('lvList'));
+  const rs = $('lvReset'); delete rs.dataset.arm; rs.textContent = tr('↺ 처음부터 다시 고르기'); rs.hidden = !LVUP.some(x => lvUp(x.id));
+}
+document.getElementById('lvList').addEventListener('click', e => { const b = e.target.closest('[data-lvadd]'); if (!b) return; const id = b.dataset.lvadd; if (lvPick(id)) { SND.unlock(); renderLv(); const q = $('lvList').querySelector('[data-lvadd="' + id + '"]'); if (q) q.focus({ preventScroll: true }); } });
+document.getElementById('lvReset').addEventListener('click', () => { const b = $('lvReset'); if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = tr('한 번 더 누르면 모두 비워요'); setTimeout(() => { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = tr('↺ 처음부터 다시 고르기'); } }, 3000); return; } prog.lvp = {}; saveProg(); renderLv(); });
 function endGame(won) {
   S.over = true; S.won = won; build = null; if (won) SND.win(); else SND.lose();
   if (S.rush) { rushEnd(won); return; }
@@ -6072,7 +6161,7 @@ function endGame(won) {
     : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (earned ? ' ' + tr('버틴 보상: 전공 +{n}', { n: earned }) : '') + (S.affGain ? ' 💗 ' + tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name }) : '');
   $('ovNote').textContent = tr('금화는 사라지고 전공만 남습니다. 보유 전공 {n}.', { n: prog.ap }) + (S.scrapGot ? ' 🔩 ' + tr('폐부품 +{n} (로비 상점 → 주사위)', { n: S.scrapGot }) : '') + (!prog.apTip && prog.ap > 0 && !S.chal ? '' : unlockHint());   // 처음 한 번 나오는 전공 설명과 내용이 겹치면 생략
   { const tip = $('ovApTip'), first = !prog.apTip && prog.ap > 0 && !S.chal; tip.hidden = !first; if (first) { tip.textContent = '🏅 ' + tr('전공은 게임이 끝날 때마다 쌓이는 점수예요. 로비 상점에서 잠긴 무기를 해금하고 패시브를 키우는 데 써요.'); prog.apTip = true; saveProg(); } }   // 처음 전공이 생겼을 때 한 번만 설명
-  showReward(won, earned, goldAp, spAp); Y8.offer(won ? earned + goldAp + spAp : 0);
+  showReward(won, earned, goldAp, spAp); xpEnd(rk, won, MAP.fort ? (S.turrets || []).filter(e => !e.alive).length / Math.max(1, (S.turrets || []).length) : Math.max(0, S.wave - (S.waveActive ? 1 : 0)) / MAX_WAVE); Y8.offer(won ? earned + goldAp + spAp : 0);
   $('overlay').hidden = false;
 }
 // 전공으로 무기를 해금한다는 안내(잠긴 무기가 있을 때만): 살 수 있으면 바로 알려 주고, 아니면 다음 무기까지 얼마나 모자란지 알려 줍니다.
@@ -7042,7 +7131,7 @@ function startGame(i, mode = 'basic', chal = false, opt = null) {
   if (chal && (!spCrazyCleared() || i !== DIFFS.length - 1)) return;
   if (!diffOpen(i, mode)) return;
   if (!chal && !(opt && opt.rush) && (prog.dnew || []).includes(mode + ':' + i)) { prog.dnew = prog.dnew.filter(x => x !== mode + ':' + i); saveProg(); }
-  lmClose(false); lobbyDiff = i; Y8.offer(0);
+  lmClose(false); lobbyDiff = i; Y8.offer(0); lvClose();
   document.body.classList.add('playing'); try { const q = getSelection(); if (q && !q.isCollapsed) q.removeAllRanges(); } catch (e) { /* 선택 없음 */ }
   for (const b of $('shop').children) if (b.dataset.type) drawShopIcon(b, b.dataset.type);
   reset(i, mode, chal, opt); panelKey = ''; inLobby = false;
@@ -7173,7 +7262,7 @@ function renderLobby() { rushTopUp();
   renderRushBox();
   { const ok = rushOpen(), ms = $('modeSpecial'), ab = $('advBtn'); ms.classList.toggle('locked', !ok); { const b = $('rushTry'), show = !ok || !!window.__devUnlock; b.hidden = !show; b.textContent = '🎆 ' + tr('맛보기'); b.setAttribute('aria-label', tr('폭주 맛보기')); ms.classList.toggle('has-try', show); } ab.classList.remove('locked'); ms.querySelector('small').textContent = ok ? tr('위험을 감수하고 전공을 더') : '🔒 ' + (IS_EN ? 'Clear Normal' : tr('기본 모드 노멀 클리어 후 열려요')); ab.querySelector('small').textContent = tr('로봇을 타고 사냥'); }
   { const ok = spCrazyCleared(), mc = $('modeChal'); mc.classList.toggle('locked', !ok); mc.querySelector('small').textContent = ok ? tr('길과 규칙이 다른 특별 맵') : '🔒 ' + tr('특수 모드 크레이지 클리어 후 열려요'); }
-  renderSkills(); renderMaps(); renderAffShop(); renderBoxShop();
+  renderSkills(); renderMaps(); renderAffShop(); renderBoxShop(); lvClose(); renderLv();
   for (const [box, mode] of [['diffs', 'basic'], ['diffsSp', 'special']]) $(box).innerHTML = DIFFS.map((D, i) => {
     const r = prog.rec[recKey(D.id, mode)] || { plays: 0, clears: 0, best: null };
     const open = diffOpen(i, mode);
@@ -13410,7 +13499,7 @@ const advCanBuy = c => Object.entries(c).every(([k, n]) => ADV.mats[k] >= n);
 // ---------- 타워 스탯(현재 패시브·타워 정비 반영) ----------
 // 방어전 stats() 와 같은 식에서 판마다 달라지는 값(호감도 퀴즈 버프 등)만 뺀, 로비에서 보여 주는 "지금 기준" 수치입니다.
 function towerStatRow(type, lv) {
-  const r = stats({ type, lv }, true), dmg = r.dmg * (1 + skillVal('dmg') / 100), rate = r.rate / (1 + skillVal('aspd') / 100);
+  const r = stats({ type, lv }, true), k = lvTower(type), dmg = r.dmg * (r.slow || r.freeze ? 1 : k) * (1 + skillVal('dmg') / 100), rate = r.rate / (1 + skillVal('aspd') / 100); r.slowDur = Math.round(r.slowDur * k * 100) / 100; r.freeze *= k;
   return { dmg, rate, dps: dmg / rate, range: r.range / T, slow: r.slow, slowDur: r.slowDur, splash: r.splash / T, knock: r.knock / T, freeze: r.freeze };
 }
 const fmtN = v => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toString();
@@ -13589,7 +13678,7 @@ function demoSetup() {   // 길이 사거리에 가장 많이 드는 칸에 무�
   S.gold = 200; S.autoT = 2.4; RX.ch = 8;   // 필살기는 조금 채운 채로
 }
 function demoEnd() {
-  rushIntroOff(); $('ovEyebrow').textContent = '🎆 ' + tr('폭주 맛보기'); $('ovTitle').textContent = RX.best ? tr('한 방에') + ' ' + tr('{n}대!', { n: RX.best }) : tr('폭주 맛보기 끝!');
+  $('ovXp').hidden = true; rushIntroOff(); $('ovEyebrow').textContent = '🎆 ' + tr('폭주 맛보기'); $('ovTitle').textContent = RX.best ? tr('한 방에') + ' ' + tr('{n}대!', { n: RX.best }) : tr('폭주 맛보기 끝!');
   $('ovText').textContent = tr('기본 모드 노멀을 깨면 폭주 1~3단계가 열려요.'); $('ovNote').textContent = tr('맛보기는 보상과 기록이 남지 않아요.'); $('ovApTip').hidden = true; $('ovReward').hidden = true; $('overlay').hidden = false;
   const vc = viewCenter(); for (let i = 0; i < 2 + rushLvl(); i++) rushBoom(vc.x + (Math.random() - .5) * 260, vc.y + (Math.random() - .5) * 260, 120, 40);
 }
@@ -13875,7 +13964,7 @@ function rushEnd(won) {   // 결과: 전공은 RUSH_ST의 ap·again(특수 모�
   $('ovText').textContent = won ? tr('클리어 시간 {t}', { t: mmss(S.time) }) : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (ap ? ' ' + tr('버틴 보상: 전공 +{n}', { n: ap }) : '');
   $('ovNote').textContent = tr('보유 전공 {n}', { n: prog.ap }); $('ovApTip').hidden = true;
   const box = $('ovReward'); box.hidden = false; box.innerHTML = `<div class="rw" style="animation-delay:.1s,.6s"><span>${tr('한 방 최고')}</span><span class="gold">${RX.best ? tr('{n}대', { n: RX.best }) : '—'}</span></div>` + (S.scrapGot ? `<div class="rw sub solo" style="animation-delay:.2s,.7s"><span>${ico('scrap')} ${tr('폐부품 +{n} (로비 상점 → 주사위)', { n: S.scrapGot })}</span></div>` : '') + (nx ? `<div class="rw sub solo" style="animation-delay:.3s,.8s"><span>🎆 ${tr('폭주 {n}가 열렸어요!', { n: tr('{n}단계', { n: S.rush + 1 }) })}</span></div>` : '') + (S.affGain ? `<div class="rw sub solo" style="animation-delay:.35s,.9s"><span>💗 ${tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name })}</span></div>` : '');
-  Y8.offer(won ? ap : 0);
+  xpEnd(rk, won, part); Y8.offer(won ? ap : 0);
   $('overlay').hidden = false;
   if (won) { const vc = viewCenter(); for (let i = 0; i < 2 + rushLvl(); i++) rushBoom(vc.x + (Math.random() - .5) * 260, vc.y + (Math.random() - .5) * 260, 120, 40); }
 }
