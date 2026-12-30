@@ -516,7 +516,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); out
   color: #1d1606; background: var(--brass); border: 0; border-radius: 22px; padding: 10px 16px; cursor: pointer;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
 }
-.chat-fab[hidden] { display: none; }
+.chat-fab[hidden], body.playing .chat-fab { display: none; }   /* 전투 중에는 💗 칸이 같은 호감도를 보여 주고 대화도 엽니다 */
+@media (min-width: 921px) { body.chat-new .affbox::before { content: ""; position: absolute; left: 7px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #e65a4f; } }   /* 볼트의 새 말이 있을 때(예전 왼쪽 아래 버튼의 숫자 표시 대신) */
 .chat-fab:hover { filter: brightness(1.08); }
 .chat-fab:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .fab-badge { font-family: var(--f-mono); font-size: var(--fs-xs); color: #fff; background: var(--danger); border-radius: 9px; min-width: 18px; padding: 1px 5px; text-align: center; }
@@ -6375,7 +6376,7 @@ function showReward(won, clearAp, goldAp, spAp) {
   const g = Math.max(0, Math.round(S.gold || 0));   // 남은 금화
   let html = '';
   if (clearAp) html += '<div class="rw sub" style="animation-delay:.1s,.4s"><span>' + tr('클리어 보상') + '</span><span class="ap" style="animation-delay:.45s">' + AP_N + ' +' + clearAp + '</span></div>';
-  html += '<div class="rw" style="animation-delay:' + (clearAp ? '.35s,.9s' : '.1s,.6s') + '"><span>🪙 ' + tr('남은 금화') + ' <span class="gold" id="rwGold">' + (reduceMotion ? g.toLocaleString() : '0') + '</span></span><span class="ap">' + AP_N + ' +' + goldAp + '</span></div>';
+  html += '<div class="rw" style="animation-delay:' + (clearAp ? '.35s,.9s' : '.1s,.6s') + '"><span>' + ico('coin') + ' ' + tr('남은 금화') + ' <span class="gold" id="rwGold">' + (reduceMotion ? g.toLocaleString() : '0') + '</span></span><span class="ap">' + AP_N + ' +' + goldAp + '</span></div>';
   if (spAp) html += '<div class="rw sub" style="animation-delay:' + (clearAp ? '.6s,1.2s' : '.35s,.9s') + '"><span>⚡ ' + (S.chal ? tr('도전 모드 보너스 ×{m}', { m: Math.round(apMulNow() * 100) / 100 }) : tr('특수 모드 보너스 ×{m}', { m: SPECIAL.apMul })) + '</span><span class="ap" style="animation-delay:1.3s">' + AP_N + ' +' + spAp + '</span></div>';
   html += '<div class="rw sub solo" style="animation-delay:' + (clearAp ? '.8s,1.4s' : '.5s,1.1s') + '"><span>💗 ' + (S.affGain ? tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name }) : tr('로비에서 대화 상대를 고르면 클리어마다 호감도 +{n}', { n: AFF_CLEAR })) + '</span></div>';
   box.innerHTML = html;
@@ -7025,7 +7026,7 @@ document.addEventListener('click', e => {
 });
 // ---------- 의견함: 글을 개발자의 구글 시트로 보냅니다(docs/feedback). 보내기만 하고, 게임에서는 아무것도 읽지 않습니다. ----------
 // url: Apps Script 웹 앱 주소(…/exec). 비어 있으면 보내기가 꺼집니다. ver: 출시할 때마다 바꿉니다.
-const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'test-1230', vname: '', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.test.feedback.v1' };
+const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'test-1230b', vname: '', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.test.feedback.v1' };
 FEEDBACK.url = '';   // 의견함·통계를 보내지 않음
 const fbPlatform = () => { const c = document.documentElement.classList; return c.contains('ait') ? 'toss' : c.contains('android') ? 'googleplay' : /(^|\.)(itch\.zone|itch\.io)$/.test(location.hostname) ? 'itch' : 'web'; };   // ait·android 표시는 각 앱 빌드 스크립트가 붙임
 let fbType = 'etc', fbId = null, fbBusy = false;
@@ -8239,7 +8240,7 @@ function updateFab() {
   const label = P ? P.name : tr('대화 상대');
   const lab2 = P ? `${label} 💗${Math.floor(affOf(P))}` : label;
   if ($('fabName').textContent !== lab2) $('fabName').textContent = lab2;
-  $('fabBadge').hidden = !n; if (n) $('fabBadge').textContent = Math.min(9, n);
+  document.body.classList.toggle('chat-new', n > 0); $('fabBadge').hidden = !n; if (n) $('fabBadge').textContent = Math.min(9, n);
   $('chatBadgeM').hidden = !n; if (n) $('chatBadgeM').textContent = Math.min(9, n);
   $('menuChatBadge').hidden = !n; if (n) $('menuChatBadge').textContent = Math.min(9, n);
 }
@@ -8582,7 +8583,7 @@ function bindTips(bar, sel_, textFn, ref, ms, noTouch) {   // 길게 누르면(�
   bar.addEventListener('mouseleave', () => { clearTimeout(hov); tipHide(); });
 }
 bindTips($('itemsBar'), '[data-item],[data-affbox],[data-robot],[data-rmode]', itemTipText);
-bindTips($('shop'), '.tcard[data-type]', el => { const d = TOWERS[el.dataset.type]; if (!d) return ''; const lock = !isUnlocked(el.dataset.type); return '<b>' + tr(d.name) + '</b> · 🪙' + d.cost + (lock ? ' · 🔒 ' + d.ap + ' ' + AP_N : '') + '<br>' + d.desc; });
+bindTips($('shop'), '.tcard[data-type]', el => { const d = TOWERS[el.dataset.type]; if (!d) return ''; const lock = !isUnlocked(el.dataset.type); return '<b>' + tr(d.name) + '</b> · ' + ico('coin') + d.cost + (lock ? ' · 🔒 ' + d.ap + ' ' + AP_N : '') + '<br>' + d.desc; });
 $('itemsBar').addEventListener('click', e => {
   if (e.target.closest('[data-affbox]')) { openChat(); return; }
   if (e.target.closest('[data-robot]')) { const rb = e.target.closest('[data-robot]'); if (!robotOpen()) scrapTip(tr('🤖 모험 로봇은 하드부터 열려요. 폐부품 {n}개로 최대 3마리까지 불러 길을 따라 함께 싸워요.', { n: robotCost() })); else if (!rb.disabled) robotDeploy(); itemsKey = ''; return; }
