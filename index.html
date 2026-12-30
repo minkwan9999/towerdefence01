@@ -1279,12 +1279,12 @@ html.cg { --fs-2xs: 11px; } html.cg #fbBtn { display: none; } @media (max-width:
 .chalbox .cstages.eq { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 375px) { html[lang="en"] .chalbox .cstages.eq .btn { font-size: var(--fs-sm); padding-left: 2px; padding-right: 2px; gap: 3px; white-space: nowrap; } }
 .chalbox .cstages .btn small { display: block; font-size: var(--fs-xs); opacity: .75; font-weight: 600; }
-.sp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
+.sp-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: none; }
 .sp-seg button { position: relative; height: 56px; border-radius: 10px; border: 2px solid var(--line); background: rgba(255,255,255,.03); color: #9aa39d; font-family: var(--f-display); font-size: 24px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0; cursor: pointer; }
-.sp-seg button i { font-style: normal; font-size: 22px; }
+.sp-seg button i { font-style: normal; font-size: 22px; } .seg-t { display: grid; line-height: 1.15; } .seg-t small { font: 600 11px/1.3 var(--f-body); }
 .sp-seg .on { border-color: #c2a6ff; background: linear-gradient(180deg, rgba(194,166,255,.3), rgba(194,166,255,.08)); color: #e9deff; }
 html[lang="en"] .sp-seg button { font-size: 18px; gap: 6px; }
-@media (max-width: 350px) { html[lang="en"] .sp-seg button { font-size: 15px; gap: 4px; padding-left: 4px; padding-right: 4px; } }
+@media (max-width: 380px) { html[lang="en"] .sp-seg button { font-size: 15px; gap: 4px; padding-left: 4px; padding-right: 4px; } html[lang="en"] .sp-seg button i { font-size: 16px; } html[lang="en"] .seg-t small { font-size: 10px; } }
 .seg-new { position: absolute; top: -8px; right: -4px; background: #ff3d6e; color: #fff; font: 800 11px/1 var(--f-body); padding: 4px 7px; border-radius: 9px; }
 .sp-pane { display: flex; flex-direction: column; gap: inherit; min-height: 0; } .sp-pane[hidden] { display: none; }
 .sp-pane { gap: 8px; }
@@ -1586,7 +1586,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
 <div class="lm " id="lmSpecialInfo" role="dialog" aria-modal="true" aria-labelledby="lmSpecialInfoTitle" hidden>
   <div class="lm-box">
     <div class="lm-head"><h2 id="lmSpecialInfoTitle">특수 모드 설명</h2><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
-    <div class="lm-body lm-text"><p>기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요.</p><p>타워 내구도는 저절로 차지 않아요. 0이 되면 타워가 파괴돼서 사라지고 금화는 돌려받지 못해요. 강화하면 내구도가 가득 차요.</p><p>클리어하면 받는 전공(클리어 보상 + 남은 금화 보상)가 2배예요.</p><p>폭주는 기본 모드 노멀을, 개전은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.</p><p>전공 패시브 「타워 내구도 증가」는 특수 모드에서만 효과가 있어요.</p></div>
+    <div class="lm-body lm-text"><p>기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요.</p><p>타워 내구도는 저절로 차지 않아요. 0이 되면 타워가 파괴돼서 사라지고 금화는 돌려받지 못해요. 강화하면 내구도가 가득 차요.</p><p>클리어하면 받는 전공(클리어 보상 + 남은 금화 보상)가 2배예요.</p><p>폭주는 기본 모드 노멀을, 역습은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.</p><p>전공 패시브 「타워 내구도 증가」는 특수 모드에서만 효과가 있어요.</p></div>
   </div>
 </div>
 <div class="lm " id="lmFeedback" role="dialog" aria-modal="true" aria-labelledby="lmFeedbackTitle" hidden>
@@ -1692,7 +1692,7 @@ try {
 const perfLevel = () => perfMode === 'high' ? -1 : perfMode === 'save' ? 2 : perfLv;
 const perfFps = () => { const l = perfLevel(); return l < 0 ? 0 : PERF_LV[l].fps; };   // 0 = 제한 없음
 const PERF_TOUCH = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
-const perfHeavy = () => PERF_TOUCH && perfLevel() >= 0 && !A.on && !inLobby && (isSpecial() || S.diff >= 3);   // 휴대폰의 개전·도전·폭주와 기본 헬·크레이지: 발열을 줄이려고 초당 40장으로 제한(고화질 모드는 제한 없음)
+const perfHeavy = () => PERF_TOUCH && perfLevel() >= 0 && !A.on && !inLobby && (isSpecial() || S.diff >= 3);   // 휴대폰의 역습·도전·폭주와 기본 헬·크레이지: 발열을 줄이려고 초당 40장으로 제한(고화질 모드는 제한 없음)
 const perfDprCap = () => { const l = perfLevel(); return l < 0 ? 9 : PERF_LV[l].dpr; };
 // 번지는 빛(shadowBlur)은 모바일 GPU에 가장 무거운 그리기라서, 1단계 이상(자동 하향·절전)에서는 모두 끕니다. 0단계와 고화질은 그대로입니다.
 const perfGlowRefresh = () => { perfGlowOff = perfLevel() >= 1; };
@@ -2027,7 +2027,7 @@ const LVUP = [
   { id: 'police', per: 4 }, { id: 'fire', per: 6, what: '느려지는 시간' }, { id: 'bumper', per: 4 }, { id: 'crane', per: 4 }, { id: 'flume', per: 1.5, what: '어는 시간' },
   { id: 'gold', per: 10, icon: '💰', name: '시작 금화', what: '금화', flat: 1 }, { id: 'gate', per: 1, icon: '🛡️', name: '성문', what: '내구도', flat: 1 },
 ];
-const XP_WIN = { easy: 60, normal: 90, hard: 130, hell: 170, crazy: 220, rush1: 40, rush2: 55, rush3: 70 }, XP_SP = 1.5, XP_CH = 400, XP_LOSE = .6, XP_MIN = 20;   // 폭주는 한 판이 1~2분이라 적게
+const XP_WIN = { easy: 60, normal: 90, hard: 130, hell: 170, crazy: 220, rush1: 60, rush2: 100, rush3: 150 }, XP_SP = 1.5, XP_CH = 400, XP_LOSE = .6, XP_MIN = 20;   // 폭주 1·2·3단계는 약 5·8·12분
 const xpWin = rk => rk.startsWith('ch:') ? XP_CH : rk.startsWith('sp:') ? Math.round((XP_WIN[rk.slice(3)] || 60) * XP_SP) : XP_WIN[rk] || 60;
 const xpNeed = l => l <= 1 ? 20 : 20 + 20 * l;   // l → l+1. 첫 판은 져도 2레벨이 됨
 const lvInfo = xp => { let l = 1; while (l < LV_MAX && xp >= xpNeed(l)) { xp -= xpNeed(l); l++; } return { l, xp, need: l < LV_MAX ? xpNeed(l) : 0 }; };
@@ -4158,7 +4158,7 @@ Object.assign(EN, {
   "기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요.": "Same maps, enemies and waves as Classic, but the black cars also attack your towers.",
   "타워 내구도는 저절로 차지 않아요. 0이 되면 타워가 파괴돼서 사라지고 금화는 돌려받지 못해요. 강화하면 내구도가 가득 차요.": "Tower durability never recovers by itself. At 0 the tower is destroyed with no gold back. Upgrading refills it.",
   "클리어하면 받는 전공(클리어 보상 + 남은 금화 보상)가 2배예요.": "Clearing pays 2× Valor (clear reward + leftover gold reward).",
-  "폭주는 기본 모드 노멀을, 개전은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.": "Clear Classic Normal to unlock Rampage, and Classic Crazy to unlock First Strike. The shop also has upgrades that only work in Special.",
+  "폭주는 기본 모드 노멀을, 역습은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.": "Clear Classic Normal to unlock Rampage, and Classic Crazy to unlock Backlash. The shop also has upgrades that only work in Special.",
   "레벨업": "Level up", "기본 모드 크레이지를 클리어하면 열려요": "Clear Classic Crazy to unlock this", "기본 모드 크레이지 클리어 후 열려요": "Opens after Classic Crazy", "기본 모드 크레이지 클리어 후": "After Classic Crazy", "{n} 클리어 후 열려요": "Opens after clearing {n}",
   "전공 패시브 「타워 내구도 증가」는 특수 모드에서만 효과가 있어요.": "The Valor passive “Tower durability” only works in Special.",
   "검은 차량이 타워를 공격해요. 내구도가 0이 되면 타워가 파괴돼요.": "Black cars attack your towers. A tower at 0 durability is destroyed.",
@@ -4190,7 +4190,7 @@ if (IS_EN) {
   for (const o of [...Object.values(OBST_TYPES), ...Object.values(ENEMIES)]) { o.name = tr(o.name); if (o.desc) o.desc = tr(o.desc); }
 }
 
-if (IS_EN) Object.assign(EN, { '보스 출현!': 'BOSS!', '눌러서 넘기기': 'Tap to skip', '폭주 {n}를 클리어하면 열려요': 'Clear Rampage {n} to unlock', '폭주 {n}가 열렸어요!': 'Rampage {n} unlocked!', '적을 눌러 손으로 공격해요. 위쪽 막대가 차면 칠 때마다 금화가 나와요.': 'Tap enemies to hit them. Fill the top bar and every hit drops gold.', '폭탄차로 한꺼번에 터뜨려요. 끝에 폭죽 대장차가 나와요.': 'Chain bomb cars. The Rocket Boss comes last.', '황금 수송차는 금화를 줘요. 끝에 폭주 열차가 달려와요.': 'Gold trucks drop coins. The Runaway Train comes last.', '다시 클리어': 'Repeat clear', '폭탄차를 터뜨리면 주변 적도 함께 터져요. 마지막에는 폭죽 대장차가 나와요.': 'Blow up bomb cars to take out everything nearby. The Rocket Boss waits at the end.', '황금 수송차를 잡으면 금화가 쏟아져요. 마지막에는 폭주 열차가 달려와요.': 'Gold haulers spill coins when destroyed. The Rampage Express arrives at the end.', '개전': 'First Strike', '폭주': 'Rampage', '폭주!': 'RAMPAGE!', '연속 격파!': 'COMBO!', '한 방에': 'ONE SHOT', '{n}대!': '{n} KOs!', '{n}대': '{n} KOs', '볼트': 'BOLT', '필살기!': 'ULTIMATE!', '볼트 필살기': 'Bolt Ultimate', '발사 중!': 'Firing!', '눌러서 발사!': 'Tap to fire!', '적이 오면 쏠 수 있어요': 'Ready when enemies come', '적을 잡으면 차요 {n}/{m}': 'Charge by KOs {n}/{m}', '몰려오는 적을 눌러 손으로 공격해요. 폭탄차를 치면 주변 적도 함께 터져요. 게이지가 차면 볼트가 필살기를 써요.': 'Tap the swarm to smash it. Hit a bomb car to blow up everything nearby. Fill the gauge and Bolt unleashes an ultimate.', '적을 눌러 공격!': 'Tap the enemies!', '큰 주먹!': 'Big punch!', '길이': 'Length', '{w}웨이브 · 약 {m}분': '{w} waves · about {m} min', '첫 클리어 보상': 'First clear', '한 방 최고 기록': 'Best one-shot', '한 방 최고': 'Best one-shot', '보유 전공 {n}': 'Valor: {n}', '기본 모드 노멀 클리어 후 열려요': 'Unlocks after clearing Classic Normal', '기본 모드 노멀을 클리어하면 열려요': 'Clear Classic Normal to unlock' });
+if (IS_EN) Object.assign(EN, { '보스 출현!': 'BOSS!', '눌러서 넘기기': 'Tap to skip', '폭주 {n}를 클리어하면 열려요': 'Clear Rampage {n} to unlock', '폭주 {n}가 열렸어요!': 'Rampage {n} unlocked!', '적을 눌러 손으로 공격해요. 위쪽 막대가 차면 칠 때마다 금화가 나와요.': 'Tap enemies to hit them. Fill the top bar and every hit drops gold.', '폭탄차로 한꺼번에 터뜨려요. 끝에 폭죽 대장차가 나와요.': 'Chain bomb cars. The Rocket Boss comes last.', '황금 수송차는 금화를 줘요. 끝에 폭주 열차가 달려와요.': 'Gold trucks drop coins. The Runaway Train comes last.', '다시 클리어': 'Repeat clear', '폭탄차를 터뜨리면 주변 적도 함께 터져요. 마지막에는 폭죽 대장차가 나와요.': 'Blow up bomb cars to take out everything nearby. The Rocket Boss waits at the end.', '황금 수송차를 잡으면 금화가 쏟아져요. 마지막에는 폭주 열차가 달려와요.': 'Gold haulers spill coins when destroyed. The Rampage Express arrives at the end.', '역습': 'Backlash', '크레이지 클리어': 'Clear Classic Crazy', '폭주': 'Rampage', '폭주!': 'RAMPAGE!', '연속 격파!': 'COMBO!', '한 방에': 'ONE SHOT', '{n}대!': '{n} KOs!', '{n}대': '{n} KOs', '볼트': 'BOLT', '필살기!': 'ULTIMATE!', '볼트 필살기': 'Bolt Ultimate', '발사 중!': 'Firing!', '눌러서 발사!': 'Tap to fire!', '적이 오면 쏠 수 있어요': 'Ready when enemies come', '적을 잡으면 차요 {n}/{m}': 'Charge by KOs {n}/{m}', '몰려오는 적을 눌러 손으로 공격해요. 폭탄차를 치면 주변 적도 함께 터져요. 게이지가 차면 볼트가 필살기를 써요.': 'Tap the swarm to smash it. Hit a bomb car to blow up everything nearby. Fill the gauge and Bolt unleashes an ultimate.', '적을 눌러 공격!': 'Tap the enemies!', '큰 주먹!': 'Big punch!', '길이': 'Length', '{w}웨이브 · 약 {m}분': '{w} waves · about {m} min', '첫 클리어 보상': 'First clear', '한 방 최고 기록': 'Best one-shot', '한 방 최고': 'Best one-shot', '보유 전공 {n}': 'Valor: {n}', '기본 모드 노멀 클리어 후 열려요': 'Unlocks after clearing Classic Normal', '기본 모드 노멀을 클리어하면 열려요': 'Clear Classic Normal to unlock' });
 // 고정 화면(HTML)의 글자를 영어로 바꿉니다. data-t 가 붙은 덩어리는 EN[그 이름]으로 통째로, 나머지는 글자 하나하나를 바꿉니다.
 function i18nDom() {
   document.documentElement.lang = LANG;
@@ -7210,7 +7210,7 @@ function playDiffNews(mode) {   // 난이도가 한 칸 열렸을 때: 카드 �
   setTimeout(() => { fx.remove(); card.classList.remove('d-new'); }, 1800);
 }
 const UNLOCK_NEWS = {
-  crazy: { title: '기본 모드 크레이지 클리어!', rows: [['🚩', '개전', '위험을 감수하고 전공을 더 받아요'], ['🛒', '상점 특수 강화', '특수 모드 전용 강화를 살 수 있어요']], cards: ['modeSpecial'] },
+  crazy: { title: '기본 모드 크레이지 클리어!', rows: [['🚩', '역습', '위험을 감수하고 전공을 더 받아요'], ['🛒', '상점 특수 강화', '특수 모드 전용 강화를 살 수 있어요']], cards: ['modeSpecial'] },
   spcrazy: { title: '특수 모드 크레이지 클리어!', rows: [['🏔', '도전 모드', '길과 규칙이 다른 특별 맵']], cards: ['modeChal'] }
 };
 if (IS_EN) Object.assign(EN, { '도전': 'Play', '설명': 'About', '{n}단계': 'Stage {n}', '준비 중': 'Coming soon', '{n}단계 클리어 후': 'Clear {n} first', '밀어내기 공': 'Push Ball',  '🏕 전진 기지': '🏕 Outpost', '🏰 마지막 웨이브! 보스는 없어요 · 본성을 부술 때까지 졸개가 계속 와요': '🏰 Final wave! No boss, but minions keep coming until the keep falls', '합류·출전 버튼은 끌어서 옮길 수 있어요 (눌러서 닫기)': 'Join and Sortie buttons can be dragged (tap to close)', '🚚 합류 버튼을 눌러요': '🚚 Tap the Join button', '합류시킬 타워를 누르세요': 'Tap the tower to join', '합류시킬 타워를 차례로 누르세요': 'Tap towers to join one by one', '합류 중': 'Joining', '🌙 야간전! 45초 동안 어두워지고 타워 사거리가 줄어요 · 금화 +100': '🌙 Night battle! 45s of darkness, tower range reduced · +100 gold', '🌋 용암이 솟기 시작해요! 두 번 눌러 식히세요 · 금화 +100': '🌋 Lava begins to rise! Tap twice to cool it · +100 gold', '🏕 전진 기지 점령! 부대 회복 · 금화 +{n} · 새 부대는 여기서 출발': '🏕 Outpost taken! Squad healed · +{n} gold · new units start here', '타워를 짓고 🚚 출전! 중간의 🏕 전진 기지는 8초 머물면 점령해요': 'Build towers and sortie! Stay 8s at the 🏕 outpost to take it', '초': 's', '타워와 덤불로 길을 만들어요. 웨이브마다 덤불이 바뀌어요. 단계가 오를수록 맵이 커져요: 16×10 · 16×12 · 16×14': 'Build the road with towers and thorns; the thorns change every wave. The map grows each stage: 16×10 · 16×12 · 16×14', '얼음벽': 'Ice Wall', '얼음벽으로 변신!': 'Ice Wall!', '🧊 얼음벽으로 변신': '🧊 Ice Wall', '🧊 변신': '🧊 Morph', '12초마다 가장 앞선 적 앞 길에 얼음벽을 세워 막아요. 대신 얼리지는 못해요.': 'Every 12s, raises an ice wall in front of the lead enemy. It cannot freeze.', '밀어내기 공으로 변신!': 'Push Ball!', '🥊 변신 고르기': '🥊 Morph', '🥊 변신': '🥊 Morph', '갈고리차': 'Hook Cart', '회오리': 'Whirlwind', '{name}(으)로 변신!': '{name}!', '특수 모드 크레이지를 클리어하면 해금할 수 있어요': 'Clear Special Crazy to unlock this', '길이 두 갈래예요. 단계가 오를수록 길이 짧아져 어려워요: 1단계 둘 다 길게 · 2단계 위만 길게 · 3단계 둘 다 짧게. 같은 단계를 반복해서 깨면 보상이 줄어요.': 'Two lanes. Each stage shortens the lanes: stage 1 both long, stage 2 top long, stage 3 both short. Repeat clears pay less.' });
@@ -13926,14 +13926,14 @@ function rushUi() {
   const b = document.querySelector('#itemsBar .ultbtn'); if (!b) return; const full = RX.ch >= RUSH.need, ok = rushUltOk(), st = RX.ult ? 'u' : full ? (ok ? 'r' : 'w') : String(RX.ch | 0); if (b.dataset.st === st) return; b.dataset.st = st;
   b.style.setProperty('--p', Math.round(RX.ch / RUSH.need * 100) + '%'); b.classList.toggle('ready', full && ok); b.disabled = !ok; b.querySelector('small').textContent = RX.ult ? tr('발사 중!') : full ? tr(ok ? '눌러서 발사!' : '적이 오면 쏠 수 있어요') : tr('적을 잡으면 차요 {n}/{m}', { n: RX.ch | 0, m: RUSH.need });
 }
-let spTab = null, rushSel = null;   // 특수 모드 창의 탭: open 개전 · rush 폭주 / rushSel: 고른 폭주 단계
+let spTab = null, rushSel = null;   // 특수 모드 창의 탭: open 역습 · rush 폭주 / rushSel: 고른 폭주 단계
 const rushBest = () => { let k = 0; while (k < RUSH_ST.length - 1 && rushStOpen(k + 1) && (rushRec(k).clears || !window.__devUnlock)) k++; return k; };   // 처음 열면 도전할 차례인 단계를 골라 둠
 function renderRushBox() {
   rushIntroOff(); if (spTab == null || (spTab === 'open' && !crazyCleared())) spTab = crazyCleared() ? 'open' : 'rush'; if (rushSel == null) rushSel = rushBest();
   const on = spTab === 'open', k = rushSel, c = RUSH_ST[k], r = rushRec(k), row = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`, fresh = RUSH_ST.some((_, i) => rushStOpen(i) && !rushRec(i).plays), nm = i => tr('{n}단계', { n: i + 1 });
-  $('spSeg').innerHTML = `<button type="button" class="o${on ? ' on' : ''}" data-sptab="open" aria-pressed="${on}"><i aria-hidden="true">${crazyCleared() ? '🚩' : '🔒'}</i>${tr('개전')}</button><button type="button" class="r${on ? '' : ' on'}" data-sptab="rush" aria-pressed="${!on}"><i aria-hidden="true">🎆</i>${tr('폭주')}${fresh ? '<span class="seg-new">NEW</span>' : ''}</button>`;
+  $('spSeg').innerHTML = `<button type="button" class="r${on ? '' : ' on'}" data-sptab="rush" aria-pressed="${!on}"><i aria-hidden="true">🎆</i>${tr('폭주')}${fresh ? '<span class="seg-new">NEW</span>' : ''}</button><button type="button" class="o${on ? ' on' : ''}" data-sptab="open" aria-pressed="${on}"><i aria-hidden="true">${crazyCleared() ? '🚩' : '🔒'}</i><span class="seg-t">${tr('역습')}${crazyCleared() ? '' : `<small>${tr('크레이지 클리어')}</small>`}</span></button>`;
   $('spOpen').hidden = !on; $('spRush').hidden = on;
-const op = rushStOpen(k), RC = [['💣', '#f2c230'], ['🧨', '#ff8a3c'], ['🚂', '#ff5a4a']];   // 개전과 같은 부품(chip-btn 탭 · dcard 카드)을 그대로 씀
+const op = rushStOpen(k), RC = [['💣', '#f2c230'], ['🧨', '#ff8a3c'], ['🚂', '#ff5a4a']];   // 역습과 같은 부품(chip-btn 탭 · dcard 카드)을 그대로 씀
   $('spRush').innerHTML = `<div class="diff-tabs rush-st" role="tablist" aria-label="${tr('단계')}">${RUSH_ST.map((_, i) => `<button class="chip-btn${rushStOpen(i) ? '' : ' lock'}" type="button" role="tab" data-rst="${i}" style="--dc:${RC[i][1]}" aria-selected="${i === k}"><i aria-hidden="true">${RC[i][0]}</i><span>${nm(i)}</span></button>`).join('')}</div>
     <div class="lm-body"><p class="sp-rule">${tr(['적을 눌러 손으로 공격해요. 위쪽 막대가 차면 칠 때마다 금화가 나와요.', '황금 수송차를 공격하면 금화가 쏟아져요.', '끝에 오는 폭주 열차의 빛나는 약점을 공격해요.'][k])}</p><div class="diffs dpick"><div class="dcard sel${op ? '' : ' locked'}" style="--dc:${RC[k][1]}">
       <div class="dtop"><span class="dhead"><span class="dico" aria-hidden="true">${RC[k][0]}</span><span class="dname">${nm(k)}</span></span><span class="dlv">${tr('{w}웨이브 · 약 {m}분', { w: c.n.length, m: c.min })}${op && !r.plays ? ' <b class="dnewtag">NEW</b>' : ''}</span></div>
