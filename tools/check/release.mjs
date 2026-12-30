@@ -28,7 +28,7 @@ const had = new Set(old.split('\n')), added = now.split('\n').filter(l => !had.h
 
 // 4. 서버 코드
 for (const [f, n] of [['docs/feedback_apps_script.gs', '의견함·통계'], ['docs/xfer_apps_script.gs', '기록 지키기']]) { const a = read(f), b = at(base, f); if (a !== b) add('you', `${n} 서버 코드가 바뀜 → Apps Script 에 붙여넣고 「배포 관리 → 새 버전」 (이미 하셨으면 넘어감)`); else add('ok', `${n} 서버 코드 그대로`); }
-for (const [n, re] of [['의견함·통계', /const FEEDBACK = \{ url: '([^']+)'/], ['기록 지키기', /const XFER_URL = '([^']+)'/]]) { const u = (now.match(re) || [])[1]; try { const j = await (await fetch(u, { signal: AbortSignal.timeout(20000) })).json(); add(j.ok ? 'ok' : 'bad', `${n} 서버 ${j.ok ? '응답 정상' : '이상 응답'}`); } catch (e) { add('bad', `${n} 서버 응답 없음`); } }
+for (const [n, re] of [['의견함·통계', /const FEEDBACK = \{ url: '([^']+)'/], ['기록 지키기', /const XFER_URL = (?:IS_CG \? '' : )?'([^']+)'/]]) { const u = (now.match(re) || [])[1]; try { const j = await (await fetch(u, { signal: AbortSignal.timeout(20000) })).json(); add(j.ok ? 'ok' : 'bad', `${n} 서버 ${j.ok ? '응답 정상' : '이상 응답'}`); } catch (e) { add('bad', `${n} 서버 응답 없음`); } }
 
 // 5. 저장소
 { const st = (sh('git', ['status', '--porcelain']) || '').split('\n').filter(Boolean), KNOWN = ['itch-io/PAGE.md', 'docs/outbox/', 'game/', 'index.before-jeongong.html'], f = st.map(l => l.slice(3)).filter(x => !KNOWN.includes(x)); add(f.length ? 'me' : 'ok', f.length ? '커밋할 파일: ' + f.join(', ') : '커밋 안 한 파일 없음'); const br = (sh('git', ['branch', '--show-current']) || '').trim(); if (br !== 'merge-hunter') add('bad', '작업 가지가 merge-hunter 가 아님: ' + br); }

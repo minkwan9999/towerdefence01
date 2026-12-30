@@ -455,13 +455,14 @@ canvas#game.rot { aspect-ratio: var(--rows, 10) / 16; }
   .board { display: block; }
   canvas#game.land { width: auto; height: var(--landH, 300px); aspect-ratio: 16 / var(--rows, 10); max-width: 100%; }
   aside { height: var(--landH, 300px); max-height: var(--landH, 300px); overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }   /* 맵과 같은 높이를 채움: 무기·아이템 카드가 남는 높이만큼 늘어남 */
-  aside > .controls { flex: 0 0 auto; }
+  aside > .controls { flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  aside > .controls #startBtn { grid-column: 1 / -1; }   /* 좁은 옆 칸에서 '웨이브 1 시작' 글자가 잘려서 한 줄을 다 씀 */
   .main aside > .shop { flex: 1.5 1 0; min-height: 56px; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-rows: minmax(0, 1fr); }
   aside > .items { flex: 1 1 0; min-height: 52px; }
   aside > .panel { flex: 0 0 auto; }
   aside > .shop .tcard, aside > .items > * { container-type: size; }
   .main aside > .shop .tcard { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; text-align: center; }
-  .main aside > .shop .apchip { grid-column: span 1; display: grid; align-content: center; justify-items: center; }
+  .main aside > .shop .apchip { grid-column: span 1; display: grid; align-content: center; justify-items: center; padding-block: 0; line-height: 1.1; } .main aside > .shop .apchip .v { line-height: 1.05; }
   aside > .shop .tcard canvas { width: min(54cqh, 80cqw); height: min(54cqh, 80cqw); align-self: center; }
   aside > .items .icard { grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
   aside > .items .icard canvas { width: min(44cqh, 70cqw); height: min(44cqh, 70cqw); align-self: center; }
@@ -1018,6 +1019,9 @@ button.scrapbox { font: inherit; color: var(--text); cursor: pointer; }
 /* 로비 버튼 키우기 (넓은 화면 기본값, 아래 미디어쿼리가 좁은/낮은 화면에서 다시 조정) */
 .menu-btn { min-height: clamp(66px, 9.5vh, 92px); font-size: clamp(17px, 2.4vh, 21px); }
 .menu-btn i { font-size: clamp(26px, 3.4vh, 32px); }
+.ov-ad { display: flex; justify-content: center; min-height: 36px; } .ov-ad .btn { min-height: 36px; }   /* Y8 결과 화면의 광고 버튼 */
+#y8Hold { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; gap: 6px; text-align: center; background: rgba(8, 14, 12, .72); cursor: pointer; } #y8Hold b { font-size: var(--fs-2xl); } #y8Hold span { color: var(--muted); font-size: var(--fs-md); }
+html.cg { --fs-2xs: 11px; } html.cg #fbBtn { display: none; } @media (max-width: 380px) { html.cg[lang="en"] body[data-bs="e"] .controls .btn.primary { font-size: 15px; } }   /* CrazyGames: 글자 11px 이상, 의견함 없음 */
 .lang-row { flex-wrap: wrap; }
 .lang-row .btn.sm { min-height: 46px; padding: 8px 18px; font-size: var(--fs-lg); }
 /* 넓고 충분히 높은 화면: 로비 요소를 한 덩어리로 모으고, 기본 모드 카드를 강조 */
@@ -1416,7 +1420,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
   try { var l = localStorage.getItem('canyonhold.lang'); en = l === 'en' || (l !== 'ko' && !document.documentElement.classList.contains('ait') && !/^ko/i.test(navigator.language || '')); } catch (e) { /* 기본 한국어 */ }
   if (en) { document.getElementById('spTitle').textContent = 'Canyon Hold'; document.getElementById('spMsg').textContent = 'Loading…'; }
   /* 진행율은 실제 내려받은 양이 아니라 단계와 시간에 맞춘 추정치입니다(HTML 한 파일이라 받은 양을 알 수 없음). 로비가 준비되고 최소 2초가 지나야 100%가 됩니다. */
-  var t0 = Date.now(), MIN_MS = 2000, done = false, ready = false, p = 0, cap = 80;
+  var t0 = Date.now(), MIN_MS = document.documentElement.classList.contains('cg') ? 0 : 2000, done = false, ready = false, p = 0, cap = 80;
   var el = document.getElementById('splash'), fill = document.getElementById('spFill'), pct = document.getElementById('spPct');
   function paint() { fill.style.width = p + '%'; pct.textContent = Math.floor(p) + '%'; }
   function finish() { if (done) return; done = true; p = 100; paint(); setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 500); }, 250); }
@@ -1489,6 +1493,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
           <h2 id="ovTitle">성문이 무너졌습니다</h2>
           <p id="ovText">웨이브 7까지 버텼습니다.</p>
           <div class="reward" id="ovReward" hidden aria-live="polite"></div>
+          <div class="ov-ad" id="ovAd" hidden><button class="btn sm" id="ovAdBtn" type="button"></button></div>
           <p class="aptip" id="ovApTip" hidden></p>
           <p id="ovNote">금화는 사라지고 전공만 남습니다.</p>
           <div class="row"><button class="btn primary" id="ovDemoBtn" type="button" hidden>기본 모드 시작</button><button class="btn primary" id="restartBtn" type="button">같은 난이도 다시</button><button class="btn" id="ovLobbyBtn" type="button">로비로</button></div>
@@ -1675,6 +1680,8 @@ const LANG = (() => {
   return /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
 })();
 const IS_EN = LANG === 'en';
+const IS_Y8 = document.documentElement.classList.contains('y8');   // Y8 전용판(tools/y8.mjs): cg 표시도 함께 붙고, 보상형 광고와 '화면을 벗어나면 멈춤'이 더해짐
+const IS_CG = document.documentElement.classList.contains('cg');   // CrazyGames 전용판(tools/crazygames.mjs 가 표시를 붙임): 서버 통신(로그인·의견함·통계) 없음, 첫 방문은 바로 첫 판
 const AP_N = IS_EN ? 'Valor' : '전공';   // 옛 이름 업적 포인트(AP) → 전공 / Valor. 저장 데이터 이름(prog.ap)은 그대로입니다.
 document.querySelectorAll('[data-apn]').forEach(e => { e.textContent = AP_N; });
 const EN = {};   // 한국어 문장 → English. 아래 EN_TEXT 가 채웁니다. 없는 문장은 한국어 그대로 나옵니다.
@@ -2123,7 +2130,9 @@ const SND = (() => {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && typeof s === 'object') { musicOn = s.m !== 0; sfxOn = s.s !== 0; } else if (localStorage.getItem(OLD_KEY) === '1') musicOn = sfxOn = false;
   } catch (e) { /* storage unavailable */ }
+  let held = false;
   function ensure() {
+    if (held) return null;
     if (!ac) {
       try {
         ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -2377,7 +2386,8 @@ const SND = (() => {
   Object.defineProperty(me, 'music', { get: () => musicOn });
   Object.defineProperty(me, 'sfx', { get: () => sfxOn });
   for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, () => me.unlock(), { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { ac.suspend(); if (keepEl) keepEl.pause(); } else { ac.resume(); keepAlive(); } });
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { ac.suspend(); if (keepEl) keepEl.pause(); } else if (!held) { ac.resume(); keepAlive(); } });
+  me.hold = on => { held = on; if (!ac) return; if (on) { ac.suspend(); if (keepEl) keepEl.pause(); } else if (!document.hidden) { ac.resume(); keepAlive(); } };   // Y8: 광고 중·화면 밖에서는 소리를 끔
   return me;
 })();
 function advUiIconHtml(key) { try { return ADV_UI_ICON[key]; } catch (e) { return null; } }   // 아이콘 그림이 아직 만들어지기 전(로드 초기)이면 null
@@ -2398,7 +2408,7 @@ function updateSoundUI() {
   }
 }
 {
-  const XFER_URL = 'https://script.google.com/macros/s/AKfycbyMxb5UfZRtqL7FsQtJLR8i15vogfDuMQ1nK2FaRcBALZoM3ezWEUCmmoL36YdsyAH0cw/exec';   // 기록 임시 옮기기 서버(Apps Script 웹 앱 주소). 비어 있으면 임시 코드 버튼을 숨기고 긴 코드 복사만 씁니다. 설치법: docs/xfer_setup.md
+  const XFER_URL = IS_CG ? '' : 'https://script.google.com/macros/s/AKfycbyMxb5UfZRtqL7FsQtJLR8i15vogfDuMQ1nK2FaRcBALZoM3ezWEUCmmoL36YdsyAH0cw/exec';   // 기록 임시 옮기기 서버(Apps Script 웹 앱 주소). 비어 있으면 임시 코드 버튼을 숨기고 긴 코드 복사만 씁니다. 설치법: docs/xfer_setup.md
   const pop = document.createElement('div'); pop.className = 'snd-pop'; pop.id = 'sndPop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', tr('설정'));
   pop.innerHTML = `<div class="snd-box"><h3>⚙️ ${tr('설정')}</h3>
     <h4 class="snd-sec">🔊 ${tr('소리')}</h4>
@@ -2412,9 +2422,9 @@ function updateSoundUI() {
     <h4 class="snd-sec">⚡ ${tr('성능')}</h4>
     <div class="snd-row"><span>${tr('화질·프레임')}</span><button class="btn snd-sw" type="button" data-perf></button></div>
     <p class="snd-note">${tr('자동: 느려질 때만 화질을 조금씩 낮춰요. 절전: 30프레임으로 열을 줄여요. 고화질: 프레임 제한 없이 가장 선명하게 그려요. 눌러서 바꿔요.')}</p>
-    <h4 class="snd-sec">📊 ${tr('개인정보·통계')}</h4>
+    ${IS_CG ? '' : `<h4 class="snd-sec">📊 ${tr('개인정보·통계')}</h4>
     <div class="snd-row"><span>${tr('익명 통계')}</span><button class="btn snd-sw" type="button" role="switch" data-stats></button></div>
-    <p class="snd-note">${tr('난이도를 처음 클리어하면 난이도·모드·접속한 곳·버전·언어만 익명으로 보내요. 보낸 기록은 게임 밸런스를 조정하는 데에만 써요. 이름이나 기기 정보는 보내지 않고, 끄면 보내지 않아요.')}</p>
+    <p class="snd-note">${tr('난이도를 처음 클리어하면 난이도·모드·접속한 곳·버전·언어만 익명으로 보내요. 보낸 기록은 게임 밸런스를 조정하는 데에만 써요. 이름이나 기기 정보는 보내지 않고, 끄면 보내지 않아요.')}</p>`}
     ${XFER_URL ? `<h4 class="snd-sec">☁️ ${tr('기록 지키기')}</h4>
     <div class="snd-row"><b id="bkState"></b><button class="btn" type="button" data-bk="out"></button></div>
     <p class="snd-note" id="bkNote"></p>
@@ -4284,7 +4294,7 @@ function reset(diff, mode, chal, opt) {
   if (S.chal) S.gold += 100;   // 도전 1·2 시작 금화(도전 3은 fortSetup 에서 FORT.gold 로 덮어씀)
   const pool = MAPS.map((m, k) => k).filter(k => !MAPS[k].chal);   // 도전 모드는 무작위에서 제외
   let mi = chal ? MAPS.findIndex(m => m.chal && !!m.maze === !!(opt && opt.maze) && !!m.fort === !!(opt && opt.fort) && !!m.wall === !!(opt && opt.wall) && !!m.sw === !!(opt && opt.sw) && !!m.rad === !!(opt && opt.rad) && !!m.rad3 === !!(opt && opt.rad3)) : pool[Math.floor(Math.random() * pool.length)];
-  if (S.rush) mi = RUSH.map; else if (!chal && S.prevMap === mi) mi = pool[(pool.indexOf(mi) + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length];
+  if (S.rush) mi = RUSH.map; else if (!chal && opt && opt.map != null) mi = opt.map; else if (!chal && S.prevMap === mi) mi = pool[(pool.indexOf(mi) + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length];
   if (MAPS[mi].maze) mazeApplyStage(opt && opt.stage); else setBoardRows(MAPS[mi].rad ? RAD_ROWS : 10);
   fortApplyStage(MAPS[mi].fort ? opt && opt.stage : 0);
   if (MAPS[mi].twin) applyTwin(MAPS[mi], opt); S.chalOpt = MAPS[mi].twin ? MAPS[mi].opt : MAPS[mi].maze ? { maze: true, stage: MAZE.stage } : MAPS[mi].fort ? { fort: true, stage: FORT_STAGE } : MAPS[mi].wall ? { wall: true, stage: 0 } : MAPS[mi].rad3 ? { sw: true, rad: true, rad3: true, stage: 2 } : MAPS[mi].rad ? { sw: true, rad: true, stage: 1 } : MAPS[mi].sw ? { sw: true, stage: 0 } : null;
@@ -5980,6 +5990,56 @@ function update(dt) {
 
 const recKey = (id, mode) => mode === 'special' ? 'sp:' + id : id;   // 규칙이 달라서 기록은 모드별로 따로
 const LOSE_AP = .5;
+// Y8 전용: 결과 화면의 「광고 보고 전공 더 받기」(이겼을 때만, 한 판에 한 번, 누른 사람만). 버튼을 눌렀을 때만 광고를 부르고, 끝까지 본 것이 확인돼야 전공을 줍니다.
+// 불러오는 사이 결과 화면을 떠났으면 틀지 않고 다음에 눌렀을 때 씁니다(전투 중에 광고가 뜨지 않게). 다른 판에서는 아무 일도 하지 않습니다.
+if (IS_EN) Object.assign(EN, { '▶ 광고 보고 전공 +{n} 더': '▶ Watch ad: +{n} Valor', '✓ 전공 +{n} 받았어요': '✓ +{n} Valor received', '광고를 불러오는 중…': 'Loading ad…', '지금은 볼 광고가 없어요': 'No ad available now', '잠시 멈췄어요': 'Paused', '눌러서 계속하기': 'Tap to continue' });
+const Y8 = (() => {
+  const me = { held: false, offer() {} }; if (!IS_Y8) return me;
+  const why = new Set(), box = document.getElementById('ovAd'), btn = document.getElementById('ovAdBtn'); let sdk = null, show = null, asking = false, cur = null, veil = null;
+  const hold = (k, on) => {
+    if (on) why.add(k); else why.delete(k);
+    if (me.held !== why.size > 0) { me.held = why.size > 0; SND.hold(me.held); }
+    const v = why.has('away') && !why.has('ad') && !inLobby && !(S && S.over && !A.on);   // 전투·모험 중에 벗어났을 때만 안내를 띄움
+    if (v && !veil) { veil = document.createElement('div'); veil.id = 'y8Hold'; veil.innerHTML = `<b>${tr('잠시 멈췄어요')}</b><span>${tr('눌러서 계속하기')}</span>`; document.body.appendChild(veil); } else if (!v && veil) { veil.remove(); veil = null; }
+  };
+  const back = () => { if (why.has('away') && !document.hidden) hold('away', false); };
+  addEventListener('blur', () => hold('away', true)); addEventListener('focus', back); addEventListener('pageshow', back);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hold('away', true); else if (document.hasFocus()) back(); });
+  for (const n of ['pointerdown', 'keydown']) addEventListener(n, e => { if (!why.has('away')) return; const v = !!veil; back(); if (v && n === 'pointerdown') { e.stopPropagation(); e.preventDefault(); } }, true);
+  const ui = () => {
+    box.hidden = !cur || !sdk; if (box.hidden) return;
+    btn.disabled = cur.got || !!cur.st;
+    btn.textContent = tr(cur.got ? '✓ 전공 +{n} 받았어요' : cur.st === 'load' ? '광고를 불러오는 중…' : cur.st === 'none' ? '지금은 볼 광고가 없어요' : '▶ 광고 보고 전공 +{n} 더', { n: cur.n });
+  };
+  const here = c => c && c === cur && S && S.over && !inLobby && !$('overlay').hidden;   // 아직 그 결과 화면에 있는지
+  let mine = null;   // 지금 틀고 있는 광고를 누른 판
+  const play = c => { const f = show; show = null; mine = c; f(); };
+  const ask = c => {
+    if (show) { c.st = 'load'; ui(); play(c); return; }
+    c.st = 'load'; ui();
+    const none = () => { if (c.st === 'load' && mine !== c) { c.st = 'none'; ui(); } };
+    if (asking) { setTimeout(none, 12000); return; }   // 앞 판에서 부른 광고가 아직 오는 중: 오면 그대로 씀
+    asking = true; setTimeout(none, 12000);   // 광고 차단 등으로 아무 답이 없을 때
+    const fin = i => {
+      asking = false; show = null; hold('ad', false); const m = mine || cur; mine = null;
+      if (m && !m.got && m.st) m.st = i && i.breakStatus === 'dismissed' ? '' : 'none'; ui();
+    };
+    try {
+      sdk.showAd({ type: 'reward', name: 'more-valor', beforeReward: f => { show = f; asking = false; if (cur && cur.st === 'load' && here(cur)) play(cur); else if (cur && cur.st === 'none') { cur.st = ''; ui(); } },
+        beforeAd: () => hold('ad', true), afterAd: () => { hold('ad', false); back(); }, adDismissed: () => {},
+        adViewed: () => { if (mine && !mine.got) grant(mine); }, adBreakDone: fin }).catch(() => fin());
+    } catch (e) { fin(); }
+  };
+  const grant = c => {
+    c.got = true; const was = prog.ap; prog.ap += c.n; saveProg();
+    if (c === cur) { $('ovTitle').textContent = tr('전공 +{n}', { n: c.n * 2 }); const nt = $('ovNote'); nt.textContent = nt.textContent.replace(String(was), String(prog.ap)); SND.unlock(); ui(); }
+  };
+  btn.addEventListener('click', () => { if (cur && !cur.got && !cur.st) ask(cur); });
+  me.offer = n => { cur = n > 0 ? { n, got: false, st: '' } : null; if (cur && sdk && innerHeight <= 480) { $('ovNote').textContent = ''; $('ovApTip').hidden = true; } ui();   /* 가로로 눕힌 폰: 안내가 아래 버튼에 가려지므로 뺌(보유 전공은 오른쪽 칸에 보임) */ };
+  const ids = window.Y8_IDS || {}, ready = () => { if (sdk || !window.y8 || !y8.sdk) return; try { const k = y8.sdk(); k.init({ appId: ids.app, autoLogin: false }, { gameId: ids.game, preloadAdBreaks: 'on', sound: 'on' }); sdk = k; ui(); } catch (e) { /* 광고 없이 그대로 */ } };
+  if (ids.app && ids.game) { addEventListener('y8sdk.ready', ready, { once: true }); if (window.y8 && y8.emitReadyEvent) y8.emitReadyEvent(); }
+  return me;
+})();
 function endGame(won) {
   S.over = true; S.won = won; build = null; if (won) SND.win(); else SND.lose();
   if (S.rush) { rushEnd(won); return; }
@@ -6012,7 +6072,7 @@ function endGame(won) {
     : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (earned ? ' ' + tr('버틴 보상: 전공 +{n}', { n: earned }) : '') + (S.affGain ? ' 💗 ' + tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name }) : '');
   $('ovNote').textContent = tr('금화는 사라지고 전공만 남습니다. 보유 전공 {n}.', { n: prog.ap }) + (S.scrapGot ? ' 🔩 ' + tr('폐부품 +{n} (로비 상점 → 주사위)', { n: S.scrapGot }) : '') + (!prog.apTip && prog.ap > 0 && !S.chal ? '' : unlockHint());   // 처음 한 번 나오는 전공 설명과 내용이 겹치면 생략
   { const tip = $('ovApTip'), first = !prog.apTip && prog.ap > 0 && !S.chal; tip.hidden = !first; if (first) { tip.textContent = '🏅 ' + tr('전공은 게임이 끝날 때마다 쌓이는 점수예요. 로비 상점에서 잠긴 무기를 해금하고 패시브를 키우는 데 써요.'); prog.apTip = true; saveProg(); } }   // 처음 전공이 생겼을 때 한 번만 설명
-  showReward(won, earned, goldAp, spAp);
+  showReward(won, earned, goldAp, spAp); Y8.offer(won ? earned + goldAp + spAp : 0);
   $('overlay').hidden = false;
 }
 // 전공으로 무기를 해금한다는 안내(잠긴 무기가 있을 때만): 살 수 있으면 바로 알려 주고, 아니면 다음 무기까지 얼마나 모자란지 알려 줍니다.
@@ -6441,8 +6501,9 @@ function render() {
     else { ctx.fillText(tr('적은 여기서 옵니다'), 34, PTS[0].y - 34); ctx.textAlign = 'right'; ctx.fillText(tr('성문을 지키세요'), W - 34, PTS[PTS.length - 1].y - 60); }
   }
   if (canPan() && S.wave === 0 && !S.waveActive && !paused && !MAP.fort) {
-    ctx.font = '500 ' + Math.round(13 / zm) + 'px "IBM Plex Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(235,230,211,.85)';
-    ctxText('fillText', tr('끌어서 이동 · 두 손가락으로 확대/축소'), cam.x + VX() / zm - 34 / zm, cam.y + H / zm / 2);
+    const hk = LAND ? Math.max(1, H / (cv.clientHeight || H)) : 1;   // 짧은 가로 화면은 지도가 줄어 보여서 글자를 그만큼 키우고 오른쪽 끝에 맞춤(잘림 방지)
+    ctx.font = '500 ' + Math.round(13 * hk / zm) + 'px "IBM Plex Sans KR", sans-serif'; ctx.textAlign = LAND ? 'right' : 'center'; ctx.fillStyle = 'rgba(235,230,211,.85)';
+    ctxText('fillText', tr('끌어서 이동 · 두 손가락으로 확대/축소'), cam.x + VX() / zm - (LAND ? 12 * hk : 34) / zm, cam.y + (LAND ? 22 * hk / zm : H / zm / 2));
   }
   if (!S.coach && !S.aim && paused && !S.over) {
     ctx.fillStyle = 'rgba(8,14,12,.5)'; ctx.fillRect(0, 0, mapW(), H);
@@ -6875,6 +6936,7 @@ document.addEventListener('click', e => {
 // ---------- 의견함: 글을 개발자의 구글 시트로 보냅니다(docs/feedback). 보내기만 하고, 게임에서는 아무것도 읽지 않습니다. ----------
 // url: Apps Script 웹 앱 주소(…/exec). 비어 있으면 보내기가 꺼집니다. ver: 출시할 때마다 바꿉니다.
 const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'dev', vname: '', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.feedback.v1' };
+if (IS_CG) FEEDBACK.url = '';   // 의견함·통계를 보내지 않음
 const fbPlatform = () => { const c = document.documentElement.classList; return c.contains('ait') ? 'toss' : c.contains('android') ? 'googleplay' : /(^|\.)(itch\.zone|itch\.io)$/.test(location.hostname) ? 'itch' : 'web'; };   // ait·android 표시는 각 앱 빌드 스크립트가 붙임
 let fbType = 'etc', fbId = null, fbBusy = false;
 const fbNewId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -6980,7 +7042,7 @@ function startGame(i, mode = 'basic', chal = false, opt = null) {
   if (chal && (!spCrazyCleared() || i !== DIFFS.length - 1)) return;
   if (!diffOpen(i, mode)) return;
   if (!chal && !(opt && opt.rush) && (prog.dnew || []).includes(mode + ':' + i)) { prog.dnew = prog.dnew.filter(x => x !== mode + ':' + i); saveProg(); }
-  lmClose(false); lobbyDiff = i;
+  lmClose(false); lobbyDiff = i; Y8.offer(0);
   document.body.classList.add('playing'); try { const q = getSelection(); if (q && !q.isCollapsed) q.removeAllRanges(); } catch (e) { /* 선택 없음 */ }
   for (const b of $('shop').children) if (b.dataset.type) drawShopIcon(b, b.dataset.type);
   reset(i, mode, chal, opt); panelKey = ''; inLobby = false;
@@ -7198,7 +7260,7 @@ function pinchState() {
   const [a, b] = [...ptrs.values()], r = cv.getBoundingClientRect(), k = (ROT ? H : W) / r.width;
   return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, lx: ((a.x + b.x) / 2 - r.left) * k, ly: ((a.y + b.y) / 2 - r.top) * k };
 }
-const DEV_OK = !/(^|\s)(ait|android|itch)(\s|$)/.test(document.documentElement.className);   // 배포판(앱인토스·구글 플레이·itch)에서는 #debug 개발자 창을 열 수 없음
+const DEV_OK = !/(^|\s)(ait|android|itch|cg)(\s|$)/.test(document.documentElement.className);   // 배포판(앱인토스·구글 플레이·itch)에서는 #debug 개발자 창을 열 수 없음
 const dbgIn = s => { if (DEV_OK && /debuglog/.test(location.hash)) { const L = (window.__inLog = window.__inLog || []); L.unshift(Math.round(performance.now() / 100) / 10 + 's ' + s); L.length = Math.min(L.length, 12); } };
 ['pointercancel', 'touchstart', 'mousedown', 'click', 'dblclick'].forEach(n => window.addEventListener(n, e => { const p = e.touches ? e.touches[0] : e; const t = e.target; dbgIn('[' + n + '] x=' + Math.round(p ? p.clientX : -1) + ',y=' + Math.round(p ? p.clientY : -1) + ' ' + (t.tagName || '?').toLowerCase() + (t.id ? '#' + t.id : '')); }, true));
 document.addEventListener('pointerdown', e => { if (e.target !== cv) { const t = e.target; dbgIn('다른 요소가 눌림: ' + (t.tagName || '?').toLowerCase() + (t.id ? '#' + t.id : '') + (typeof t.className === 'string' && t.className ? '.' + t.className.split(' ')[0] : '')); } }, true);
@@ -13813,6 +13875,7 @@ function rushEnd(won) {   // 결과: 전공은 RUSH_ST의 ap·again(특수 모�
   $('ovText').textContent = won ? tr('클리어 시간 {t}', { t: mmss(S.time) }) : tr('웨이브 {w}에서 무너졌습니다. 플레이 시간 {t}.', { w: S.wave, t: mmss(S.time) }) + (ap ? ' ' + tr('버틴 보상: 전공 +{n}', { n: ap }) : '');
   $('ovNote').textContent = tr('보유 전공 {n}', { n: prog.ap }); $('ovApTip').hidden = true;
   const box = $('ovReward'); box.hidden = false; box.innerHTML = `<div class="rw" style="animation-delay:.1s,.6s"><span>${tr('한 방 최고')}</span><span class="gold">${RX.best ? tr('{n}대', { n: RX.best }) : '—'}</span></div>` + (S.scrapGot ? `<div class="rw sub solo" style="animation-delay:.2s,.7s"><span>${ico('scrap')} ${tr('폐부품 +{n} (로비 상점 → 주사위)', { n: S.scrapGot })}</span></div>` : '') + (nx ? `<div class="rw sub solo" style="animation-delay:.3s,.8s"><span>🎆 ${tr('폭주 {n}가 열렸어요!', { n: tr('{n}단계', { n: S.rush + 1 }) })}</span></div>` : '') + (S.affGain ? `<div class="rw sub solo" style="animation-delay:.35s,.9s"><span>💗 ${tr('호감도 +{n} · {name}', { n: S.affGain.amt, name: S.affGain.name })}</span></div>` : '');
+  Y8.offer(won ? ap : 0);
   $('overlay').hidden = false;
   if (won) { const vc = viewCenter(); for (let i = 0; i < 2 + rushLvl(); i++) rushBoom(vc.x + (Math.random() - .5) * 260, vc.y + (Math.random() - .5) * 260, 120, 40); }
 }
@@ -14004,7 +14067,7 @@ function frame(now) {
   perfLast = hv ? Math.max(perfLast + 25, now - 25) : now;   // 60Hz 화면에서도 평균 40장이 되도록 남은 시간을 이어서 셈
   fxTune((now - last) / 1000, ci); perfTune((now - last) / 1000, ci, hv); fxDeaths = 0; fxBlasts = 0;
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (!paused && !inLobby && !guideOpen) { const al = (MAP.fort || MAP.wall || MAP.sw) && S && S.alarm; for (let i = 0, n = al ? 1 : speed; i < n; i++) update(al ? dt * BIG.slow : dt); time += dt; }
+  if (!paused && !inLobby && !guideOpen && !Y8.held) { const al = (MAP.fort || MAP.wall || MAP.sw) && S && S.alarm; for (let i = 0, n = al ? 1 : speed; i < n; i++) update(al ? dt * BIG.slow : dt); time += dt; }
   SND.mood = A.on ? 1 : inLobby || S.over ? 0 : S.waveActive ? 2 : 1;
   {   // 곡 파일: 로비·준비 곡과 웨이브 곡(난이도별, 기본·특수 모드가 함께 씀). 필요할 때만 받고, 없거나 못 받으면 합성음을 씁니다.
     let wk = null; const dk = S ? S.rush ? 'd4' : 'd' + (Math.min(4, S.diff | 0) + 1) : null;
@@ -14012,7 +14075,7 @@ function frame(now) {
     else wk = advBgmKey();
     SND.want(wk); if (!A.on && S && !inLobby && !S.over && !S.chal) SND.preload(dk);
   }
-  advTick(dt);
+  if (!Y8.held) advTick(dt);
   updateFab();
   if (!A.on) render();   // 모험 중에는 전투 화면이 숨겨져 있으므로 그리지 않음
   refreshUI();
@@ -14026,7 +14089,10 @@ function start(data) {
     S.gold = data.gold; S.goldEarned = data.goldEarned || 0; S.lives = data.lives; S.wave = data.wave;
     for (const t of data.towers) { if (!TOWERS[t.type]) continue; S.gold += TOWERS[t.type].cost; place(t.type, t.c, t.r); const p = occ.get(t.c + ',' + t.r); if (p) { p.lv = t.lv; p.invested = t.invested; p.kills = t.kills; p.buff = t.buff || 1; if (t.heal && isSpecial()) p.heal = true; if (t.jelly && isSpecial()) p.jelly = true; if (['ball', 'wall', 'hook', 'whirl'].includes(t.bm) && isSpecial()) p.bm = t.bm; if (t.how && isSpecial()) { p.how = true; p.gauge = 0; } } }
     S.fx = [];
-  } else showLobby();
+  } else {
+    showLobby();
+    if (IS_CG) { let first = false; try { first = !localStorage.getItem('canyonhold.cg.seen') && !Object.keys(prog.rec).length; localStorage.setItem('canyonhold.cg.seen', '1'); } catch (e) { /* 저장이 막힌 곳은 로비부터 */ } if (first) startGame(0, 'basic', false, { map: 0 }); }   // 처음 온 사람은 로비를 거치지 않고 이지 첫 판으로(맵 '협곡': 시작 타워가 첫 화면에 보임)
+  }
   requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); let seen = false; try { seen = localStorage.getItem('canyonhold.splash.ver') === FEEDBACK.ver; localStorage.setItem('canyonhold.splash.ver', FEEDBACK.ver); } catch (e) { /* 저장 불가면 항상 최소 2초 */ } window.__hideSplash && window.__hideSplash(seen); });
 }
 window.claude?.hot?.snapshot?.(() => ({
