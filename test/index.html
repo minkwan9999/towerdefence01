@@ -1146,6 +1146,7 @@ html.cg { --fs-2xs: 11px; } html.cg #fbBtn { display: none; } @media (max-width:
 .lv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 18px; }
 .lv-card { display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 12px 4px; border: 2px solid #57705f; border-radius: 14px; background: linear-gradient(#22332f, #162220); color: inherit; font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; } .lv-card:hover, .lv-card:focus-visible { border-color: #ffd34d; } .lv-card.on { border-color: #ffd34d; transform: scale(1.06); box-shadow: 0 0 24px rgba(255, 211, 77, .5); }
 .lv-ic { width: 58px; height: 58px; font-size: 38px; line-height: 58px; text-align: center; } .lv-card b { font-size: var(--fs-lg); line-height: 1.2; } .lv-card span:not(.lv-ic) { font-size: var(--fs-sm); min-height: 1.3em; } .lv-card strong { font-size: 24px; line-height: 1.2; color: #ffd34d; } .lv-card small { color: #b9c9c2; font-size: var(--fs-sm); }
+.lv-sp { font-style: normal; font-weight: 700; font-size: var(--fs-sm); color: #9fe0ff !important; } .lv-n .lv-sp { display: block; margin-top: 3px; } .lv-row .lv-spb { min-height: 34px; margin-top: 5px; padding: 0 12px; font-size: var(--fs-md); } #lvUp.sp .lv-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #lvUp.sp .lv-card { padding: 14px 8px; gap: 7px; }
 .lv-left { margin: 0; } .lv-left.on { color: #ffd34d; font-weight: 700; } #lmArmy .lm-x { margin-left: auto; } #lmArmy .lv-tag { padding: 4px 8px; }
 .lv-list { display: grid; gap: 6px; } .lv-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 5px 10px 5px 6px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, .18); } .lv-row.has { border-color: #4a6a63; } .lv-row .lv-ic { flex: none; width: 42px; height: 42px; font-size: 27px; line-height: 42px; }
 .lv-n { flex: 1; min-width: 0; } .lv-n b { display: block; font-size: var(--fs-md); } .lv-n small { color: var(--muted); font-size: var(--fs-sm); } .lv-dots { display: flex; gap: 3px; margin-top: 5px; } .lv-dots i { flex: 1; max-width: 14px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .13); } .lv-dots i.on { background: #ffd34d; }
@@ -1309,6 +1310,7 @@ html[lang="en"] .sp-seg button { font-size: 18px; gap: 6px; }
 .ultbtn b { display: block; font: 400 clamp(16px, 5vw, 22px) / 1.05 var(--f-display); white-space: nowrap; text-shadow: 0 2px 0 rgba(60,10,50,.7); } .ultbtn small { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: #f1e3ff; white-space: nowrap; }
 .ultbtn.ready { border-color: #ffe27a; background: linear-gradient(100deg, #6a2fa8, #ff4f7a 55%, #ff9a3c); box-shadow: 0 0 16px 3px rgba(255,130,60,.6); animation: ultPulse 1.3s ease-in-out infinite; }
 @keyframes ultPulse { 50% { box-shadow: 0 0 22px 6px rgba(255,170,70,.75); } }
+@media (max-height: 480px) { .ultbtn { gap: 5px; } .ultbtn canvas { width: 28px !important; height: 28px !important; } .ultbtn b { font-size: clamp(12px, 2.1vw, 18px); } .ultbtn small { font-size: 10px; } }   /* 가로 화면: 글자가 잘리지 않게 */
 @media (prefers-reduced-motion: reduce) { .ultbtn.ready { animation: none; } }
 .sp-rule { margin: 0 0 6px; font-size: var(--fs-sm); line-height: 1.35; color: #c2a6ff; }
 .diffs.dpick .dcard:not(.sel) { display: none; }
@@ -1587,7 +1589,7 @@ canvas#game.rot, canvas#game.land { touch-action: none; }
 <div class="lm " id="lmSpecialInfo" role="dialog" aria-modal="true" aria-labelledby="lmSpecialInfoTitle" hidden>
   <div class="lm-box">
     <div class="lm-head"><h2 id="lmSpecialInfoTitle">특수 모드 설명</h2><button class="btn sm lm-x" type="button" data-lmclose aria-label="닫기">✕</button></div>
-    <div class="lm-body lm-text"><p>기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요.</p><p>타워 내구도는 저절로 차지 않아요. 0이 되면 타워가 파괴돼서 사라지고 금화는 돌려받지 못해요. 강화하면 내구도가 가득 차요.</p><p>클리어하면 받는 전공(클리어 보상 + 남은 금화 보상)가 2배예요.</p><p>폭주는 기본 모드 노멀을, 역습은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.</p><p>전공 패시브 「타워 내구도 증가」는 특수 모드에서만 효과가 있어요.</p></div>
+    <div class="lm-body lm-text"><p>역습은 기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요. 폭주의 적은 타워를 공격하지 않아요.</p><p>타워 내구도는 저절로 차지 않아요. 0이 되면 타워가 파괴돼서 사라지고 금화는 돌려받지 못해요. 강화하면 내구도가 가득 차요.</p><p>클리어하면 받는 전공(클리어 보상 + 남은 금화 보상)가 2배예요.</p><p>폭주는 기본 모드 노멀을, 역습은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.</p><p>전공 패시브 「타워 내구도 증가」는 역습과 도전 모드에서만 효과가 있어요.</p></div>
   </div>
 </div>
 <div class="lm " id="lmFeedback" role="dialog" aria-modal="true" aria-labelledby="lmFeedbackTitle" hidden>
@@ -1994,7 +1996,7 @@ function loadProg() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* storage unavailable */ }
   p = p && typeof p === 'object' ? p : {};
-  return { xp: p.xp == null ? null : p.xp | 0, lvp: p.lvp && typeof p.lvp === 'object' ? p.lvp : {}, xday: typeof p.xday === 'string' ? p.xday : '', morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dheld: p.dheld ? 1 : 0, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
+  return { xp: p.xp == null ? null : p.xp | 0, lvp: p.lvp && typeof p.lvp === 'object' ? p.lvp : {}, lvs: p.lvs && typeof p.lvs === 'object' ? p.lvs : {}, xday: typeof p.xday === 'string' ? p.xday : '', morph: Array.isArray(p.morph) ? p.morph : [], ap: p.ap | 0, unlocked: Array.isArray(p.unlocked) ? p.unlocked : ['police', 'fire'], rec: p.rec || {}, cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {}, skills: p.skills && typeof p.skills === 'object' ? p.skills : {}, paint: p.paint && typeof p.paint === 'object' ? p.paint : {}, paintTokens: p.paintTokens | 0, persona: typeof p.persona === 'string' ? p.persona : null, personaAuto: !!p.personaAuto, news: Array.isArray(p.news) ? p.news : [], dnew: Array.isArray(p.dnew) ? p.dnew : [], aff: p.aff && typeof p.aff === 'object' ? p.aff : {}, items: p.items && typeof p.items === 'object' ? p.items : {}, tgtHint: !!p.tgtHint, apTip: !!p.apTip, scrap: p.scrap | 0, dfree: !!p.dfree, dheld: p.dheld ? 1 : 0, dhist: Array.isArray(p.dhist) ? p.dhist.slice(0, 2).map(x => Math.max(0, Math.min(5, x | 0))) : [], dstk: p.dstk && typeof p.dstk === 'object' ? { f: p.dstk.f | 0, n: p.dstk.n | 0 } : { f: -1, n: 0 }, chalLast: p.chalLast && typeof p.chalLast === 'object' ? { t: !!p.chalLast.t, b: !!p.chalLast.b } : null };
 }
 const prog = loadProg();
 // 비밀 무기(비행기·불·웅덩이)가 호감도 아이템으로 바뀌었으므로, 전공으로 해제했던 사람에게는 그 포인트를 돌려줍니다.
@@ -2010,7 +2012,7 @@ const isUnlocked = type => prog.unlocked.includes(type) || !inLobby && !!S && !!
 // 패시브 스킬: 전공으로 단계를 올리면 모든 판에 계속 적용됩니다. 단계 n으로 올리는 비용은 base × n (base 는 한 번 2배로 올린 값).
 const SKILLS = [
   { id: 'dmg',  icon: '💥', name: '공격력 증가',     per: 5,  max: 5, base: 12, fmt: v => `모든 무기 기본 공격력 +${v}%` },
-  { id: 'tdef', icon: '🧱', name: '타워 내구도 증가', per: 20, max: 5, base: 10, fmt: v => `특수 모드 전용 · 무기 기본 내구도 +${v} (기본 100)` },
+  { id: 'tdef', icon: '🧱', name: '타워 내구도 증가', per: 20, max: 5, base: 10, fmt: v => `역습·도전 모드 전용 · 무기 기본 내구도 +${v} (기본 100)` },
   { id: 'aspd', icon: '⚡', name: '공격 속도 증가',  per: 5,  max: 5, base: 12, fmt: v => `모든 무기 공격 속도 +${v}%` },
   { id: 'def',  icon: '🛡️', name: '성문 방어력 증가', per: 2,  max: 5, base: 8, fmt: v => `성문 내구도 +${v} (시작 20)` },
   { id: 'slow', icon: '🐢', name: '적 속도 감소',    per: 3,  max: 5, base: 10, fmt: v => `모든 적 이동 속도 -${v}%` },
@@ -2034,6 +2036,15 @@ const xpNeed = l => l <= 1 ? 20 : 20 + 20 * l;   // l → l+1. 첫 판은 져도
 const lvInfo = xp => { let l = 1; while (l < LV_MAX && xp >= xpNeed(l)) { xp -= xpNeed(l); l++; } return { l, xp, need: l < LV_MAX ? xpNeed(l) : 0 }; };
 const lvNow = () => lvInfo(prog.xp).l, lvUp = id => Math.max(0, Math.min(LV_CAP, prog.lvp[id] | 0)), LV_PER = Object.fromEntries(LVUP.map(x => [x.id, x.per])), lvVal = id => lvUp(id) * LV_PER[id];
 const lvTower = type => prog.lvp[type] && LV_PER[type] ? 1 + lvVal(type) / 100 : 1;   // 매 프레임 불리므로 가볍게
+// 특기: 같은 무기를 5번 고르면 둘 중 하나를 고르고, 10번 고르면 그 특기가 한 단계 세짐. prog.lvs = { 무기: 특기 }
+const LVSP = {
+  police: [{ id: 'two', name: '두 발 쏘기', d: ['한 번에 두 발을 쏴요', '한 번에 세 발을 쏴요'] }, { id: 'hop', name: '튕기는 돌', d: ['맞은 뒤 옆 적에게 튕겨요', '옆 적에게 두 번 튕겨요'] }],
+  flume: [{ id: 'spread', name: '번지는 얼음', d: ['언 적에게서 옆 적으로 번져요', '더 멀리, 더 많이 번져요'] }, { id: 'shatter', name: '깨지는 얼음', d: ['녹을 때 깨지며 피해를 줘요', '깨지면 옆 적도 다쳐요'] }],
+};
+const SP_AT = 5, SP_FX = { two: .5, hop: .6, hopR: 1.7, spread: [2, 4], spreadR: [1.2, 1.7], shatter: [.9, 1.2], shatterR: .9, shatterN: 2 };   // 특기 수치: 덤 돌 피해 비율 · 튕긴 돌 피해 비율·거리(칸) · 번지는 수·거리 · 깨질 때 피해 배수·퍼지는 거리·함께 다치는 수
+const spOf = id => { const v = prog.lvs[id]; return LVSP[id] && LVSP[id].find(x => x.id === v) || null; };
+const spRank = (type, id) => prog.lvs[type] !== id ? 0 : lvUp(type) >= LV_CAP ? 2 : lvUp(type) >= SP_AT ? 1 : 0;   // 0 없음 · 1 · 2(10번 고름)
+const spNeed = id => !!LVSP[id] && lvUp(id) >= SP_AT && !spOf(id);
 const lvLeft = () => Math.max(0, lvNow() - 1 - LVUP.reduce((a, x) => a + lvUp(x.id), 0));
 if (prog.xp == null) {   // 레벨이 생기기 전의 기록: 그동안의 클리어·플레이 수로 계산해 줌
   prog.xp = Object.entries(prog.rec).reduce((a, [k, v]) => { const c = v && v.clears | 0, n = v && v.plays | 0; return a + xpWin(k) * (c + Math.max(0, n - c) * .3); }, 0) | 0; saveProg();
@@ -2166,7 +2177,7 @@ if (IS_EN) Object.assign(EN, {
   '소리 켜기': 'Turn sound on',
   '소리 끄기': 'Turn sound off',
   '화면 확대 / 전체 보기': 'Zoom in / show whole map',
-  '특수 모드에서는 검은 차량도 무기를 쏴요! 내구도(에너지)가 다 닳으면 무기가 파괴돼서 사라져요. 내구도는 저절로 차지 않지만 강화하면 가득 차요.': 'In Special mode, black cars shoot back! A weapon whose durability (energy) runs out is destroyed and removed. Durability never recovers by itself, but upgrading refills it.',
+  '역습에서는 검은 차량도 무기를 쏴요! 내구도(에너지)가 다 닳으면 무기가 파괴돼서 사라져요. 내구도는 저절로 차지 않지만 강화하면 가득 차요.': 'In Backlash, black cars shoot back! A weapon whose durability (energy) runs out is destroyed and removed. Durability never recovers by itself, but upgrading refills it.',
 });
 
 // ---------- sound ----------
@@ -3932,7 +3943,7 @@ if (IS_EN) {
   });
   setBy(SKILLS, {
     dmg: { name: 'Attack power', fmt: v => `All weapons +${v}% damage` },
-    tdef: { name: 'Tower durability', fmt: v => `Special only · base durability +${v} (base 100)` },
+    tdef: { name: 'Tower durability', fmt: v => `Backlash & Challenge only · base durability +${v} (base 100)` },
     aspd: { name: 'Attack speed', fmt: v => `All weapons +${v}% attack speed` },
     def: { name: 'Gate defense', fmt: v => `Gate HP +${v} (starts at 20)` },
     slow: { name: 'Enemy slow', fmt: v => `All enemies −${v}% move speed` },
@@ -4156,12 +4167,12 @@ Object.assign(EN, {
   '웨이브를 끝까지 막으면 전공을 받아요. 난이도가 높을수록 전공을 더 받아요.': 'Hold out to the last wave to earn Valor. Harder difficulties pay more.',
   '타워는 금화로 세우고 1→2→3단계로 강화해요. 금화와 타워 강화는 그 판에서만 유지돼요.': 'Build towers with gold and upgrade them 1→2→3. Gold and tower upgrades last for that run only.',
   "기본 모드에서는 검은 차량이 타워를 공격하지 않아요.": "In Classic, the black cars never attack your towers.",
-  "기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요.": "Same maps, enemies and waves as Classic, but the black cars also attack your towers.",
+  "역습은 기본 모드와 맵·적·웨이브는 같고, 검은 차량이 타워도 공격해요. 폭주의 적은 타워를 공격하지 않아요.": "Backlash has the same maps, enemies and waves as Classic, but black cars also attack your towers. Enemies in Rampage never attack towers.",
   "타워 내구도는 저절로 차지 않아요. 0이 되면 타워가 파괴돼서 사라지고 금화는 돌려받지 못해요. 강화하면 내구도가 가득 차요.": "Tower durability never recovers by itself. At 0 the tower is destroyed with no gold back. Upgrading refills it.",
   "클리어하면 받는 전공(클리어 보상 + 남은 금화 보상)가 2배예요.": "Clearing pays 2× Valor (clear reward + leftover gold reward).",
   "폭주는 기본 모드 노멀을, 역습은 기본 모드 크레이지를 클리어하면 열려요. 상점에는 특수 모드에서만 쓰는 강화도 있어요.": "Clear Classic Normal to unlock Rampage, and Classic Crazy to unlock Backlash. The shop also has upgrades that only work in Special.",
   "레벨업": "Level up", "기본 모드 크레이지를 클리어하면 열려요": "Clear Classic Crazy to unlock this", "기본 모드 크레이지 클리어 후 열려요": "Opens after Classic Crazy", "기본 모드 크레이지 클리어 후": "After Classic Crazy", "{n} 클리어 후 열려요": "Opens after clearing {n}",
-  "전공 패시브 「타워 내구도 증가」는 특수 모드에서만 효과가 있어요.": "The Valor passive “Tower durability” only works in Special.",
+  "전공 패시브 「타워 내구도 증가」는 역습과 도전 모드에서만 효과가 있어요.": "The Valor passive “Tower durability” only works in Backlash and Challenge.",
   "검은 차량이 타워를 공격해요. 내구도가 0이 되면 타워가 파괴돼요.": "Black cars attack your towers. A tower at 0 durability is destroyed.",
   "특수 모드 보너스 ×{m}": "Special mode bonus ×{m}",
   "힐러 탱크": "Healer Tank", "힐러 탱크로 변신!": "Healer Tank!", "🩺 힐러 탱크로 변신": "🩺 Become Healer Tank", "치유": "Healing", "내구도 +{p}% / {s}초": "Durability +{p}% / {s}s", "사거리 안 무기의 내구도를 채워 줘요. 대신 공격은 하지 않아요.": "Restores durability of weapons in range. It no longer attacks.",
@@ -4175,7 +4186,7 @@ Object.assign(EN, {
 if (IS_EN) {
   Object.assign(EN, {
     '비행기': 'Airplane', '성문에서 출발해 길을 따라 날며 폭탄을 떨어뜨려요': 'Flies from your gate along the road, dropping bombs',   // 아래쪽 번역 목록보다 버튼이 먼저 만들어져서 여기에 둠
-    '▶ 시작': '▶ Start', '🎲 주사위': '🎲 Dice', '모든 타워 센 적부터 쏘기': 'All towers target the strongest enemy', '모든 타워 · 센 적부터 쏘기': 'All towers · strongest first', '특수 모드 전용': 'Special mode only', '정보': 'Info', '특성 보기': 'View traits',
+    '▶ 시작': '▶ Start', '🎲 주사위': '🎲 Dice', '모든 타워 센 적부터 쏘기': 'All towers target the strongest enemy', '모든 타워 · 센 적부터 쏘기': 'All towers · strongest first', '역습·도전 모드 전용': 'Backlash & Challenge only', '특수 모드 전용': 'Special mode only', '정보': 'Info', '특성 보기': 'View traits',
     '스위치 길': 'Switch Road', '방사형 요새': 'Radial Fortress', '갈림길 요새': 'Forked Fortress', '성벽 겹겹이': 'Layered Walls',
     '질긴 가시덤불입니다. 차량이 돌아서 갑니다. 웨이브가 끝나면 일부가 시들고 다른 곳에 돋아요.': 'Tough brambles. Vehicles go around them. After each wave some wither and others sprout elsewhere.',
     '🚪 이번 웨이브: {n}곳 · 긴 길 {l}곳': '🚪 This wave: {n} gates · {l} by the long road', '🚪 이번 웨이브: {n}곳에서 와요': '🚪 This wave: from {n} gates', '🔀 이번 웨이브: 긴 길로 와요': '🔀 This wave: the long road', '🔀 이번 웨이브: 짧은 길로 와요': '🔀 This wave: the short road',
@@ -5378,6 +5389,9 @@ function upgrade(t) {
   S.gold -= c; t.invested += c; t.lv++; t.hp = towerMax(t); t.pop = .55;
   const col = t.lv >= 3 ? '#ffd24a' : '#d6e4f0';
   ring(t.x, t.y, 12, stats(t).range, '#e2b54a', .45); ring(t.x, t.y, 8, 58, col, .55); sparks(t.x, t.y, col, 20);
+  if (S.rush && t.lv >= 3 && rushArtOk(t.type)) {   // 폭주: 3단계가 되면 네온 모습으로 변신(능력은 다른 모드와 같음)
+    const c = RUSH_COL[t.type]; t.pop = .7; S.fx.push({ k: 'flash', x: t.x, y: t.y, r: 62, life: .35, max: .35 }); rushBoom(t.x, t.y, 88, 26, c); floatText(t.x, t.y - 40, tr('폭주 변신!'), c); haptic(25); SND.up(); return;
+  }
   floatText(t.x, t.y - 36, tr('레벨 업! Lv.{n}', { n: t.lv }), col); SND.up();
 }
 function transformJelly(t) {
@@ -5779,7 +5793,7 @@ function spawn(type, d0, lane) {
   const d = ENEMIES[type], scale = (S.rush ? rushSt().hp * Math.pow(rushSt().grow, S.wave - 1) * ((rushSt().tough || {})[type] || 1) : Math.pow(waveGrow(), S.wave - 1) * dmult(S.diff)) * (MAP.fort ? FORT.hpMul * (S.gateDown ? FORT.innerMul : 1) : 1), hp = d.hp * scale;
   d0 = d0 || (MAP.fort ? (S.gateDown ? 2 : LANES[0].len - S.gateD) : 0); lane = lane || 0; const p = posAt(d0, lane);
   S.enemies.push({ type, lane, hp, maxHp: hp, hpScale: scale, d: d0, x: p.x, y: p.y, alive: true, slowT: 0, slowF: 0, flash: 0, look: makeLook(type), tier: tierOf(S.wave, S.diff) });
-  if (S.rush) { const re = S.enemies[S.enemies.length - 1]; re.quiet = !rushBoss(re) && RX.spawn % RUSH.shoot !== 0; if (type === 'rloco') re.wg = WAGON.n; rushOff(re); if (rushBoss(re)) rushIntro(re); }
+  if (S.rush) { const re = S.enemies[S.enemies.length - 1]; if (type === 'rloco') re.wg = WAGON.n; rushOff(re); if (rushBoss(re)) rushIntro(re); }
   if (type === 'echo') { const le = S.enemies[S.enemies.length - 1]; if (le.look) le.look.acc = '#ff2a2a'; }
   if (type === 'boss') {   // 모드마다 다른 보스: 기본=철갑 탱크(체력 50%에서 돌격, 20웨이브는 장갑까지), 특수=지휘 탱크(체력 70%·40%에 부하 호출, 20웨이브는 조준 포격까지)
     const e = S.enemies[S.enemies.length - 1]; e.bk = isSpecial() ? 'command' : 'iron'; e.stage = 0; e.aimCd = 6; e.armor = e.bk === 'iron' && finalBoss(S.wave);
@@ -5822,9 +5836,40 @@ function bossAim(e, dt) {
 }
 function freezeFoe(e, dur, lv) {   // 풀린 뒤에는 비율만큼 쉬어야 다시 얼릴 수 있음(여러 대가 이어 얼리지 못하게). 보스는 정지 시간이 절반
   const p = frzRatio(lv - 1), cycle = dur / p, d = e.type === 'boss' || e.type === 'lord' || ENEMIES[e.type].rush && rushBoss(e) ? dur * .5 : dur;
-  if (e.rageT > 0 || (e.frzEnd != null && S.time - e.frzEnd < cycle - dur - .05)) return;
-  e.frzEnd = S.time + d; slowDown(e, 1, d);
+  if (e.rageT > 0 || (e.frzEnd != null && S.time - e.frzEnd < cycle - dur - .05)) return false;
+  e.frzEnd = S.time + d; slowDown(e, 1, d); return true;
  
+}
+// ---------- 무기 특기(레벨) ----------
+function spMulti(t, e, st, x, y, sp) {   // 두 발 쏘기: 사거리 안의 다른 적에게 한 발 더(10번이면 두 발 더). 다른 적이 없으면 같은 적
+  const r2 = st.range * st.range, more = S.enemies.filter(o => o !== e && o.alive && !o.phase && !o.fixed && (o.x - t.x) ** 2 + (o.y - t.y) ** 2 <= r2).sort((a, b) => progOf(b) - progOf(a));
+  for (let i = 0; i < spRank('police', 'two'); i++) { const o = more[i] || e, sd = i ? -7 : 7, a = Math.atan2(o.y - t.y, o.x - t.x); S.proj.push({ k: 'bullet', x: x - Math.sin(a) * sd, y: y + Math.cos(a) * sd, tg: o, tx: o.x, ty: o.y, sp, dmg: st.dmg * SP_FX.two, src: t, ang: a, ex: 1 }); }
+}
+function spHop(p) {   // 튕기는 돌: 가장 가까운 다른 적에게(이미 맞은 적은 빼고)
+  const seen = p.seen || new Set(); seen.add(p.tg); let b = null, bd = (SP_FX.hopR * T) ** 2;
+  for (const o of S.enemies) { if (!o.alive || o.phase || o.fixed || seen.has(o)) continue; const d = (o.x - p.tx) ** 2 + (o.y - p.ty) ** 2; if (d < bd) { bd = d; b = o; } }
+  if (!b) return; ring(p.tx, p.ty, 2, 13, '#ffe27a', .2, 2);
+  S.proj.push({ k: 'bullet', x: p.tx, y: p.ty, tg: b, tx: b.x, ty: b.y, sp: 520, dmg: p.dmg * SP_FX.hop, src: p.src, ang: 0, hop: p.hop - 1, seen, ex: 1 });
+}
+function spIce(e, t, st, hit) {   // 막 얼어붙은 적: 번질 자리로 기억하고, 깨지는 얼음이면 녹을 때 줄 피해를 달아 둠
+  if (hit) hit.push(e); const k = spRank('flume', 'shatter'); if (!k) return;
+  e.shat = { t: e.frzEnd, dmg: stats(t, true).dmg * (1 + (skillVal('dmg') + skillVal('spdmg')) / 100) * SP_FX.shatter[k - 1], k, src: t }; (S.shat = S.shat || new Set()).add(e);
+}
+function spSpread(hit, t, st) {   // 번지는 얼음: 언 적 옆의 안 언 적에게(어는 시간 비율 상한은 그대로 적용)
+  const k = spRank('flume', 'spread'), R = (SP_FX.spreadR[k - 1] * T) ** 2, r2 = st.range * st.range; let n = SP_FX.spread[k - 1];
+  for (const a of hit) for (const o of S.enemies) {
+    if (n <= 0) return; if (!o.alive || o.fixed || o.phase || hit.includes(o) || (o.x - t.x) ** 2 + (o.y - t.y) ** 2 <= r2 || (o.x - a.x) ** 2 + (o.y - a.y) ** 2 > R) continue;
+    if (freezeFoe(o, st.freeze, t.lv)) { n--; hit.push(o); S.fx.push({ k: 'frost', x: a.x, y: a.y, x2: o.x, y2: o.y, life: .5, max: .5 }); ring(o.x, o.y, 3, 22, '#d6f4ff', .35, 2); }
+  }
+}
+function spShatter() {   // 녹는 순간 깨짐
+  for (const e of S.shat) {
+    if (!e.alive) { S.shat.delete(e); continue; } if (S.time < e.shat.t) continue;
+    const q = e.shat; S.shat.delete(e); e.shat = null; ring(e.x, e.y, 5, q.k > 1 ? SP_FX.shatterR * T : 26, '#e6f8ff', .35, 3);
+    const n = Math.round(9 * fxMul()); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 70 + Math.random() * 130; S.fx.push({ k: 'shard', x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a, s: 4 + Math.random() * 5, life: .45, max: .45 }); }
+    if (q.k > 1) { let m = SP_FX.shatterN; for (const o of S.enemies) if (m > 0 && o !== e && o.alive && !o.fixed && Math.hypot(o.x - e.x, o.y - e.y) <= SP_FX.shatterR * T) { m--; hurt(o, q.dmg * .5, q.src); } }
+    hurt(e, q.dmg, q.src);
+  }
 }
 function slowDown(e, slow, dur) { if (e.rageT > 0) return; if (e.fixed) { slow *= .5; dur *= .5; }   // 적 타워는 보스처럼: 감속 세기·시간이 절반
    if (e.slowT <= 0 || slow >= e.slowF) e.slowF = slow; e.slowT = Math.max(e.slowT, dur); }
@@ -5851,7 +5896,9 @@ function fire(t, e, st) {
   const nx = t.x + Math.cos(t.ang) * 20, ny = t.y + Math.sin(t.ang) * 20;
   if (t.type === 'police' || t.type === 'fire' || t.type === 'tank' || t.type === 'secret1') {
     const k = { police: 'bullet', fire: 'drop', tank: 'shell', secret1: 'shell' }[t.type], sp = { police: 700, fire: 420, tank: 820, secret1: 760 }[t.type];
-    S.proj.push({ k, x: nx, y: ny, tg: e, tx: e.x, ty: e.y, sp, dmg: st.dmg, slow: st.slow, slowDur: st.slowDur, src: t, ang: t.ang });
+    const hop = t.type === 'police' ? spRank('police', 'hop') : 0;
+    S.proj.push({ k, x: nx, y: ny, tg: e, tx: e.x, ty: e.y, sp, dmg: st.dmg, slow: st.slow, slowDur: st.slowDur, src: t, ang: t.ang, hop });
+    if (t.type === 'police' && spRank('police', 'two')) spMulti(t, e, st, nx, ny, sp);
     if (t.type === 'tank' || t.type === 'secret1') ring(nx, ny, 3, 14, '#e2b54a', .18);
   } else if (t.type === 'dump' || t.type === 'crane' || t.type === 'secret2' || t.type === 'secret3') {
     const crane = t.type === 'crane';
@@ -5866,10 +5913,12 @@ function fire(t, e, st) {
     if (e.alive && e.fixed) slowDown(e, 1, .8); else if (e.alive) { e.d = Math.max(0, e.d - st.knock * knockFactor(e)); const p = posAt(e.d, e.lane); e.x = p.x; e.y = p.y; }
     ring(e.x, e.y, 4, 18, '#ff5fa2', .22);
   } else if (t.type === 'flume') {
+    const hit = [];
     for (const o of S.enemies) {
       if (!o.alive || (o.x - t.x) ** 2 + (o.y - t.y) ** 2 > st.range * st.range) continue;
-      if (st.dmg > 0) hurt(o, st.dmg, t); if (o.alive) freezeFoe(o, st.freeze, t.lv);
+      if (st.dmg > 0) hurt(o, st.dmg, t); if (o.alive && freezeFoe(o, st.freeze, t.lv)) spIce(o, t, st, hit);
     }
+    if (hit.length && spRank('flume', 'spread')) spSpread(hit, t, st);
     ring(t.x, t.y, 10, st.range, '#d6f4ff', .8, 1.5, .4);   // 빙결총: 얇고 투명하게, 천천히 퍼짐
   }
 }
@@ -5885,7 +5934,7 @@ function update(dt) {
   if (S.rush) { if (RX.intro) { rushIntroStep(dt); return; } dt = rushStep(dt); }
   if (S.flashT > 0) S.flashT -= dt;
   if (S.banner && S.banner.t > 0) S.banner.t -= dt;
-  for (const f of S.fx) { f.life -= dt; if (f.k === 'spark') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .92; f.vy *= .92; } if (f.k === 'text') f.y -= 26 * dt; if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; if (ROT) f.vx += 380 * dt; else f.vy += 380 * dt; } if (f.k === 'plus') { f.y += f.vy * dt; f.x += Math.sin(f.ph + f.life * 7) * 14 * dt; } if (f.k === 'debris') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .97; f.vy *= .97; f.rot += f.vr * dt; } if (f.k === 'smoke') { f.x += f.vx * dt; f.y += f.vy * dt; f.r += 9 * dt; } if (f.k === 'blast' && f.life < f.max) { /* 시계는 아래에서 */ } }
+  for (const f of S.fx) { f.life -= dt; if (f.k === 'shard') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .93; f.vy *= .93; f.a += dt * 7; } if (f.k === 'spark') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .92; f.vy *= .92; } if (f.k === 'text') f.y -= 26 * dt; if (f.k === 'drop') { f.x += f.vx * dt; f.y += f.vy * dt; if (ROT) f.vx += 380 * dt; else f.vy += 380 * dt; } if (f.k === 'plus') { f.y += f.vy * dt; f.x += Math.sin(f.ph + f.life * 7) * 14 * dt; } if (f.k === 'debris') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .97; f.vy *= .97; f.rot += f.vr * dt; } if (f.k === 'smoke') { f.x += f.vx * dt; f.y += f.vy * dt; f.r += 9 * dt; } if (f.k === 'blast' && f.life < f.max) { /* 시계는 아래에서 */ } }
   for (const f of S.fx) if (f.k === 'blast' && !f.done) { f.delay -= dt; if (f.delay <= 0) { f.done = 1; f.life = 0; const R = Math.random; S.fx.push({ k: 'flash', x: f.x, y: f.y, r: 34 + R() * 20, life: .3, max: .3 }); ring(f.x, f.y, 4, 46 + R() * 24, '#ff9a3c', .4, 3, .9); sparks(f.x, f.y, '#ffb347', 6); SND.boom && R() < .6 && SND.hit && SND.hit(); } }
   if (S.shake > 0) S.shake = Math.max(0, S.shake - dt * 22);
   S.fx = S.fx.filter(f => f.life > 0);
@@ -5932,15 +5981,15 @@ function update(dt) {
     }
   }
   updateHazards(dt); updateJellies(dt); updateShove(dt);
-  for (const e of isSpecial() ? S.enemies : []) {
-    const a = ATK[e.type]; if (!a || e.quiet || !e.alive || e.bubT > 0 || (e.slowT > 0 && e.slowF >= 1)) continue;
+  for (const e of isSpecial() && !S.rush ? S.enemies : []) {   // 폭주의 적은 타워를 쏘지 않음
+    const a = ATK[e.type]; if (!a || !e.alive || e.bubT > 0 || (e.slowT > 0 && e.slowF >= 1)) continue;
     e.atkCd = (e.atkCd === undefined ? a.cd * (.4 + Math.random() * .6) : e.atkCd) - dt;
     if (e.atkCd > 0) continue;
     let tg = null, bd = (a.range * T) ** 2;
     for (const t of S.towers) { if (t.down > 0) continue; const d = (t.x - e.x) ** 2 + (t.y - e.y) ** 2; if (d < bd) { bd = d; tg = t; } }
     if (!tg) { e.atkCd = .3; continue; }
     e.atkCd = a.cd; e.fireT = .15;
-    S.eproj.push({ burn: e.type === 'flame', x: e.x, y: e.y, tg, sp: 250, ang: 0, age: 0, dmg: a.dmg * (1 + .03 * (S.wave - 1) + .08 * S.diff) * SPECIAL.fireMul * (S.rush ? RUSH.atk : 1) });
+    S.eproj.push({ burn: e.type === 'flame', x: e.x, y: e.y, tg, sp: 250, ang: 0, age: 0, dmg: a.dmg * (1 + .03 * (S.wave - 1) + .08 * S.diff) * SPECIAL.fireMul });
     SND.eshot();
   }
   for (const p of S.eproj) {
@@ -6007,6 +6056,7 @@ function update(dt) {
         if (p.tg.alive) {
           hurt(p.tg, p.dmg, p.src);
           if (p.k === 'drop' && p.tg.alive) slowDown(p.tg, p.slow, p.slowDur);
+          if (p.hop > 0) spHop(p);
         }
         if (p.k === 'drop') ring(p.tx, p.ty, 4, 16, '#9bd65a', .25);
         if (p.k === 'shell') { ring(p.tx, p.ty, 4, 22, '#ffcf6b', .25); sparks(p.tx, p.ty, '#ffcf6b', 5); }
@@ -6014,6 +6064,7 @@ function update(dt) {
     }
   }
   S.proj = S.proj.filter(p => !p.dead);
+  if (S.shat && S.shat.size) spShatter();
   S.enemies = S.enemies.filter(e => e.alive);
   if (MAP.maze) mazeSync();
   if (MAP.fort) fortStep(dt);
@@ -6091,6 +6142,8 @@ const Y8 = (() => {
 })();
 // ---------- 레벨: 결과 화면의 경험치, 레벨 업 카드, 로비 막대, 「내 부대」 창 ----------
 if (IS_EN) Object.assign(EN, { '레벨 업!': 'Level up!', '하나를 고르세요. 계속 쌓여요': 'Pick one. It lasts forever', '나중에 고르기': 'Choose later', '내 부대': 'My army', '경험치': 'XP', '오늘 첫 승 경험치 ×2': 'First win: XP ×2', '한 판 이기면 레벨 업!': 'One win to level up!', '최고 레벨': 'Max level', '공격력': 'Damage', '느려지는 시간': 'Slow time', '어는 시간': 'Freeze time', '시작 금화': 'Starting gold', '금화': 'Gold', '성문': 'Gate', '내구도': 'Durability', '지금 +{n}': 'Now +{n}', '{n}개 고를 수 있어요': '{n} to pick', '레벨이 오르면 하나씩 고를 수 있어요. 고른 만큼 계속 세져요.': 'Pick one each time you level up. Every pick is permanent.', '↺ 처음부터 다시 고르기': '↺ Reset and pick again', '한 번 더 누르면 모두 비워요': 'Tap again to reset', '해금하면 고를 수 있어요': 'Unlock it first', '고르기 {n}': 'Pick {n}', '{name} 키우기': 'Upgrade {name}' });
+if (IS_EN) Object.assign(EN, { '특기 고르기': 'Pick a specialty', '{name} 특기를 고르세요': 'Pick a specialty for {name}', '특기까지 {n}번': '{n} to specialty', '특기 강화까지 {n}번': '{n} to upgrade', '이번에 특기!': 'Specialty now!', '이번에 특기 강화!': 'Upgrade now!', '10번 고르면: {d}': 'At 10 picks: {d}', '두 발 쏘기': 'Double Shot', '튕기는 돌': 'Ricochet', '번지는 얼음': 'Spreading Ice', '깨지는 얼음': 'Shatter', '한 번에 두 발을 쏴요': 'Fires two at once', '한 번에 세 발을 쏴요': 'Fires three at once', '맞은 뒤 옆 적에게 튕겨요': 'Bounces to a nearby enemy', '옆 적에게 두 번 튕겨요': 'Bounces twice', '언 적에게서 옆 적으로 번져요': 'Frost jumps to nearby enemies', '더 멀리, 더 많이 번져요': 'Jumps farther, to more enemies', '녹을 때 깨지며 피해를 줘요': 'Ice breaks and deals damage', '깨지면 옆 적도 다쳐요': 'Breaking ice hurts nearby enemies too' });
+const spHint = (x, add) => { if (!LVSP[x.id]) return ''; const n = lvUp(x.id) + add, to = n < SP_AT ? SP_AT : LV_CAP; return n >= LV_CAP && !add ? '' : add && n === SP_AT ? tr('이번에 특기!') : add && n === LV_CAP ? tr('이번에 특기 강화!') : tr(n < SP_AT ? '특기까지 {n}번' : '특기 강화까지 {n}번', { n: to - n + add }); };   // add: 카드에서는 이번에 고를 것까지 셈
 const lvUnit = (x, n) => '+' + Math.round(x.per * n * 10) / 10 + (x.flat ? '' : '%'), lvName = x => x.flat ? tr(x.name) : TOWERS[x.id].name, lvWhat = x => tr(x.what || '공격력');
 const lvCan = x => lvUp(x.id) < LV_CAP && (x.flat || prog.unlocked.includes(x.id));
 const lvIcon = x => x.flat ? `<span class="lv-ic" aria-hidden="true">${x.icon}</span>` : `<canvas class="lv-ic" width="96" height="96" data-lvt="${x.id}" aria-hidden="true"></canvas>`;
@@ -6109,16 +6162,24 @@ function xpEnd(rk, won, part) {   // 판이 끝났을 때 한 번. rk: 기록 �
 function lvClose() { clearTimeout(lvTm); const e = document.getElementById('lvUp'); if (e) e.remove(); }
 function lvOpen(from, to, n) {   // 카드 세 장 중 하나. n: 이번에 고를 횟수
   lvClose(); const pool = LVUP.filter(lvCan); if (!pool.length || !lvLeft()) return;
-  const tw = pool.filter(x => !x.flat).sort(() => Math.random() - .5), fl = pool.filter(x => x.flat).sort(() => Math.random() - .5), pick = [...tw.slice(0, 2), ...fl.slice(0, 1)];   // 무기 둘 + 금화·성문 중 하나, 모자라면 나머지로 채움
+  const tw = pool.filter(x => !x.flat).sort(() => Math.random() - .5), fl = pool.filter(x => x.flat).sort(() => Math.random() - .5), top = tw.filter(x => lvUp(x.id)).sort((a, b) => lvUp(b.id) - lvUp(a.id))[0]; if (top) tw.unshift(...tw.splice(tw.indexOf(top), 1));   // 가장 많이 고른 무기는 카드에 꼭 나옴(특기를 노릴 수 있게)
+  const pick = [...tw.slice(0, 2), ...fl.slice(0, 1)];   // 무기 둘 + 금화·성문 중 하나, 모자라면 나머지로 채움
   for (const x of [...tw, ...fl]) if (pick.length < 3 && !pick.includes(x)) pick.push(x);
   const el = document.createElement('div'); el.id = 'lvUp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tr('레벨 업!'));
-  el.innerHTML = `<div class="lv-in"><h2>${tr('레벨 업!')}</h2><div class="lv-to">Lv.${from} → Lv.${to}</div><p>${tr('하나를 고르세요. 계속 쌓여요')}</p><div class="lv-cards">${pick.map(x => `<button type="button" class="lv-card" data-lvpick="${x.id}">${lvIcon(x)}<b>${lvName(x)}</b><span>${x.flat ? '' : lvWhat(x)}</span><strong>${lvUnit(x, 1)}</strong><small>${tr('지금 +{n}', { n: lvUnit(x, lvUp(x.id)).slice(1) })}</small></button>`).join('')}</div><button type="button" class="btn sm" data-lvlater>${tr('나중에 고르기')}</button></div>`;
+  el.innerHTML = `<div class="lv-in"><h2>${tr('레벨 업!')}</h2><div class="lv-to">Lv.${from} → Lv.${to}</div><p>${tr('하나를 고르세요. 계속 쌓여요')}</p><div class="lv-cards">${pick.map(x => `<button type="button" class="lv-card" data-lvpick="${x.id}">${lvIcon(x)}<b>${lvName(x)}</b><span>${x.flat ? '' : lvWhat(x)}</span><strong>${lvUnit(x, 1)}</strong><small>${tr('지금 +{n}', { n: lvUnit(x, lvUp(x.id)).slice(1) })}</small>${LVSP[x.id] ? `<em class="lv-sp">${spHint(x, 1)}</em>` : ''}</button>`).join('')}</div><button type="button" class="btn sm" data-lvlater>${tr('나중에 고르기')}</button></div>`;
   document.body.appendChild(el); lvDraw(el); SND.unlock(); haptic(20); let done = performance.now() + 350;   // 막 뜬 순간의 잘못 누름 방지
   el.addEventListener('click', e => {
     if (performance.now() < done) return; if (e.target.closest('[data-lvlater]')) { lvClose(); return; }
-    const b = e.target.closest('[data-lvpick]'); if (!b) return; done = Infinity; lvPick(b.dataset.lvpick); b.classList.add('on'); SND.unlock();
-    setTimeout(() => { if (!el.isConnected) return; if (n > 1 && lvLeft()) lvOpen(from, to, n - 1); else lvClose(); }, reduceMotion ? 250 : 520);
+    const b = e.target.closest('[data-lvpick]'); if (!b) return; done = Infinity; const id = b.dataset.lvpick; lvPick(id); b.classList.add('on'); SND.unlock();
+    const go = () => { if (n > 1 && lvLeft()) lvOpen(from, to, n - 1); else lvClose(); };
+    setTimeout(() => { if (!el.isConnected) return; if (spNeed(id)) spOpen(id, go); else go(); }, reduceMotion ? 250 : 520);
   });
+}
+function spOpen(id, next) {   // 특기 고르기: 레벨 업 카드와 같은 창, 둘 중 하나
+  lvClose(); const el = document.createElement('div'); el.id = 'lvUp'; el.className = 'sp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tr('특기 고르기'));
+  el.innerHTML = `<div class="lv-in"><h2>${tr('특기 고르기')}</h2><p>${tr('{name} 특기를 고르세요', { name: TOWERS[id].name })}</p><div class="lv-cards">${LVSP[id].map(q => `<button type="button" class="lv-card" data-sp="${q.id}">${lvIcon({ id })}<b>${tr(q.name)}</b><span>${tr(q.d[0])}</span><small>${tr('10번 고르면: {d}', { d: tr(q.d[1]) })}</small></button>`).join('')}</div></div>`;
+  document.body.appendChild(el); lvDraw(el); SND.unlock(); haptic(30); let done = performance.now() + 350;
+  el.addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (!b || performance.now() < done) return; done = Infinity; prog.lvs[id] = b.dataset.sp; saveProg(); b.classList.add('on'); SND.unlock(); setTimeout(() => { if (el.isConnected) { lvClose(); next && next(); } }, reduceMotion ? 250 : 520); });
 }
 function lvPick(id) { const x = LVUP.find(k => k.id === id); if (!x || !lvCan(x) || !lvLeft()) return false; prog.lvp[id] = lvUp(id) + 1; saveProg(); return true; }
 function renderLv() {
@@ -6126,11 +6187,12 @@ function renderLv() {
   bar.innerHTML = lvBarHtml(v.l, v.need ? xpFirst() ? '<em>' + tr('오늘 첫 승 경험치 ×2') + '</em>' : tr('경험치') : tr('최고 레벨'), v.need ? v.xp + ' / ' + v.need : '', v.need ? Math.round(v.xp / v.need * 100) : 100, 0, `<span class="lv-go">${left ? tr('고르기 {n}', { n: left }) : tr('내 부대') + ' ›'}</span>`);
   $('lmArmyTitle').textContent = tr('내 부대'); $('lvTag').textContent = 'Lv.' + v.l; $('lvLeft').textContent = left ? tr('{n}개 고를 수 있어요', { n: left }) : tr('레벨이 오르면 하나씩 고를 수 있어요. 고른 만큼 계속 세져요.'); $('lvLeft').classList.toggle('on', left > 0);
   $('lvList').innerHTML = LVUP.map(x => { const n = lvUp(x.id), own = x.flat || prog.unlocked.includes(x.id);
-    return `<div class="lv-row${n ? ' has' : ''}">${lvIcon(x)}<div class="lv-n"><b>${lvName(x)}</b>${own ? `<span class="lv-dots" aria-label="${n}/${LV_CAP}">${Array.from({ length: LV_CAP }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>` : `<small>🔒 ${tr('해금하면 고를 수 있어요')}</small>`}</div><div class="lv-v"><small>${lvWhat(x)}</small><b>${lvUnit(x, n)}</b></div>${left ? `<button type="button" class="btn sm primary" data-lvadd="${x.id}" aria-label="${tr('{name} 키우기', { name: lvName(x) })}"${lvCan(x) ? '' : ' disabled'}>+</button>` : ''}</div>`; }).join(''); lvDraw($('lvList'));
+    const q = spOf(x.id), sp = !own || !LVSP[x.id] ? '' : spNeed(x.id) ? `<button type="button" class="btn sm primary lv-spb" data-spgo="${x.id}">${tr('특기 고르기')}</button>` : `<small class="lv-sp">${q ? '★ ' + tr(q.name) + (n >= LV_CAP ? ' 2' : ' · ') : ''}${spHint(x, 0)}</small>`;
+    return `<div class="lv-row${n ? ' has' : ''}">${lvIcon(x)}<div class="lv-n"><b>${lvName(x)}</b>${own ? `<span class="lv-dots" aria-label="${n}/${LV_CAP}">${Array.from({ length: LV_CAP }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>` : `<small>🔒 ${tr('해금하면 고를 수 있어요')}</small>`}${sp}</div><div class="lv-v"><small>${lvWhat(x)}</small><b>${lvUnit(x, n)}</b></div>${left ? `<button type="button" class="btn sm primary" data-lvadd="${x.id}" aria-label="${tr('{name} 키우기', { name: lvName(x) })}"${lvCan(x) ? '' : ' disabled'}>+</button>` : ''}</div>`; }).join(''); lvDraw($('lvList'));
   const rs = $('lvReset'); delete rs.dataset.arm; rs.textContent = tr('↺ 처음부터 다시 고르기'); rs.hidden = !LVUP.some(x => lvUp(x.id));
 }
-document.getElementById('lvList').addEventListener('click', e => { const b = e.target.closest('[data-lvadd]'); if (!b) return; const id = b.dataset.lvadd; if (lvPick(id)) { SND.unlock(); renderLv(); const q = $('lvList').querySelector('[data-lvadd="' + id + '"]'); if (q) q.focus({ preventScroll: true }); } });
-document.getElementById('lvReset').addEventListener('click', () => { const b = $('lvReset'); if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = tr('한 번 더 누르면 모두 비워요'); setTimeout(() => { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = tr('↺ 처음부터 다시 고르기'); } }, 3000); return; } prog.lvp = {}; saveProg(); renderLv(); });
+document.getElementById('lvList').addEventListener('click', e => { const g = e.target.closest('[data-spgo]'); if (g) { spOpen(g.dataset.spgo, renderLv); return; } const b = e.target.closest('[data-lvadd]'); if (!b) return; const id = b.dataset.lvadd; if (lvPick(id)) { SND.unlock(); renderLv(); if (spNeed(id)) spOpen(id, renderLv); const q = $('lvList').querySelector('[data-lvadd="' + id + '"]'); if (q) q.focus({ preventScroll: true }); } });
+document.getElementById('lvReset').addEventListener('click', () => { const b = $('lvReset'); if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = tr('한 번 더 누르면 모두 비워요'); setTimeout(() => { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = tr('↺ 처음부터 다시 고르기'); } }, 3000); return; } prog.lvp = {}; prog.lvs = {}; saveProg(); renderLv(); });
 function endGame(won) {
   S.over = true; S.won = won; build = null; if (won) SND.win(); else SND.lose();
   if (S.rush) { rushEnd(won); return; }
@@ -6450,7 +6512,7 @@ function render() {
     } else if (t.hitT > 0) { ctx.fillStyle = 'rgba(230, 90, 79,' + t.hitT * 1.6 + ')'; rr(ctx, t.x - 26, t.y - 26, 52, 52, 6); ctx.fill(); }
     if (TS !== 1) ctx.restore();
   }
-  for (const t of isSpecial() ? S.towers : []) {   // 내구도 막대는 특수 모드에서만
+  for (const t of isSpecial() && !S.rush ? S.towers : []) {   // 내구도 막대는 타워가 공격받는 역습·도전에서만
     const p = Math.max(0, Math.min(1, t.hp / towerMax(t)));
     ctx.fillStyle = 'rgba(8, 12, 10, .85)'; ctx.fillRect(t.x - 23, t.y - 28, 46, 8);
     ctx.fillStyle = p > .5 ? '#7fe06a' : p > .25 ? '#f0c24a' : '#ff5a4a'; ctx.fillRect(t.x - 22, t.y - 27, 44 * p, 6);
@@ -6498,7 +6560,7 @@ function render() {
     if (S.rush) { rushProj(ctx, p); continue; }
     if (p.k === 'bullet' || p.k === 'drop' || p.k === 'shell') {
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang); if (p.src && p.src.lv > 1) { const ps = 1 + (p.src.lv - 1) * .3; ctx.scale(ps, ps); }
-      if (p.k === 'bullet') { ctx.fillStyle = '#c9c2b4'; ctx.strokeStyle = '#4a453c'; ctx.lineWidth = 1; circle(ctx, 0, 0, 3); ctx.fill(); ctx.stroke(); }
+      if (p.k === 'bullet') { ctx.fillStyle = '#c9c2b4'; ctx.strokeStyle = '#4a453c'; ctx.lineWidth = 1; if (p.ex) { ctx.fillStyle = '#ffd95e'; ctx.strokeStyle = '#7a5410'; } circle(ctx, 0, 0, p.ex ? 3.6 : 3); ctx.fill(); ctx.stroke(); }
       else if (p.k === 'drop') { ctx.fillStyle = 'rgba(155,214,90,.45)'; ctx.beginPath(); ctx.ellipse(-6, 0, 8, 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#b5ec78'; ctx.beginPath(); ctx.ellipse(0, 0, 5, 4, 0, 0, Math.PI * 2); ctx.fill(); }
       else { ctx.strokeStyle = 'rgba(235,230,211,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-5, 0); ctx.stroke(); ctx.fillStyle = '#a39c90'; ctx.strokeStyle = '#3f3a33'; ctx.lineWidth = 1.2; circle(ctx, 0, 0, 5); ctx.fill(); ctx.stroke(); }
       ctx.restore();
@@ -6562,6 +6624,12 @@ function render() {
     } else if (f.k === 'plus') {
       ctx.globalAlpha = Math.min(1, a * 1.8); ctx.fillStyle = '#b6ff9e'; ctx.strokeStyle = 'rgba(20,70,20,.8)'; ctx.lineWidth = 1;
       rr(ctx, f.x - 1.6, f.y - 5, 3.2, 10, 1); ctx.fill(); ctx.stroke(); rr(ctx, f.x - 5, f.y - 1.6, 10, 3.2, 1); ctx.fill(); ctx.stroke();
+    } else if (f.k === 'frost') {   // 번지는 얼음: 언 적에게서 옆 적으로 뻗는 서리
+      ctx.globalAlpha = a; const k = Math.min(1, (1 - a) * 4), ex = f.x + (f.x2 - f.x) * k, ey = f.y + (f.y2 - f.y) * k; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(134,208,238,.55)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(ex, ey); ctx.stroke(); ctx.strokeStyle = '#f2fbff'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.lineCap = 'butt';
+    } else if (f.k === 'shard') {   // 깨지는 얼음 조각
+      ctx.globalAlpha = Math.min(1, a * 1.6); ctx.fillStyle = '#d9f3ff'; ctx.strokeStyle = '#7cc4e6'; ctx.lineWidth = 1; const c = Math.cos(f.a) * f.s, d = Math.sin(f.a) * f.s;
+      ctx.beginPath(); ctx.moveTo(f.x + c, f.y + d); ctx.lineTo(f.x - d * .5, f.y + c * .5); ctx.lineTo(f.x - c * .6, f.y - d * .6); ctx.lineTo(f.x + d * .5, f.y - c * .5); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (f.k === 'bolt') {
       ctx.globalAlpha = a; ctx.lineJoin = 'round';
       ctx.strokeStyle = 'rgba(194,166,255,.5)'; ctx.lineWidth = 6; ctx.beginPath(); f.pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
@@ -6909,7 +6977,7 @@ function refreshUI() {
     html = `<h3>${sel.heal ? tr('힐러 탱크') : sel.jelly ? tr('젤리 탱크') : sel.bm ? tr(MORPH_NAME[sel.bm]) : d.name} <span class="lv">Lv.${sel.lv}</span></h3>
       <details class="fi" ${kvOpen ? 'open' : ''}><summary>ⓘ ${tr('정보')}</summary><dl class="kv">${st.income ? `<dt>${tr('웨이브당 채굴')}</dt><dd>${st.income}${up(0, nx && nx.income)}</dd><dt>${tr('캐낸 금화')}</dt><dd>${sel.earned || 0}</dd>` : `<dt>${tr('피해')}</dt><dd>${st.dmg ? fmt(st.dmg) + up(0, nx && fmt(nx.dmg) + ' (+' + Math.round((nx.dmg / st.dmg - 1) * 100) + '%)') : tr('없음')}</dd><dt>${tr('사거리')}</dt><dd>${tr('{n}칸', { n: fmt(st.range / T) })}${up(0, nx && fmt(nx.range / T))}</dd><dt>${tr('공격 간격')}</dt><dd>${st.rate.toFixed(2)}${tr('초')}${up(0, nx && nx.rate.toFixed(2))}</dd>
       ${st.slow ? `<dt>${tr('둔화')}</dt><dd>${Math.round(st.slow * 100)}%${up(0, nx && Math.round(nx.slow * 100) + '%')}</dd>` : ''}${st.freeze ? `<dt>${tr('정지')}</dt><dd>${st.freeze.toFixed(1)}${tr('초')}${up(0, nx && nx.freeze.toFixed(1) + tr('초'))}</dd>` : ''}${st.knock ? `<dt>${tr('밀쳐내기')}</dt><dd>${tr('{n}칸', { n: fmt(st.knock / T) })}${up(0, nx && fmt(nx.knock / T))}</dd>` : ''}
-      <dt>${tr('처치')}</dt><dd>${sel.kills}</dd>${tgtOk(sel) ? `<dt>${tr('노리는 적')}</dt><dd>${sel.strong ? '💪 ' + tr('센 적') : tr('앞에 있는 적')}</dd>` : ''}`}${sel.heal ? `<dt>${tr('치유')}</dt><dd>${tr('내구도 +{p}% / {s}초', { s: HEAL.every, p: Math.round(HEAL.pct * 100) })}</dd>` : ''}<dt>${tr('들인 금화')}</dt><dd>${sel.invested}</dd>${isSpecial() ? `<dt>${tr('내구도')}</dt><dd>${Math.ceil(sel.hp)}/${towerMax(sel)}${sel.down > 0 ? ' ⚠' : ''}</dd>` : ''}${sel.buff > 1 ? `<dt>${tr('퀴즈 보너스')}</dt><dd>+${Math.round((sel.buff - 1) * 100)}%</dd>` : ''}</dl></details>
+      <dt>${tr('처치')}</dt><dd>${sel.kills}</dd>${tgtOk(sel) ? `<dt>${tr('노리는 적')}</dt><dd>${sel.strong ? '💪 ' + tr('센 적') : tr('앞에 있는 적')}</dd>` : ''}`}${sel.heal ? `<dt>${tr('치유')}</dt><dd>${tr('내구도 +{p}% / {s}초', { s: HEAL.every, p: Math.round(HEAL.pct * 100) })}</dd>` : ''}<dt>${tr('들인 금화')}</dt><dd>${sel.invested}</dd>${isSpecial() && !S.rush ? `<dt>${tr('내구도')}</dt><dd>${Math.ceil(sel.hp)}/${towerMax(sel)}${sel.down > 0 ? ' ⚠' : ''}</dd>` : ''}${sel.buff > 1 ? `<dt>${tr('퀴즈 보너스')}</dt><dd>+${Math.round((sel.buff - 1) * 100)}%</dd>` : ''}</dl></details>
       <div class="row"><button class="btn primary grow" type="button" data-act="up" aria-label="${max ? tr('최대 강화') : tr('강화')}" ${max || S.gold < c ? 'disabled' : ''}>${max ? ico('up') + ' <span class="mono">MAX</span>' : ico('up') + ' <span class="mono">' + c + '</span>'}</button><button class="btn danger" type="button" data-act="sell" aria-label="${tr('판매')} · ${tr('설치비와 강화비 합계의 {p}%를 돌려받습니다', { p: Math.round(sellRate() * 100) })}">${ico('coin')} <span class="mono">+${refund(sel)}</span></button>${moveFrom !== sel && moveOk(sel) ? `<button class="btn" type="button" data-act="move" aria-label="${tr('이동')}" ${S.gold < moveCost() ? 'disabled' : ''}>${ico('move')} <span class="mono">${moveCost()}</span></button>` : ''}${jellyOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="jelly" ${morphDis('jelly', JELLY.cost) ? 'disabled' : ''} title="${tr('맞은 자리에 젤리 웅덩이를 남겨 차량과 적 타워를 느리게 해요. 대신 공격이 느려 피해는 4분의 1이에요.')}"><span class="hl-long">${tr('🟢 젤리 탱크로 변신')} <span class="mono">${morphTag('jelly', JELLY.cost)}</span></span><span class="hl-short">${morphShort('jelly', JELLY.cost, '🟢')}</span></button>` : ''}${healOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="heal" ${morphDis('heal', HEAL.cost) ? 'disabled' : ''} title="${tr('사거리 안 무기의 내구도를 채워 줘요. 대신 공격은 하지 않아요.')}"><span class="hl-long">${tr('🩺 힐러 탱크로 변신')} <span class="mono">${morphTag('heal', HEAL.cost)}</span></span><span class="hl-short">${morphShort('heal', HEAL.cost, '🩺')}</span></button>` : ''}${wallOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="wall" ${morphDis('wall', WALL.cost) ? 'disabled' : ''} title="${tr('12초마다 가장 앞선 적 앞 길에 얼음벽을 세워 막아요. 대신 얼리지는 못해요.')}"><span class="hl-long">${tr('🧊 얼음벽으로 변신')} <span class="mono">${morphTag('wall', WALL.cost)}</span></span><span class="hl-short">${morphShort('wall', WALL.cost, '🧊')}</span></button>` : ''}${bmOk(sel) ? `<button class="btn primary heal-btn${bmOpen ? ' on' : ''}" type="button" data-act="bm"><span class="hl-long">${tr('🥊 변신 고르기')} ▸</span><span class="hl-short">${tr('🥊 변신')} ▸</span></button>` : ''}${howOk(sel) ? `<button class="btn primary heal-btn" type="button" data-act="how" ${morphDis('how', HOW.cost) ? 'disabled' : ''}><span class="hl-long">${tr('🎯 곡사포로 변신')} <span class="mono">${morphTag('how', HOW.cost)}</span></span><span class="hl-short">${morphShort('how', HOW.cost, '🎯')}</span></button>` : ''}<button class="btn" type="button" data-act="guide" aria-label="${tr('특성 보기')}">${ico('book')}</button><button class="btn sheet-x m-only" type="button" data-act="close" aria-label="${tr('닫기')}">${ico('close')}</button></div>
       ${moveFrom === sel ? `<div class="row"><button class="btn grow primary" type="button" data-act="mvcancel">↔ ${tr('옮길 빈 칸을 누르세요')} · ${tr('취소')}</button></div>` : '' }
       ${bmOk(sel) && bmOpen ? `<div class="row bmpick">${BM_KINDS.map(o => { return `<button class="btn${o.soon ? '' : ' primary'}" type="button" data-act="bmk" data-k="${o.k}" ${o.soon || morphDis(o.k, BALL.cost) ? 'disabled' : ''}><span>${o.ic} ${tr(o.name)}</span><small>${o.soon ? tr('준비 중') : morphTag(o.k, BALL.cost)}</small></button>`; }).join('')}</div>` : ''}
@@ -7026,7 +7094,7 @@ document.addEventListener('click', e => {
 });
 // ---------- 의견함: 글을 개발자의 구글 시트로 보냅니다(docs/feedback). 보내기만 하고, 게임에서는 아무것도 읽지 않습니다. ----------
 // url: Apps Script 웹 앱 주소(…/exec). 비어 있으면 보내기가 꺼집니다. ver: 출시할 때마다 바꿉니다.
-const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'test-1230c', vname: '', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.test.feedback.v1' };
+const FEEDBACK = { url: 'https://script.google.com/macros/s/AKfycbwgGTCqwO6-RwMZe8uBsUZTfLuka1MZHnkHxpl_kkte8n5074tfiYLzw3Z99xIkEwiLuQ/exec', ver: 'test-1230d', vname: '', max: 1000, timeout: 25000, gap: 30, perDay: 10, key: 'canyonhold.test.feedback.v1' };
 FEEDBACK.url = '';   // 의견함·통계를 보내지 않음
 const fbPlatform = () => { const c = document.documentElement.classList; return c.contains('ait') ? 'toss' : c.contains('android') ? 'googleplay' : /(^|\.)(itch\.zone|itch\.io)$/.test(location.hostname) ? 'itch' : 'web'; };   // ait·android 표시는 각 앱 빌드 스크립트가 붙임
 let fbType = 'etc', fbId = null, fbBusy = false;
@@ -7144,7 +7212,7 @@ function startGame(i, mode = 'basic', chal = false, opt = null) {
   if (isSpecial() && !S.rush) { const vc = viewCenter(); floatText(vc.x, vc.y - 30, S.chal ? '🏔 ' + tr(MAP.name) : tr('⚡ 특수 모드: 검은 차량이 타워를 공격해요'), '#c2a6ff'); S.fx[S.fx.length - 1].life = S.fx[S.fx.length - 1].max = 3.5; }
 }
 function passiveSummary() {
-  const on = SKILLS.filter(k => skillLv(k.id) > 0 && (!k.sp || isSpecial()) && !k.adv);
+  const on = SKILLS.filter(k => skillLv(k.id) > 0 && (!k.sp || isSpecial()) && !(S.rush && k.id === 'tdef') && !k.adv);
   return on.length ? `<p class="passives">${tr('패시브')}: ${on.map(k => `<b>${k.fmt(skillVal(k.id))}</b>`).join(' · ')}</p>` : '';
 }
 function renderSkills() {
@@ -7154,7 +7222,7 @@ function renderSkills() {
   $('skills').innerHTML = SKILLS.map(k => {
     const lv = skillLv(k.id), maxed = lv >= k.max, cost = skillCost(k, lv), lockd = k.sp && !crazyCleared(), can = !maxed && !lockd && prog.ap >= cost;
     const head = k.adv && !advHead ? (advHead = true, `<div class="sgrp" aria-label="${tr('모험')}">🤖</div>`) : k.sp && !spHead ? (spHead = true, `<div class="sgrp" aria-label="${tr('특수 모드 전용')}">⚡</div>`) : '';
-    const chip = k.id === 'tdef' ? `<span class="spchip" aria-label="${tr('특수 모드 전용')}">⚡</span>` : '';
+    const chip = k.id === 'tdef' ? `<span class="spchip" aria-label="${tr('역습·도전 모드 전용')}">⚡</span>` : '';
     return head + `<div class="scard" data-lv="${lv}"${maxed ? ' data-max="1"' : ''}><div class="ic" aria-hidden="true">${k.icon}</div><div>
       <div class="nm"><span>${k.name}${chip}</span><span class="pips" aria-label="${lv}/${k.max} ${tr('단계')}">${Array.from({ length: k.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span></div>
       <div class="vals" aria-label="${k.fmt((maxed ? lv : lv + 1) * k.per)}"><span class="vn">${vv(k, lv * k.per)}</span>${maxed ? '<span class="vx">★</span>' : `<span class="va">➜</span><span class="vx">${vv(k, (lv + 1) * k.per)}</span>`}</div>
@@ -7529,7 +7597,7 @@ const TIPS = [
   '빙결총은 적을 잠깐 멈춰 세워요. 대포 범위 공격과 같이 쓰면 좋아요.',
   '패시브 상점의 공격력·공격 속도는 모든 무기에 적용돼요.',
   '수다 떨다 숨은 말을 꺼내면 퀴즈가 나와요. 게임 중에 맞히면 보상을 받아요.',
-  '특수 모드에서는 검은 차량도 무기를 쏴요! 내구도(에너지)가 다 닳으면 무기가 파괴돼서 사라져요. 내구도는 저절로 차지 않지만 강화하면 가득 차요.',
+  '역습에서는 검은 차량도 무기를 쏴요! 내구도(에너지)가 다 닳으면 무기가 파괴돼서 사라져요. 내구도는 저절로 차지 않지만 강화하면 가득 차요.',
 ];
 function statusLine() {
   if (inLobby) return tr('지금은 로비예요. 전공은 {a} 전공 있어요. 난이도를 골라 출동해 보세요!', { a: prog.ap });
@@ -7870,7 +7938,7 @@ if (IS_EN) {
     'The Freeze Gun stops enemies for a moment. It pairs well with area-damage cannons.',
     'Attack power and attack speed in the passive shop apply to every weapon.',
     'Keep chatting and say a hidden word to get a quiz. Answer it during a game for a reward.',
-    'In Special mode, black cars shoot back! A weapon whose durability (energy) runs out is destroyed and removed. Durability never recovers by itself, but upgrading refills it.');
+    'In Backlash, black cars shoot back! A weapon whose durability (energy) runs out is destroyed and removed. Durability never recovers by itself, but upgrading refills it.');
 
   Object.assign(YOU, { r7: 'user' });
   Object.assign(YOU_NAMED, { r7: n => `User ${n}` });
@@ -13629,7 +13697,7 @@ function advBgmKey() {
 // ---------- 폭주(특수 모드): 화려함이 주제인 짧은 판 ----------
 // 타워 성능은 다른 모드와 똑같습니다. 다른 것은 3단계 겉모습·폭죽 효과·적의 수와 종류·볼트 필살기뿐입니다.
 const RUSH = {
-  map: 4, gold: 400, pack: 10, gap: .18, rest: 1.1, spd: 1.35, atk: .5, shoot: 4,   // shoot: 몇 대 중 한 대만 타워를 쏨
+  map: 4, gold: 400, pack: 10, gap: .18, rest: 1.1, spd: 1.35,
   leak: 2, leakMax: 8, need: 25, combo: 2.6, cut: 1.15, fall: .26, sweep: 1.25,
   bomb: { r: 82, dmg: 1, wait: .13 }, intro: 2.3,   // 폭탄차: 반경 안의 적에게 자기 체력만큼 피해. 잠깐 뒤에 터져서 차례로 이어짐
 };
@@ -13684,7 +13752,7 @@ function demoEnd() {
   $('ovText').textContent = tr('기본 모드 노멀을 깨면 폭주 1~3단계가 열려요.'); $('ovNote').textContent = tr('맛보기는 보상과 기록이 남지 않아요.'); $('ovApTip').hidden = true; $('ovReward').hidden = true; $('overlay').hidden = false;
   const vc = viewCenter(); for (let i = 0; i < 2 + rushLvl(); i++) rushBoom(vc.x + (Math.random() - .5) * 260, vc.y + (Math.random() - .5) * 260, 120, 40);
 }
-if (IS_EN) Object.assign(EN, { '맛보기': 'Try it', '폭주 맛보기': 'Rampage demo', '폭주 맛보기 끝!': 'Demo complete!', '한 번 더': 'Again', '기본 모드 시작': 'Play Classic', '기본 모드 노멀을 깨면 폭주 1~3단계가 열려요.': 'Clear Classic Normal to unlock Rampage Stages 1-3.', '맛보기는 보상과 기록이 남지 않아요.': 'The demo gives no rewards or records.' });
+if (IS_EN) Object.assign(EN, { '폭주 변신!': 'Neon form!', '3단계 무기는 폭주에서만 보는 모습으로 변신해요.': 'Level 3 weapons take a look found only in Rampage.', '맛보기': 'Try it', '폭주 맛보기': 'Rampage demo', '폭주 맛보기 끝!': 'Demo complete!', '한 번 더': 'Again', '기본 모드 시작': 'Play Classic', '기본 모드 노멀을 깨면 폭주 1~3단계가 열려요.': 'Clear Classic Normal to unlock Rampage Stages 1-3.', '맛보기는 보상과 기록이 남지 않아요.': 'The demo gives no rewards or records.' });
 function rushFit() {   // 폭주는 몰려오는 떼가 다 보이게 지도 전체 보기로 시작(다른 모드로 가면 원래 확대로)
   if (inLobby) return; if (S.rush) { cam.z = zMin(); cam.rushZ = true; focusStart(); } else if (cam.rushZ) { cam.z = ZOOM; cam.rushZ = false; focusStart(); }
 }
@@ -13936,7 +14004,7 @@ function renderRushBox() {
   $('spOpen').hidden = !on; $('spRush').hidden = on;
 const op = rushStOpen(k), RC = [['💣', '#f2c230'], ['🧨', '#ff8a3c'], ['🚂', '#ff5a4a']];   // 역습과 같은 부품(chip-btn 탭 · dcard 카드)을 그대로 씀
   $('spRush').innerHTML = `<div class="diff-tabs rush-st" role="tablist" aria-label="${tr('단계')}">${RUSH_ST.map((_, i) => `<button class="chip-btn${rushStOpen(i) ? '' : ' lock'}" type="button" role="tab" data-rst="${i}" style="--dc:${RC[i][1]}" aria-selected="${i === k}"><i aria-hidden="true">${RC[i][0]}</i><span>${nm(i)}</span></button>`).join('')}</div>
-    <div class="lm-body"><p class="sp-rule">${tr(['적을 눌러 손으로 공격해요. 위쪽 막대가 차면 칠 때마다 금화가 나와요.', '황금 수송차를 공격하면 금화가 쏟아져요.', '끝에 오는 폭주 열차의 빛나는 약점을 공격해요.'][k])}</p><div class="diffs dpick"><div class="dcard sel${op ? '' : ' locked'}" style="--dc:${RC[k][1]}">
+    <div class="lm-body"><p class="sp-rule">${tr(['적을 눌러 손으로 공격해요. 위쪽 막대가 차면 칠 때마다 금화가 나와요.', '황금 수송차를 공격하면 금화가 쏟아져요.', '끝에 오는 폭주 열차의 빛나는 약점을 공격해요.'][k])} ${tr('3단계 무기는 폭주에서만 보는 모습으로 변신해요.')}</p><div class="diffs dpick"><div class="dcard sel${op ? '' : ' locked'}" style="--dc:${RC[k][1]}">
       <div class="dtop"><span class="dhead"><span class="dico" aria-hidden="true">${RC[k][0]}</span><span class="dname">${nm(k)}</span></span><span class="dlv">${tr('{w}웨이브 · 약 {m}분', { w: c.n.length, m: c.min })}${op && !r.plays ? ' <b class="dnewtag">NEW</b>' : ''}</span></div>
       <dl class="kv">${row(tr('첫 클리어 보상'), '+' + c.ap + ' ' + AP_N)}${row(tr('다시 클리어'), '+' + c.again + ' ' + AP_N)}${row(tr('한 방 최고 기록'), r.hit ? tr('{n}대', { n: r.hit }) : '—')}${row(tr('클리어 / 플레이'), (r.clears | 0) + ' / ' + (r.plays | 0))}</dl>
       ${op ? `<button class="btn primary" type="button" data-rush="${k}">${tr('{n} 시작', { n: nm(k) })}</button>` : `<button class="btn" type="button" disabled>🔒 ${tr('{n} 클리어 후 열려요', { n: nm(k - 1) })}</button>`}
